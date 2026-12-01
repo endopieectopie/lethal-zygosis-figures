@@ -77,7 +77,7 @@ posthoc_B <- emmeans_pairs(lm_B, ~ recipient) |>
 ylim_B <- counts_S1 |>
   summarise(y_max = max(change_rec), y_min = min(change_rec),
             by = "RP4 pEcoRV") |>
-  mutate(y_range = pmax(y_max - y_min, 0.01), y_start = y_max + 0.08 * y_range)
+  mutate(y_range = pmax(y_max - y_min, 0.01), y_start = y_max - 0.22 * y_range)
 posthoc_B <- posthoc_B |> left_join(ylim_B, by = "by") |>
   mutate(y = y_start, y_text = y + 0.025 * y_range,
          y_bottom = y - 0.035 * y_range,
@@ -168,11 +168,11 @@ micro_grid <- ggplot() +
   coord_fixed(xlim = c(0, 1152), ylim = c(960, 0)) +
   theme_void()
 
-pA <- plot_grid(
-  schem,
-  micro_grid,
-  ncol = 1, rel_heights = c(0.34, 1)
-)
+# schematic + grid drawn at fixed positions so the inter-component gap
+# is explicit (and small) rather than slot-driven
+pA <- ggdraw() +
+  draw_plot(schem, x = 0, y = 0.775, width = 1, height = 0.225) +
+  draw_plot(micro_grid, x = 0, y = 0, width = 1, height = 0.755)
 pA
 ```
 
@@ -185,8 +185,9 @@ pB <- ggplot(counts_S1, aes(plasmid, change_rec, fill = recipient)) +
   geom_point(position = position_dodge(0.75)) +
   sig_bracket_geoms(posthoc_B) +
   scale_fill_manual(values = rm_fills()) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.02))) +
   theme_lz_nature() + theme(legend.position = "none") +
-  labs(x = "plasmid in donor strain", y = "change in Rtest proportion",
+  labs(x = NULL, y = "change in Rtest proportion",
        fill = "RM in recipient")
 pB
 ```
@@ -253,9 +254,9 @@ figS1 <- plot_grid(
   pC,
   pD,
   ncol = 1,
-  rel_heights = c(2.6, 1, 1)
+  rel_heights = c(2.1, 1, 1)
 ) + theme(plot.margin = margin(6, 6, 6, 16))
-# row boundaries (top-down): top 1→0.435 | C 0.435→0.217 | D 0.217→0
+# row boundaries (top-down): top 1→0.512 | C 0.512→0.756 | D 0.756→0
 # panel letters all drawn here for consistent vertical alignment
 letter <- function(lbl, x, y)
   draw_label(lbl, x = x, y = y, hjust = 0, vjust = 1,
@@ -263,8 +264,8 @@ letter <- function(lbl, x, y)
 figS1 <- ggdraw(figS1) +
   letter("A", 0.004, 0.995) +
   letter("B", 0.574, 0.995) +
-  letter("C", 0.004, 0.43) +
-  letter("D", 0.004, 0.212)
+  letter("C", 0.004, 0.505) +
+  letter("D", 0.004, 0.25)
 figS1
 save_fig(figS1, "figS1", width_in = 7, height_in = 9)
 # per-panel exports (NatRev: each panel as a separate file)
