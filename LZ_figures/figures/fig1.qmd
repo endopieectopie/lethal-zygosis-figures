@@ -127,17 +127,16 @@ pB <- ggplot(counts_1, aes(plasmid, change_rec, fill = recipient)) +
   scale_color_manual(values = c9Palette) +
   guides(fill = guide_legend(title = "RM in test\nrecipient",
                              title.position = "top", nrow = 2)) +
-  theme_lz() +
+  theme_lz_nature() +
   theme(legend.position = "inside",
         legend.position.inside = c(0.02, 0.02),
         legend.justification = c(0, 0),
         legend.background = element_rect(colour = "black", linewidth = 0.3,
                                          fill = "white"),
-        legend.title = element_text(size = 9, hjust = 0),
-        legend.text = element_text(size = 9),
+        legend.title = element_text(hjust = 0),
         legend.key.size = unit(0.9, "lines"),
         legend.margin = margin(4, 6, 4, 6)) +
-  labs(x = "plasmids in donor strain", y = "change in\nRtest proportion",
+  labs(x = "plasmids in donor strain", y = "change in Rtest proportion",
        fill = "RM in recipient")
 pB
 ```
@@ -161,10 +160,10 @@ pC <- ggplot() +
                aes(x = as.factor(Time.point), xend = as.factor(Time.point),
                    y = mean - se, yend = mean + se)) +
   facet_grid(~ replicate) +
-  theme_lz_fluo() +
-  theme(strip.background = element_rect(fill = "white", colour = "grey50",
-                                        linewidth = 0.4)) +
-  labs(x = "time (h)", y = "PI\nintensity")
+  theme_lz_nature() +
+  theme(panel.grid.major.x = element_blank(),
+        strip.background = element_blank()) +
+  labs(x = "time (h)", y = "PI intensity")
 pC
 ```
 
