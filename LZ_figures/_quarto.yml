@@ -1,0 +1,52 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Lethal zygosis — reproducible figures"
+  subtitle: "Analysis code, panels and statistics for the draft manuscript"
+  author: "D. R. M."  # update
+  date: today
+  chapters:
+    - index.qmd
+    - part: "Main figures"
+      chapters:
+        - figures/fig1.qmd
+        - figures/fig2.qmd
+        - figures/fig3.qmd
+        - figures/fig4.qmd
+        - figures/fig5.qmd
+    - part: "Supplementary figures"
+      chapters:
+        - figures/figS1.qmd
+        - figures/figS2.qmd
+        - figures/figS3.qmd
+        - figures/figS4.qmd
+        - figures/figS5.qmd
+        - figures/figS6.qmd
+        - figures/figS7.qmd
+        - figures/figS8.qmd
+        - figures/figS9.qmd
+        - figures/figS10.qmd
+        - figures/figS11.qmd
+    - session.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    code-tools: true
+    fig-dpi: 150
+
+execute:
+  echo: true
+  warning: true
+  message: false
+  freeze: auto        # only re-render chapters whose code changed
+
+knitr:
+  opts_chunk:
+    fig.align: center
+    comment: "#>"

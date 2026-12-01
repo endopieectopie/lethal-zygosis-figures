@@ -1,0 +1,6 @@
+library(magick)
+img <- image_convert(image_read("assets/image for fig S1 A.png"), colorspace = "sRGB", depth = 8)
+d <- image_data(img, "rgb")
+px <- t(matrix(as.integer(d[1,,]) > 245 & as.integer(d[2,,]) > 245 & as.integer(d[3,,]) > 245, nrow = 2414))
+rowfrac <- rowMeans(px[, 25:1487])   # restrict to cell columns only (exclude text labels)
+for (r in seq(240, 670, by = 4)) cat(r, round(rowfrac[r],3), "\n")

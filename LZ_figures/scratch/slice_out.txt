@@ -1,0 +1,2 @@
+Error in library(magick) : there is no package called 'magick'
+Execution halted

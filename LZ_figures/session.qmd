@@ -1,0 +1,18 @@
+# Session information {.unnumbered}
+
+```{r}
+#| include: false
+source(here::here("R", "_setup.R"))
+```
+
+```{r}
+sessionInfo()
+```
+
+```{r}
+# Package inventory for dependency documentation
+ip <- installed.packages() |>
+  as.data.frame() |>
+  dplyr::select(Package, Version)
+knitr::kable(ip[order(ip$Package), ], row.names = FALSE)
+```

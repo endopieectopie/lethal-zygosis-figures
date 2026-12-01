@@ -1,0 +1,19 @@
+{
+  "hash": "80441b84b5d19ac26498a6328221695a",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Figure 5 — Metacommunity model (R reimplementation)\n\n\n\n::: {.callout-note}\nStub — migrate from the original scripts. TODO: data chunk → wrangle →\nstats → per-panel chunks → cowplot assembly → save_fig().\n:::\n\n## Data\n\n## Wrangle\n\n## Statistics\n\n## Panels\n\n## Assembly\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {
+      "include-in-header": [
+        "<link href=\"../site_libs/pagedtable-1.1/css/pagedtable.css\" rel=\"stylesheet\" />\n<script src=\"../site_libs/pagedtable-1.1/js/pagedtable.js\"></script>\n"
+      ]
+    },
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

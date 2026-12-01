@@ -1,0 +1,222 @@
+# Figure S1 — Competition microscopy and density controls {#sec-figS1}
+
+> **Working caption** (revise with SI draft): (A) Confocal microscopy of
+> competition between RM− and RM+ strains (GFP-marked recipients, PI stain
+> red) at colony edges after 3 h — frames from `microscopy_used/stain_t3_*`.
+> (B) Change in Rtest proportion for the RP4+pEcoRV donor condition (same
+> experiment as Fig 1B). (C) Transconjugant density and (D) recipient
+> density for Rref (dark red) and Rtest (orange) across donor plasmids.
+> Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR, dots =
+> replicates (n = 6).
+
+```{r}
+#| label: setup
+#| include: false
+source(here::here("R", "_setup.R"))
+```
+
+## Data
+
+```{r}
+#| label: data
+counts <- read.csv(lz_data("1_RP4_controls", "1_S2B_data_dtime.csv"))
+```
+
+## Wrangle
+
+```{r}
+#| label: wrangle
+counts <- counts |>
+  mutate(
+    recipient = recode(recipient, K2 = "A6.1"),
+    across(c(expt, treatment, donor, plasmid, recipient), factor),
+    change_rec      = freq_white - freq_white_t0,
+    dens_trans_red  = dens_trans * (1 - freq_white_trans),
+    dens_trans_white = dens_trans * freq_white_trans,
+    dens_rec_white  = dens_rec * freq_white,
+    dens_rec_red    = dens_rec * (1 - freq_white)
+  )
+
+counts_1 <- counts |>
+  filter(recipient %in% c("MGdlac ", "MGdlac pEcoRVc"),
+         plasmid   %in% c("none", "RP4", "RP4 pEcoRV")) |>
+  droplevels()
+
+# RP4+pEcoRV proportion panel (the group removed from Fig 1B)
+counts_S1 <- counts_1 |> filter(plasmid == "RP4 pEcoRV") |> droplevels()
+
+counts_long <- counts_1 |>
+  pivot_longer(c(dens_trans_white, dens_trans_red,
+                 dens_rec_white, dens_rec_red),
+               names_to = c("measure", "strain"),
+               names_pattern = "dens_(trans|rec)_(white|red)",
+               values_to = "value") |>
+  mutate(
+    recipient = recode(recipient, "MGdlac " = "none", "MGdlac pEcoRVc" = "EcoRV"),
+    strain    = recode(strain, white = "test", red = "ref"),
+    strain    = factor(strain, levels = c("ref", "test"))
+  )
+
+trans <- counts_long |> filter(measure == "trans") |>
+  mutate(dens_trans_lim = pmax(value, 500))  # detection limit floor
+recip <- counts_long |> filter(measure == "rec")
+```
+
+## Statistics
+
+```{r}
+#| label: stats
+lm_B <- lm(change_rec ~ recipient, data = counts_S1)
+summary(lm_B)
+
+posthoc_B <- emmeans_pairs(lm_B, ~ recipient) |>
+  separate(contrast, c("rec1", "rec2"), sep = " - ") |>
+  mutate(x1 = 1, x2 = 1,
+         by = "RP4 pEcoRV")
+
+ylim_B <- counts_S1 |>
+  summarise(y_max = max(change_rec), y_min = min(change_rec),
+            by = "RP4 pEcoRV") |>
+  mutate(y_range = pmax(y_max - y_min, 0.01), y_start = y_max + 0.08 * y_range)
+posthoc_B <- posthoc_B |> left_join(ylim_B, by = "by") |>
+  mutate(y = y_start, y_text = y + 0.025 * y_range,
+         y_bottom = y - 0.035 * y_range,
+         x_left = x1 - 0.15, x_right = x2 + 0.15)
+
+lm_C  <- lm(log10(dens_trans_lim) ~ plasmid * recipient, data = trans)
+lm_Cb <- lm(log10(dens_trans_lim) ~ plasmid * strain,
+            data = filter(trans, recipient == "EcoRV"))
+summary(aov(lm_C)); summary(aov(lm_Cb))
+
+lm_D <- lm(log10(value) ~ plasmid * strain,
+           data = filter(recip, recipient == "EcoRV"))
+summary(aov(lm_D))
+```
+
+## Panels
+
+### A — schematic + microscopy
+
+The 12 cells were sliced from the supplied composite
+(`assets/image for fig S1 A.png`; columns −RP4, −RP4, +RP4, +RP4;
+rows GFP, PI, merge) into `assets/s1_cells/` and are re-assembled here
+as 4 condition rows × 3 channel columns under the `donor / Rtest-gfp`
+schematic (`assets/s1_schematic.png`, cropped from the same composite).
+
+```{r}
+#| label: figS1A-images
+#| fig-width: 3.5
+#| fig-height: 4.8
+# 12 cells pre-composited into one raster with uniform cells, white
+# gutters and baked row/column labels (R/make_s1_grid.R) — nested
+# plot_grid collapsed the last row, so the grid is drawn as a unit.
+micro_grid <- ggdraw() +
+  draw_image(here("assets", "s1_grid.png"))
+
+schemA <- ggdraw() +
+  draw_image(here("assets", "s1_schematic.png"), width = 0.62,
+             x = 0.225, y = -0.12) +
+  draw_label("PI staining of single recipient strains",
+             x = 0.5, y = 0.99, hjust = 0.5, vjust = 1,
+             size = 9, fontface = "bold")
+
+pA <- plot_grid(
+  schemA,
+  micro_grid,
+  ncol = 1, rel_heights = c(0.34, 1)
+)
+pA
+```
+
+### B — change in Rtest proportion, RP4+pEcoRV donor
+
+```{r}
+#| label: figS1B
+pB <- ggplot(counts_S1, aes(plasmid, change_rec, fill = recipient)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_point(position = position_dodge(0.75)) +
+  sig_bracket_geoms(posthoc_B) +
+  scale_fill_manual(values = rm_fills()) +
+  theme_lz() + theme(legend.position = "none") +
+  labs(x = "plasmid in donor strain", y = "change in\nRtest proportion",
+       fill = "RM in recipient")
+pB
+```
+
+### C — transconjugant density
+
+```{r}
+#| label: figS1C
+pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
+  geom_boxplot(outlier.shape = NA, show.legend = c(colour = FALSE)) +
+  geom_jitter(position = position_jitterdodge(jitter.height = 0,
+                                              jitter.width = 0.16,
+                                              dodge.width = 0.75),
+              seed = SEED) +
+  scale_fill_manual(values = rm_fills(), name = "RM in test\nrecipient",
+                    labels = c("none", "EcoRV")) +
+  scale_y_log10() +
+  scale_color_manual(values = recipient_cols, name = "Recipient",
+                     labels = c("ref", "test")) +
+  theme_lz() +
+  theme(legend.position = "inside",
+        legend.position.inside = c(0.035, 0.07),
+        legend.justification = c(0, 0),
+        legend.box = "horizontal",
+        legend.background = element_blank(),
+        legend.box.background = element_rect(colour = "black",
+                                             linewidth = 0.3, fill = "white"),
+        legend.box.margin = margin(3, 6, 3, 6),
+        legend.title = element_text(size = 9, hjust = 0),
+        legend.text = element_text(size = 9),
+        legend.key.size = unit(0.9, "lines"),
+        legend.margin = margin(4, 8, 4, 8)) +
+  labs(x = "plasmids in donor strain", y = "transconjugants\n(cells/uL)")
+pC
+```
+
+### D — recipient density
+
+```{r}
+#| label: figS1D
+pD <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.height = 0,
+                                              jitter.width = 0.16,
+                                              dodge.width = 0.75),
+              seed = SEED) +
+  scale_fill_manual(values = rm_fills()) +
+  scale_y_log10() +
+  scale_color_manual(values = recipient_cols) +
+  theme_lz() + theme(legend.position = "none") +
+  labs(x = "plasmids in donor strain", y = "recipients\n(cells/uL)")
+pD
+```
+
+## Assembly
+
+```{r}
+#| label: figS1-assembly
+#| fig-width: 7
+#| fig-height: 9
+# A + B portrait side by side on top; C, D stacked below
+figS1 <- plot_grid(
+  plot_grid(pA, pB, nrow = 1, rel_widths = c(1.35, 1)),
+  pC,
+  pD,
+  ncol = 1,
+  rel_heights = c(2.6, 1, 1)
+) + theme(plot.margin = margin(6, 6, 6, 16))
+# row boundaries (top-down): top 1→0.435 | C 0.435→0.217 | D 0.217→0
+# panel letters all drawn here for consistent vertical alignment
+letter <- function(lbl, x, y)
+  draw_label(lbl, x = x, y = y, hjust = 0, vjust = 1,
+             fontface = "bold", size = 14)
+figS1 <- ggdraw(figS1) +
+  letter("A", 0.004, 0.995) +
+  letter("B", 0.574, 0.995) +
+  letter("C", 0.004, 0.43) +
+  letter("D", 0.004, 0.212)
+figS1
+save_fig(figS1, "figS1", width_in = 7, height_in = 9)
+```

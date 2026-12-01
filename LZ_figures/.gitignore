@@ -1,0 +1,9 @@
+output/
+_book/
+*.html
+*.pdf
+*.tiff
+*.png
+*.tif
+!assets/*.png
+!assets/**/*.png

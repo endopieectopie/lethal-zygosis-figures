@@ -1,0 +1,77 @@
+# Figure S6 — RP4 does not cause lethal zygosis in liquid conditions {#sec-figS6}
+
+> **Working caption** (revise with SI draft): Competitions carried out in
+> liquid medium. (A) Change in Rtest proportion by recipient RM carriage
+> and donor plasmid. (B) Transconjugant/recipient ratio on the same
+> pairings. Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR,
+> dots = replicates.
+
+```{r}
+#| label: setup
+#| include: false
+source(here::here("R", "_setup.R"))
+```
+
+## Data
+
+`S5_liquid/20260806_RP4.csv` — competition counts for liquid-medium
+pairings.
+
+```{r}
+#| label: data
+df <- read.csv(lz_data("1_RP4_controls", "S5_liquid", "20260806_RP4.csv"))
+```
+
+## Wrangle
+
+```{r}
+#| label: wrangle
+df <- df |>
+  mutate(
+    recipient_RM = recode(recipient_RM,
+                          `MGdlac pEcoRVa` = "EcoRV",
+                          `MGdlac `        = "none"),
+    treatment = recode(treatment, `shaking` = "liquid"),
+    across(c(expt, treatment, plasmid, recipient_RM), factor),
+    change_rec = freq_white - freq_white_t0,
+    dens_trans_lim = if_else(dens_trans == 0, 50, dens_trans)
+  )
+
+df$recipient_RM <- factor(df$recipient_RM, levels = c("none", "EcoRV"))
+
+df_liquid <- df |> filter(treatment == "liquid")
+```
+
+## Statistics
+
+```{r}
+#| label: stats
+lm1 <- lm(change_rec ~ recipient_RM * plasmid, data = df)
+summary(aov(lm1))
+```
+
+## Panels
+
+```{r}
+#| label: figS6-assembly
+#| fig-width: 7.5
+#| fig-height: 4.5
+pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(height = 0, width = 0.16, seed = SEED) +
+  facet_grid(~ plasmid) +
+  theme_lz() +
+  labs(x = "RM in test recipient", y = "change in Rt proportion")
+
+pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(height = 0, width = 0.16, seed = SEED) +
+  facet_grid(~ plasmid) +
+  scale_y_log10() +
+  theme_lz() +
+  labs(x = "RM in test recipient", y = "T/R ratio")
+
+figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),
+                   align = "v", axis = "l", labels = c("A", "B"))
+figS6
+```
