@@ -60,7 +60,8 @@ pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(height = 0, width = 0.16, seed = SEED) +
   facet_grid(~ plasmid) +
-  theme_lz() +
+  theme_lz_nature() +
+  theme(strip.background = element_blank()) +
   labs(x = "RM in test recipient", y = "change in Rt proportion")
 
 pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
@@ -68,7 +69,8 @@ pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
   geom_jitter(height = 0, width = 0.16, seed = SEED) +
   facet_grid(~ plasmid) +
   scale_y_log10() +
-  theme_lz() +
+  theme_lz_nature() +
+  theme(strip.background = element_blank()) +
   labs(x = "RM in test recipient", y = "T/R ratio")
 
 figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),

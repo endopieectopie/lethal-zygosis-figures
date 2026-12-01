@@ -247,8 +247,8 @@ pB <- ggplot(sweep, aes(c1, prop_d1)) +
              position = position_jitter(width = 0.02, height = 0.02,
                                         seed = 0)) +
   labs(x = "Average cost of a given defense system",
-       y = "Proportion of genotypes carrying a\ngiven defense system") +
-  theme_lz()
+       y = "Proportion of genotypes carrying a given defense system") +
+  theme_lz_nature()
 pB
 ```
 
@@ -266,7 +266,7 @@ pC <- ggplot(sweep, aes(euc, num_genotypes_equilibrium)) +
   coord_cartesian(xlim = c(-0.015, 0.5)) +
   labs(x = "Variability in costs between communities",
        y = "Number of genotypes at equilibrium") +
-  theme_lz()
+  theme_lz_nature()
 pC
 ```
 

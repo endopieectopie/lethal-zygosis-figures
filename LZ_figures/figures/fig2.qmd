@@ -102,8 +102,9 @@ pA <- ggplot(counts_agar,
   scale_fill_manual(values = rm_fills(), name = "RM in recipient") +
   scale_color_manual(values = plasmid_cols, name = "Plasmid in donor") +
   guides(col = "none") +
-  theme_lz() +
-  labs(x = "plasmid", y = "change in\nRtest proportion")
+  theme_lz_nature() +
+  theme(strip.background = element_blank()) +
+  labs(x = "plasmid", y = "change in Rtest proportion")
 legend_RM <- get_legend(pA)
 pA + theme(legend.position = "none")
 ```
@@ -116,9 +117,9 @@ pB <- ggplot(counts_eco,
              aes(log10(invasion_red), change_rec, col = plasmid)) +
   geom_point(size = 1, alpha = 0.6) +
   scale_color_manual(values = plasmid_cols, name = "Plasmid") +
-  theme_lz() +
+  theme_lz_nature() +
   labs(x = "log10 transfer efficiency\n(proportion of reference transconjugants)",
-       y = "change in\nRtest proportion")
+       y = "change in Rtest proportion")
 legend_p <- get_legend(pB)
 pB + theme(legend.position = "none")
 ```
@@ -131,9 +132,9 @@ pC <- ggplot(counts_eco,
              aes(1 - freq_white_trans, change_rec, col = plasmid)) +
   geom_point(size = 1, alpha = 0.6) +
   scale_color_manual(values = plasmid_cols, name = "Plasmid") +
-  theme_lz() + theme(legend.position = "none") +
+  theme_lz_nature() + theme(legend.position = "none") +
   labs(x = "restriction efficiency\n(bias in transfer against Rtest)",
-       y = "change in\nRtest proportion")
+       y = "change in Rtest proportion")
 pC
 ```
 

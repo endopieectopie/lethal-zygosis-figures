@@ -80,7 +80,7 @@ figS4 <- ggplot(counts_S4,
   sig_bracket_geoms(posthoc_A) +
   scale_fill_manual(values = c(none = "#F8766D", RP4v2 = "#00BFC4"),
                     name = "Plasmid in donor") +
-  theme_lz() +
+  theme_lz_nature() +
   labs(x = "Test recipient", y = "change in Rtest proportion")
 figS4
 save_fig(figS4, "figS4", width_in = 5, height_in = 4)

@@ -69,7 +69,7 @@ ggplot(nodes, aes(col, row)) +
                                 square = "tRNA"),
                      name = NULL) +
   coord_cartesian(clip = "off") +
-  theme_void(base_size = 10) +
+  theme_void(base_size = 8) +
   theme(legend.position = "bottom",
         legend.box = "horizontal",
         plot.margin = margin(6, 6, 6, 6)) +

@@ -86,8 +86,8 @@ pA <- ggplot(counts, aes(plasmid, change_rec, fill = recipient)) +
   geom_point(position = position_dodge(0.75)) +
   sig_bracket_geoms(posthoc_A) +
   scale_fill_manual(values = rm_fills()) +
-  theme_lz() + theme(legend.position = "none") +
-  labs(x = "RP4 variant", y = "change in\nRtest proportion",
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "RP4 variant", y = "change in Rtest proportion",
        fill = "RM in recipient")
 pA
 ```
@@ -107,8 +107,8 @@ pB <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols, name = "Recipient",
                      labels = c("ref", "test")) +
-  theme_lz() + theme(legend.position = "none") +
-  labs(x = "RP4 variant", y = "transconjugants\n(cells/uL)")
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "RP4 variant", y = "transconjugants (cells/uL)")
 pB
 ```
 
@@ -125,8 +125,8 @@ pC <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_fill_manual(values = rm_fills()) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +
-  theme_lz() + theme(legend.position = "none") +
-  labs(x = "RP4 variant", y = "recipients\n(cells/uL)")
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "RP4 variant", y = "recipients (cells/uL)")
 pC
 ```
 
@@ -141,8 +141,6 @@ as in the manuscript figure.
 #| fig-height: 9
 leg_fill <- get_legend(
   pA + theme(legend.position = "top",
-             legend.title = element_text(size = 9),
-             legend.text = element_text(size = 9),
              legend.box.margin = margin(0, 0, 0, 0)) +
     guides(fill = guide_legend(title = "RM in test\nrecipient",
                                title.position = "left",
@@ -152,10 +150,8 @@ leg_col <- get_legend(
     geom_boxplot() +
     scale_color_manual(values = recipient_cols, name = "Recipient",
                        labels = c("ref", "test")) +
-    theme_lz() +
+    theme_lz_nature() +
     theme(legend.position = "top",
-          legend.title = element_text(size = 9),
-          legend.text = element_text(size = 9),
           legend.box.margin = margin(0, 0, 0, 0)) +
     guides(colour = guide_legend(title.position = "left",
                                  label.position = "right")))

@@ -104,14 +104,14 @@ p3 <- ggplot(plot_df,
   geom_segment(data = dunnett_df, inherit.aes = FALSE,
                aes(x = x_end, xend = x_end, y = y * 0.96, yend = y)) +
   geom_text(data = dunnett_df, inherit.aes = FALSE, colour = "black",
-            size = 4,
+            size = 2.8,
             aes(x = (x_start + x_end) / 2, y = y_text, label = p_label)) +
   scale_y_log10(expand = expansion(mult = c(0.05, 0.12))) +
   scale_color_manual(values = recipient_colors, drop = FALSE,
                      name = "RM carriage") +
   scale_fill_manual(values = scales::alpha(recipient_colors, 0.3),
                     drop = FALSE, name = "RM carriage") +
-  theme_lz() +
+  theme_lz_nature() +
   theme(panel.grid.major.x = element_blank(),
         axis.text.x = element_blank(),
         axis.ticks.x = element_blank()) +
