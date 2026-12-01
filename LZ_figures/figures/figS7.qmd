@@ -86,4 +86,5 @@ figS7 <- ggplot(counts_high,
   guides(shape = "none") +
   labs(x = "recipient", y = "T/R ratio")
 figS7
+save_fig(figS7, "figS7", width_in = 9, height_in = 6)
 ```

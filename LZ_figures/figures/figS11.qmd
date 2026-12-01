@@ -37,8 +37,8 @@ sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 
 ```{r}
 #| label: figS11-assembly
-#| fig-width: 9
-#| fig-height: 4.5
+#| fig-width: 7.2
+#| fig-height: 7
 # y jitter +-0.20, xlim as in plot_genotype_vs_euc.py (binary mode)
 pA <- ggplot(sweep, aes(n_profiles, num_genotypes_equilibrium)) +
   geom_point(shape = 21, size = 1.8, stroke = 0.3,
@@ -62,8 +62,8 @@ pB <- ggplot(sweep, aes(euc, num_genotypes_equilibrium)) +
        y = "Number of genotypes at equilibrium") +
   theme_lz_nature()
 
-figS11 <- plot_grid(pA, pB, nrow = 1, labels = c("A", "B"),
+figS11 <- plot_grid(pA, pB, ncol = 1, labels = c("A", "B"),
                     label_size = 9)
 figS11
-save_fig(figS11, "figS11", width_in = 9, height_in = 4.5)
+save_fig(figS11, "figS11", width_in = 7.2, height_in = 7)
 ```

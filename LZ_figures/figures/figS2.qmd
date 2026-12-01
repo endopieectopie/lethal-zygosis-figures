@@ -126,18 +126,18 @@ tails <- data.frame(x = cc[c(2, 4)] + 70000, y = y_don + dh/2 + 30000,
 lab_top <- geom_text(
   data = data.frame(t = cell$lab, x = cell$cx,
                     y = y_cells + ch + 140000),
-  aes(x, y, label = t), size = 3.0, fontface = "italic",
+  aes(x, y, label = t), size = 2.8, fontface = "italic",
   lineheight = 0.9, vjust = 0.5)
 
 lab_don <- geom_text(
   data = data.frame(t = c("donor\n- RP4", "donor\n+ RP4",
                           "donor\n- RP4", "donor\n+ RP4"),
                     x = cc, y = y_don + dh + 110000),
-  aes(x, y, label = t), size = 3.0, lineheight = 0.9, vjust = 0.5)
+  aes(x, y, label = t), size = 2.8, lineheight = 0.9, vjust = 0.5)
 
 lab_time <- geom_text(
   data = data.frame(t = c("3h", "5h"), x = 6900000, y = rowcy),
-  aes(x, y, label = t), size = 3.2)
+  aes(x, y, label = t), size = 2.8)
 
 pA <- ggplot() +
   cell_grobs + fr_grobs + sci_grobs +

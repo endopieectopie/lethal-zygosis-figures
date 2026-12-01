@@ -70,8 +70,8 @@ counts2$plasmid <- factor(counts2$plasmid, levels = c("R1", "pRK100"))
 
 ```{r}
 #| label: figS10-assembly
-#| fig-width: 11
-#| fig-height: 6.4
+#| fig-width: 7.2
+#| fig-height: 9.2
 # panel A: opportunity cost (no selection) vs lethal zygosis (selection)
 # Rtest-strain colours: Darjeeling1 (same wes palette family as the
 # RM/recipient colours in Fig 3)
@@ -115,21 +115,21 @@ pA <- ggplot(counts_summ) +
                    yend = freq_change_ant + freq_change_ant_se),
                linewidth = 0.2) +
   geom_point(aes(x = freq_change, y = freq_change_ant,
-                 col = recipient_RM), size = 2.5) +
+                 col = recipient_RM), size = 2) +
   ggrepel::geom_text_repel(
     data = \(d) filter(d, !pinned),
     aes(x = freq_change, y = freq_change_ant,
         col = recipient_RM, label = plasmid),
-    size = 3, seed = SEED, max.overlaps = 30, point.padding = 0.35,
+    size = 2.8, seed = SEED, max.overlaps = 30, point.padding = 0.35,
     box.padding = 0.2, min.segment.length = 0,
     segment.linewidth = 0.2, show.legend = FALSE) +
   geom_text(data = \(d) filter(d, pinned),
             aes(x = pinx, y = piny, col = recipient_RM,
                 label = plasmid),
-            size = 3, show.legend = FALSE) +
+            size = 2.8, show.legend = FALSE) +
   geom_text(data = quadrants,
             aes(x = x, y = y, label = lab),
-            fontface = "italic", colour = "black", size = 4.3,
+            fontface = "italic", colour = "black", size = 2.8,
             lineheight = 0.9, inherit.aes = FALSE) +
   scale_color_manual(values = rtest_cols) +
   coord_cartesian(ylim = c(-0.78, 0.09)) +
@@ -155,7 +155,7 @@ strip_label <- contrast_text(strip_fill)
 
 pB <- ggplot(counts2, aes(RM, prop_w_ant, colour = RM)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_jitter(width = 0.2, height = 0, size = 1.2, seed = SEED) +
+  geom_jitter(width = 0.2, height = 0, size = 1, seed = SEED) +
   ggh4x::facet_grid2(plasmid ~ .,
                      strip = ggh4x::strip_themed(
                        background_y = ggh4x::elem_list_rect(
@@ -188,33 +188,32 @@ schemB <- ggplot() +
   rr(748, 47, 280, 190, fill = "#FFA500", col = navy_schem, lw = 2.5) +
   geom_text(data = data.frame(t = c("10%", "90%"),
                               x = c(525, 1174), y = 160),
-            aes(x, y, label = t), size = 3.6) +
+            aes(x, y, label = t), size = 2.8) +
   geom_text(data = data.frame(t = "donor", x = 217, y = 345),
-            aes(x, y, label = t), size = 3.4) +
+            aes(x, y, label = t), size = 2.8) +
   geom_text(data = data.frame(t = "recipient", x = 888, y = 345),
-            aes(x, y, label = t), size = 3.4, fontface = "bold") +
+            aes(x, y, label = t), size = 2.8, fontface = "bold") +
   img_grob(image_read(here("assets", "s10_braceA.png")),
            1320, 0, 225, 447) +
   img_grob(image_read(here("assets", "s10_flaskB.png")),
            1540, 0, 280, 305) +
   geom_text(data = data.frame(t = "24h liquid\nmating\n(low density)",
                               x = 1680, y = 398),
-            aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
+            aes(x, y, label = t), size = 2.8, lineheight = 0.95) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1810), ylim = c(447, 0), clip = "off") +
   theme_void()
 
-# both schematics drawn at the same px/in (A: 2388px at 0.84 of the
-# 5.76in cell ~ 493px/in; B: 1810px -> 0.70 of the 5.24in cell)
-header <- plot_grid(
-  ggdraw() + draw_plot(schemA, width = 0.84, x = 0.10),
-  ggdraw() + draw_plot(schemB, width = 0.70, x = 0.15),
-  nrow = 1, rel_widths = c(1.1, 1),
-  labels = c("A", "B"), label_size = 9)
-
-panels <- plot_grid(pA, pB, nrow = 1, rel_widths = c(1.1, 1))
-figS10 <- plot_grid(header, panels, ncol = 1,
-                    rel_heights = c(0.32, 1))
+# stacked for double-column width: schematic above each panel.
+# schemA 2388px at 0.78 of 7.2in ~ 426px/in; schemB 1810px at 0.60
+figS10 <- plot_grid(
+  ggdraw() + draw_plot(schemA, width = 0.78, x = 0.11),
+  pA,
+  ggdraw() + draw_plot(schemB, width = 0.60, x = 0.20),
+  pB,
+  ncol = 1,
+  rel_heights = c(0.145, 0.41, 0.135, 0.41),
+  labels = c("A", "", "B", ""), label_size = 9)
 figS10
-save_fig(figS10, "figS10", width_in = 11, height_in = 6.4)
+save_fig(figS10, "figS10", width_in = 7.2, height_in = 9.2)
 ```

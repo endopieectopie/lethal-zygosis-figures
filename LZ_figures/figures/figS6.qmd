@@ -58,7 +58,7 @@ summary(aov(lm1))
 #| fig-height: 4.5
 pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, seed = SEED) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
   facet_grid(~ plasmid) +
   theme_lz_nature() +
   theme(strip.background = element_blank()) +
@@ -66,7 +66,7 @@ pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
 
 pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, seed = SEED) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
   facet_grid(~ plasmid) +
   scale_y_log10() +
   theme_lz_nature() +
@@ -77,4 +77,5 @@ figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),
                    align = "v", axis = "l", labels = c("A", "B"),
                    label_size = 9)
 figS6
+save_fig(figS6, "figS6", width_in = 7.5, height_in = 4.5)
 ```

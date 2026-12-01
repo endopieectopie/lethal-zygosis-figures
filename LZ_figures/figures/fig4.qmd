@@ -165,12 +165,12 @@ pA <- ggplot() +
   geom_text(data = data.frame(
               t = 'italic(E.~coli)~" sampled from grazing cattle"',
               x = 888, y = 262),
-            aes(x, y, label = t), size = 4.0, parse = TRUE) +
+            aes(x, y, label = t), size = 2.8, parse = TRUE) +
   geom_text(data = data.frame(t = "same field", x = 878, y = 559),
-            aes(x, y, label = t), size = 3.8) +
+            aes(x, y, label = t), size = 2.8) +
   geom_text(data = data.frame(t = c("R1.9", "R3.1"), x = c(170, 372),
                               y = 642),
-            aes(x, y, label = t), size = 3.6) +
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1763), ylim = c(668, 0), clip = "off") +
   theme_void()
@@ -207,12 +207,12 @@ schemB <- ggplot() +
   geom_text(data = data.frame(
               t = c("R3.1 rfp", "R1.9 gfp", "R3.1 gfp", "R1.9 rfp"),
               x = c(479, 479, 1475, 1475), y = c(65, 285, 65, 285)),
-            aes(x, y, label = t), size = 3.6, hjust = 0) +
+            aes(x, y, label = t), size = 2.8, hjust = 0) +
   # donor labels under donor cells
   geom_text(data = data.frame(
               t = c("donor", "± RP4", "donor", "± RP4"),
               x = c(95, 95, 1085, 1085), y = c(230, 310, 230, 310)),
-            aes(x, y, label = t), size = 3.4) +
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1737), ylim = c(355, 0), clip = "off") +
   theme_void()
@@ -307,24 +307,24 @@ schemD <- ggplot() +
   geom_text(data = data.frame(
               t = c("phage P4 RepA", "integrase"),
               x = c(230, 1632), y = 40),
-            aes(x, y, label = t), size = 3.8, colour = blue_d) +
+            aes(x, y, label = t), size = 2.8, colour = blue_d) +
   geom_text(data = data.frame(t = "1 kb", x = 226, y = 280),
-            aes(x, y, label = t), size = 3.8, colour = bar_d) +
+            aes(x, y, label = t), size = 2.8, colour = bar_d) +
   geom_text(data = data.frame(
               t = c("EcoO109IR", "EcoO109IM", "EcoO109IREP"),
               x = c(1180, 642, 1405), y = c(30, 245, 275)),
-            aes(x, y, label = t), size = 4.2, fontface = "bold",
+            aes(x, y, label = t), size = 2.8, fontface = "bold",
             colour = orange_d) +
   geom_text(data = data.frame(t = c("m5", "m5"), x = c(620, 497),
                               y = c(388, 610)),
-            aes(x, y, label = t), size = 3.8, fontface = "bold") +
+            aes(x, y, label = t), size = 2.8, fontface = "bold") +
   geom_text(data = data.frame(
               t = c("5' .. R G G N C C Y .. 3'",
                     "3' .. Y C C N G G R .. 5'",
                     "5' .. R G  G N C  C Y .. 3'",
                     "3' .. Y C  C N G  G R .. 5'"),
               x = c(553, 553, 1435, 1435), y = c(461, 554, 461, 554)),
-            aes(x, y, label = t), size = 3.6) +
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1803), ylim = c(681, 0), clip = "off") +
   theme_void() +
@@ -395,13 +395,13 @@ schemE <- ggplot() +
   # mix fractions between cells
   geom_text(data = data.frame(t = c("50%", "25%", "25%"),
                               x = c(457, 1040, 1545), y = 85),
-            aes(x, y, label = t), size = 4.0) +
+            aes(x, y, label = t), size = 2.8) +
   # labels under cells
   geom_text(data = data.frame(
               t = c("donor ±", "pOX38", "R1.9 ±", "dRM", "R3.1 rfp"),
               x = c(138, 138, 776, 776, 1308),
               y = c(276, 403, 276, 403, 276)),
-            aes(x, y, label = t), size = 3.8) +
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1656), ylim = c(448, 0), clip = "off") +
   theme_void()
@@ -418,7 +418,7 @@ gE <- ggplot(counts_e, aes(recipient, change_rec, col = plasmid)) +
                aes(x = x_left, xend = x_left, y = y_bottom, yend = y)) +
   geom_segment(data = posthoc_E, inherit.aes = FALSE,
                aes(x = x_right, xend = x_right, y = y_bottom, yend = y)) +
-  geom_text(data = posthoc_E, inherit.aes = FALSE, size = 3,
+  geom_text(data = posthoc_E, inherit.aes = FALSE, size = 2.8,
             aes(x = x_mid, y = y_text, label = p_label)) +
   scale_color_manual(values = plasmid_cols) +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.32))) +
@@ -475,5 +475,5 @@ fig4 <- ggdraw(fig4) +
              fontface = "bold", size = 9)
 fig4
 
-# save_fig(fig4, "fig4", width_in = 9, height_in = 9.5)
+save_fig(fig4, "fig4", width_in = 9, height_in = 9.5)
 ```

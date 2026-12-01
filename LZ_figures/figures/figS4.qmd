@@ -76,7 +76,7 @@ figS4 <- ggplot(counts_S4,
                 aes(recipient, change_rec, fill = plasmid)) +
   geom_boxplot(outlier.shape = NA,
                position = position_dodge(0.75), width = 0.65) +
-  geom_point(position = position_dodge(0.75)) +
+  geom_point(position = position_dodge(0.75), size = 1) +
   sig_bracket_geoms(posthoc_A) +
   scale_fill_manual(values = c(none = "#F8766D", RP4v2 = "#00BFC4"),
                     name = "Plasmid in donor") +

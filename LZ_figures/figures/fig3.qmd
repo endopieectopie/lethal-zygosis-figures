@@ -127,5 +127,5 @@ p3
 #| fig-height: 4.5
 fig3 <- p3 + theme(plot.margin = margin(6, 6, 6, 6))
 fig3
-# save_fig(fig3, "fig3", width_in = 9, height_in = 4.5)
+save_fig(fig3, "fig3", width_in = 9, height_in = 4.5)
 ```

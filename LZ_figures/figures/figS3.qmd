@@ -83,7 +83,7 @@ summary(aov(lm_B)); summary(aov(lm_Bb))
 #| label: figS3A
 pA <- ggplot(counts, aes(plasmid, change_rec, fill = recipient)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_point(position = position_dodge(0.75)) +
+  geom_point(position = position_dodge(0.75), size = 1) +
   sig_bracket_geoms(posthoc_A) +
   scale_fill_manual(values = rm_fills()) +
   theme_lz_nature() + theme(legend.position = "none") +
@@ -101,7 +101,7 @@ pB <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
   geom_jitter(position = position_jitterdodge(jitter.height = 0,
                                               jitter.width = 0.16,
                                               dodge.width = 0.75),
-              seed = SEED) +
+              size = 1, seed = SEED) +
   scale_fill_manual(values = rm_fills(), name = "RM in test\nrecipient",
                     labels = c("none", "EcoRV")) +
   scale_y_log10() +
@@ -121,7 +121,7 @@ pC <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   geom_jitter(position = position_jitterdodge(jitter.height = 0,
                                               jitter.width = 0.16,
                                               dodge.width = 0.75),
-              seed = SEED) +
+              size = 1, seed = SEED) +
   scale_fill_manual(values = rm_fills()) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +
@@ -162,4 +162,5 @@ figS3 <- plot_grid(legends, pA, pB, pC, ncol = 1,
                    rel_heights = c(0.14, 1, 1, 1),
                    labels = c("", "A", "B", "C"), label_size = 9)
 figS3
+save_fig(figS3, "figS3", width_in = 7, height_in = 9)
 ```

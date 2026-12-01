@@ -44,9 +44,10 @@ counts_fd <- counts_all |> filter(treatment != "")
 figS5 <- ggplot(counts_fd,
                 aes(prop_don, prop_rec_w - prop_rec_w_t0)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, seed = SEED) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
   theme_lz_nature() +
   labs(x = "initial proportion of donors",
        y = "change in proportion RM recipient")
 figS5
+save_fig(figS5, "figS5", width_in = 8, height_in = 5)
 ```

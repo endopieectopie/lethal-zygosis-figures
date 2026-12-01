@@ -65,18 +65,18 @@ schem_lz_assay <- function() {
     rr(1408, 47, 280, 190, fill = "#FFA500", col = navy_schem, lw = 2.5) +
     geom_text(data = data.frame(t = c("50%", "25%", "25%"),
                                 x = c(525, 1155, 1790), y = 160),
-              aes(x, y, label = t), size = 3.6) +
+              aes(x, y, label = t), size = 2.8) +
     geom_text(data = data.frame(t = "donor ± RP4", x = 217, y = 345),
-              aes(x, y, label = t), size = 3.4) +
+              aes(x, y, label = t), size = 2.8) +
     geom_text(data = data.frame(t = c('italic(R)["ref"]',
                                       'italic(R)["test"]'),
                                 x = c(888, 1548), y = 345),
-              aes(x, y, label = t), size = 3.6, parse = TRUE,
+              aes(x, y, label = t), size = 2.8, parse = TRUE,
               fontface = "bold") +
     img_grob(brace, 1890, 0, 225, 447) +
     img_grob(flask, 2145, 5, 243, 280) +
     geom_text(data = data.frame(t = "3h agar\nmating", x = 2265, y = 360),
-              aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
+              aes(x, y, label = t), size = 2.8, lineheight = 0.95) +
     scale_y_reverse() +
     coord_fixed(xlim = c(0, 2388), ylim = c(447, 0), clip = "off") +
     theme_void()

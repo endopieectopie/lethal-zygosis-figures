@@ -65,9 +65,9 @@ row_y <- c(0.8353, 0.5196, 0.2039)           # GFP / PI / merge centres
 pA <- ggdraw() +
   draw_image(here("assets", "s8_grid.png")) +
   draw_text(c("GFP", "PI", "merge"), x = 0.068, y = row_y,
-            size = 9, fontface = "bold", hjust = 1) +
+            size = 8, fontface = "bold", hjust = 1) +
   draw_text(c("-RP4 R1.9", "-RP4 R1.3", "+RP4 R1.9", "+RP4 R1.3"),
-            x = col_x, y = 0.028, size = 9, fontface = "bold")
+            x = col_x, y = 0.028, size = 8, fontface = "bold")
 pA
 ```
 

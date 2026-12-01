@@ -63,7 +63,7 @@ group_y_limits <- function(data, group, value) {
 
 # Draw brackets + star labels on an existing ggplot given a prepared df
 # (from sig_brackets()). Add to a plot with `+ sig_bracket_geoms(df)`.
-sig_bracket_geoms <- function(df, text_size = 3) {
+sig_bracket_geoms <- function(df, text_size = 2.8) {
   list(
     geom_segment(data = df, inherit.aes = FALSE,
                  aes(x = x_left, xend = x_right, y = y, yend = y)),

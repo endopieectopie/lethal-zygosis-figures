@@ -116,7 +116,7 @@ schem <- ggplot() +
   # header
   geom_text(data = data.frame(t = "PI staining of single recipient strains",
                               x = 657, y = 12),
-            aes(x, y, label = t), size = 3.0, fontface = "bold",
+            aes(x, y, label = t), size = 2.8, fontface = "bold",
             vjust = 0) +
   # donor cell (outline) with plasmid glyph inside
   rr(30, 55, 290, 165, fill = "white", col = navy, lw = 1.8) +
@@ -128,17 +128,17 @@ schem <- ggplot() +
   rr(850, 55, 290, 165, fill = "#37f001", col = navy, lw = 2.2) +
   # mix fractions
   geom_text(data = data.frame(t = "50%", x = c(585, 1227), y = 140),
-            aes(x, y, label = t), size = 3.8) +
+            aes(x, y, label = t), size = 2.8) +
   # labels under cells
   geom_text(data = data.frame(t = "donor", x = 175, y = 275),
-            aes(x, y, label = t), size = 3.4) +
+            aes(x, y, label = t), size = 2.8) +
   geom_text(data = data.frame(t = "± RP4", x = 175, y = 340),
-            aes(x, y, label = t), size = 3.4) +
+            aes(x, y, label = t), size = 2.8) +
   geom_text(data = data.frame(t = 'italic(R)["test"]*"-"*italic(gfp)',
                               x = 995, y = 275),
-            aes(x, y, label = t), size = 3.4, parse = TRUE) +
+            aes(x, y, label = t), size = 2.8, parse = TRUE) +
   geom_text(data = data.frame(t = "± EcoRV", x = 995, y = 340),
-            aes(x, y, label = t), size = 3.4) +
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1315), ylim = c(380, 0), clip = "off") +
   theme_void()
@@ -155,14 +155,14 @@ micro_grid <- ggplot() +
   geom_text(data = data.frame(t = c("GFP", "PI", "merge"),
                               x = 120 + (c(0.5, 1.5, 2.5) * 1032/3),
                               y = 30),
-            aes(x, y, label = t), size = 3.4, fontface = "bold") +
+            aes(x, y, label = t), size = 2.8, fontface = "bold") +
   # row labels (donor plasmid / EcoRV status), right-aligned
   geom_text(data = data.frame(
               t = c("-RP4\n-EcoRV", "-RP4\n+EcoRV",
                     "+RP4\n-EcoRV", "+RP4\n+EcoRV"),
               x = 112,
               y = 56 + (c(0.5, 1.5, 2.5, 3.5) * 904/4)),
-            aes(x, y, label = t), size = 3.0, hjust = 1,
+            aes(x, y, label = t), size = 2.8, hjust = 1,
             lineheight = 0.9) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1152), ylim = c(960, 0)) +
@@ -182,7 +182,7 @@ pA
 #| label: figS1B
 pB <- ggplot(counts_S1, aes(plasmid, change_rec, fill = recipient)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_point(position = position_dodge(0.75)) +
+  geom_point(position = position_dodge(0.75), size = 1) +
   sig_bracket_geoms(posthoc_B) +
   scale_fill_manual(values = rm_fills()) +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.02))) +
@@ -201,7 +201,7 @@ pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
   geom_jitter(position = position_jitterdodge(jitter.height = 0,
                                               jitter.width = 0.16,
                                               dodge.width = 0.75),
-              seed = SEED) +
+              size = 1, seed = SEED) +
   scale_fill_manual(values = rm_fills(), name = "RM in test\nrecipient",
                     labels = c("none", "EcoRV")) +
   scale_y_log10() +
@@ -233,7 +233,7 @@ pD <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   geom_jitter(position = position_jitterdodge(jitter.height = 0,
                                               jitter.width = 0.16,
                                               dodge.width = 0.75),
-              seed = SEED) +
+              size = 1, seed = SEED) +
   scale_fill_manual(values = rm_fills()) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +

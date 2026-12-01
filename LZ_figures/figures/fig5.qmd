@@ -102,13 +102,13 @@ sq <- data.frame(
 )
 pd <- pd +
   annotate("text", x = 15, y = 54.5, label = "Each defense system\ndefends against a single\nphage type",
-           colour = lbl_col, size = 3.2, lineheight = 1.15, fontface = "bold") +
+           colour = lbl_col, size = 2.8, lineheight = 1.15, fontface = "bold") +
   geom_rect(data = sq, aes(xmin = xmin, xmax = xmax,
                            ymin = ymin, ymax = ymax, fill = fill),
             colour = "grey40", linewidth = 0.4) +
   scale_fill_manual(values = def_cols, guide = "none") +
   annotate("text", x = bx, y = 43.6, label = names(def_cols),
-           colour = lbl_col, size = 2.6, fontface = "bold") +
+           colour = lbl_col, size = 2.8, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defence blocks its own
   # phage, drawn in the defence's line colour
   geom_segment(data = data.frame(x = bx, y = 38.2, yend = 34.8),
@@ -140,10 +140,10 @@ gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
 pd <- pd +
   annotate("text", x = 51, y = 58.5,
            label = "8 possible genotypes per\ncommunity",
-           colour = lbl_col, size = 3.2, lineheight = 1.15,
+           colour = lbl_col, size = 2.8, lineheight = 1.15,
            fontface = "bold") +
   annotate("text", x = 47.7 + c(1.7, 6.1, 10.5), y = 44.6,
-           label = names(def_cols), colour = lbl_col, size = 2.6,
+           label = names(def_cols), colour = lbl_col, size = 2.8,
            fontface = "bold") +
   annotate("text", x = 45.6, y = gy, label = geno_rows,
            colour = lbl_col, size = 2.8, hjust = 1, fontface = "bold") +
@@ -188,7 +188,7 @@ bars <- do.call(rbind, lapply(seq_along(nx), \(i) {
 pd <- pd +
   annotate("text", x = 93, y = 63,
            label = "Costs of the three defense\nsystems vary among the eight\ncommunities",
-           colour = lbl_col, size = 3.2, lineheight = 1.15,
+           colour = lbl_col, size = 2.8, lineheight = 1.15,
            fontface = "bold") +
   geom_segment(data = edges, aes(x = x, y = y, xend = xend, yend = yend),
                colour = net_col, linewidth = 0.35) +
@@ -227,9 +227,9 @@ pd <- pd +
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
   annotate("text", x = nx[top] - 6.4, y = ny[top] - 0.4, label = "cost",
-           colour = "black", size = 2.4, angle = 90) +
+           colour = "black", size = 2.8, angle = 90) +
   annotate("text", x = nx[top] + c(-3.0, -0.6, 2.0), y = ny[top] - 5.9,
-           label = names(def_cols), colour = "black", size = 2.4)
+           label = names(def_cols), colour = "black", size = 2.8)
 
 pd <- pd + expand_limits(x = c(0, 118), y = c(14, 66))
 pA <- pd
@@ -288,5 +288,5 @@ fig5 <- plot_grid(
   theme(plot.margin = margin(6, 6, 6, 6))
 fig5
 
-# save_fig(fig5, "fig5", width_in = 9, height_in = 8)
+save_fig(fig5, "fig5", width_in = 9, height_in = 8)
 ```
