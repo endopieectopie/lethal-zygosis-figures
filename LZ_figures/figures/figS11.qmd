@@ -63,7 +63,7 @@ pB <- ggplot(sweep, aes(euc, num_genotypes_equilibrium)) +
   theme_lz_nature()
 
 figS11 <- plot_grid(pA, pB, nrow = 1, labels = c("A", "B"),
-                    label_size = 14)
+                    label_size = 9)
 figS11
 save_fig(figS11, "figS11", width_in = 9, height_in = 4.5)
 ```

@@ -74,6 +74,7 @@ pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
   labs(x = "RM in test recipient", y = "T/R ratio")
 
 figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),
-                   align = "v", axis = "l", labels = c("A", "B"))
+                   align = "v", axis = "l", labels = c("A", "B"),
+                   label_size = 9)
 figS6
 ```

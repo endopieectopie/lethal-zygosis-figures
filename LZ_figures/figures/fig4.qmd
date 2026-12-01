@@ -464,15 +464,15 @@ fig4 <- plot_grid(left_col, right_col, ncol = 2,
 # so C aligns vertically under A/B and E under D; C and E share y = 0.44
 fig4 <- ggdraw(fig4) +
   draw_label("A", x = 0.008, y = 0.985, hjust = 0, vjust = 1,
-             fontface = "bold", size = 14) +
+             fontface = "bold", size = 9) +
   draw_label("B", x = 0.008, y = 0.845, hjust = 0, vjust = 1,
-             fontface = "bold", size = 14) +
+             fontface = "bold", size = 9) +
   draw_label("C", x = 0.008, y = 0.44, hjust = 0, vjust = 1,
-             fontface = "bold", size = 14) +
+             fontface = "bold", size = 9) +
   draw_label("D", x = 0.533, y = 0.985, hjust = 0, vjust = 1,
-             fontface = "bold", size = 14) +
+             fontface = "bold", size = 9) +
   draw_label("E", x = 0.533, y = 0.44, hjust = 0, vjust = 1,
-             fontface = "bold", size = 14)
+             fontface = "bold", size = 9)
 fig4
 
 # save_fig(fig4, "fig4", width_in = 9, height_in = 9.5)

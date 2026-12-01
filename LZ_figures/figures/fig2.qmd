@@ -146,9 +146,11 @@ pC
 #| fig-height: 5.5
 fig2 <- plot_grid(
   plot_grid(pA + theme(legend.position = "none"), legend_RM,
-            nrow = 1, rel_widths = c(2, 0.3), labels = c("A", "")),
+            nrow = 1, rel_widths = c(2, 0.3), labels = c("A", ""),
+            label_size = 9),
   plot_grid(pB + theme(legend.position = "none"), pC, legend_p,
-            nrow = 1, rel_widths = c(1, 1, 0.3), labels = c("B", "C", "")),
+            nrow = 1, rel_widths = c(1, 1, 0.3), labels = c("B", "C", ""),
+            label_size = 9),
   nrow = 2, rel_heights = c(1, 1.15)
 ) + theme(plot.margin = margin(6, 6, 6, 6))
 fig2

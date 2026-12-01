@@ -28,7 +28,7 @@ source(here("R", "schematic_helpers.R"))
 # ---- reproducibility -----------------------------------------------------
 SEED <- 20251126L
 set.seed(SEED)
-theme_set(theme_lz())
+theme_set(theme_lz_nature())
 
 dir.create(file.path(PROJ_OUT, "figures", "knitr"),
            recursive = TRUE, showWarnings = FALSE)

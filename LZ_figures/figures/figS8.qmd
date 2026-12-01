@@ -103,7 +103,7 @@ pB
 #| fig-width: 7
 #| fig-height: 7.5
 figS8 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(1.7, 1),
-                   labels = c("A", "B"), label_size = 14)
+                   labels = c("A", "B"), label_size = 9)
 figS8
 save_fig(figS8, "figS8", width_in = 7, height_in = 7.5)
 # per-panel exports (NatRev: each panel as a separate file)

@@ -160,6 +160,6 @@ legends <- plot_grid(leg_fill, leg_col, nrow = 1,
 
 figS3 <- plot_grid(legends, pA, pB, pC, ncol = 1,
                    rel_heights = c(0.14, 1, 1, 1),
-                   labels = c("", "A", "B", "C"), label_size = 14)
+                   labels = c("", "A", "B", "C"), label_size = 9)
 figS3
 ```

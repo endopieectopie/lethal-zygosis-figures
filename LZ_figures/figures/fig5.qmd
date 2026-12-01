@@ -278,9 +278,9 @@ pC
 #| fig-height: 8
 fig5 <- plot_grid(
   ggdraw() + draw_label("A", x = 0.01, y = 0.98, hjust = 0, vjust = 1,
-                        fontface = "bold", size = 14),
+                        fontface = "bold", size = 9),
   pA,
-  plot_grid(pB, pC, nrow = 1, labels = c("B", "C"), label_size = 14),
+  plot_grid(pB, pC, nrow = 1, labels = c("B", "C"), label_size = 9),
   ncol = 1,
   rel_heights = c(0.06, 0.75, 1),
   align = "v"

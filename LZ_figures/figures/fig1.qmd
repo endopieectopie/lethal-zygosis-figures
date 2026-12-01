@@ -175,7 +175,7 @@ pC
 #| fig-height: 5
 fig1 <- plot_grid(
   pA, pB, pC,
-  nrow = 3, labels = c("A", "B", "C"),
+  nrow = 3, labels = c("A", "B", "C"), label_size = 9,
   rel_heights = c(0.65, 1, 0.85)
 ) + theme(plot.margin = margin(6, 6, 6, 6))
 fig1
