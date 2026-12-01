@@ -23,6 +23,7 @@ source(here("R", "palettes.R"))
 source(here("R", "stats_helpers.R"))
 source(here("R", "image_panels.R"))
 source(here("R", "model_metrics.R"))
+source(here("R", "schematic_helpers.R"))
 
 # ---- reproducibility -----------------------------------------------------
 SEED <- 20251126L
