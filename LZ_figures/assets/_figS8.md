@@ -43,14 +43,25 @@ fluo_reps <- fluo |>
 
 The 12 frames (2048×2048) were taken from the supplied figure assembly
 (`figs_assembly/FigS8.pptx`), downscaled into `assets/s8_cells/` and
-composited with labels into `assets/s8_grid.png` by
+composited (label-free) into `assets/s8_grid.png` by
 `R/make_s8_grid.R` — rows GFP / PI / merge; columns −RP4 R1.9,
-−RP4 R1.3, +RP4 R1.9, +RP4 R1.3.
+−RP4 R1.3, +RP4 R1.9, +RP4 R1.3. Labels are drawn as editable text.
 
 
 ``` r
+# s8_grid.png is 3200x2040 (aspect 1.5686); the chunk is sized to the same
+# aspect so the image fills the panel exactly and draw_text coordinates map
+# 1:1 to pixel fractions. Labels are editable text, not baked pixels.
+# cells shifted left 1.5% inside s8_grid.png so columns sit over panel B's
+# facets; labels use the matching canvas fractions
+col_x <- c(0.1781, 0.3788, 0.5798, 0.7808)   # column centres
+row_y <- c(0.8353, 0.5196, 0.2039)           # GFP / PI / merge centres
 pA <- ggdraw() +
-  draw_image(here("assets", "s8_grid.png"))
+  draw_image(here("assets", "s8_grid.png")) +
+  draw_text(c("GFP", "PI", "merge"), x = 0.068, y = row_y,
+            size = 9, fontface = "bold", hjust = 1) +
+  draw_text(c("-RP4 R1.9", "-RP4 R1.3", "+RP4 R1.9", "+RP4 R1.3"),
+            x = col_x, y = 0.028, size = 9, fontface = "bold")
 pA
 ```
 
@@ -63,19 +74,19 @@ pA
 pB <- ggplot() +
   geom_jitter(data = fluo,
               aes(as.factor(Time.point), red_mean),
-              width = 0.15, height = 0, size = 0.1, col = "gray") +
+              width = 0.15, height = 0, size = 0.3, col = "gray") +
   geom_point(data = fluo_reps,
-             aes(as.factor(Time.point), mean), size = 0.5) +
+             aes(as.factor(Time.point), mean), size = 1.2) +
   geom_segment(data = fluo_reps,
                aes(x = as.factor(Time.point), xend = as.factor(Time.point),
                    y = mean - se, yend = mean + se)) +
   facet_wrap(~ facet, nrow = 1) +
-  theme_lz() +
+  theme_lz_nature() +
   theme(panel.grid.major.x = element_blank(),
         strip.text = element_blank(),
         strip.background = element_blank(),
-        plot.margin = margin(5.5, 55, 5.5, 5.5)) +
-  labs(x = "time (h)", y = "PI\nintensity")
+        plot.margin = margin(5.5, 55, 5.5, 10)) +
+  labs(x = "time (h)", y = "PI intensity")
 pB
 ```
 
@@ -94,4 +105,7 @@ figS8
 
 ``` r
 save_fig(figS8, "figS8", width_in = 7, height_in = 7.5)
+# per-panel exports (NatRev: each panel as a separate file)
+save_fig(pA, "figS8_A", width_in = 7, height_in = 4.46)
+save_fig(pB, "figS8_B", width_in = 6.5, height_in = 2.5)
 ```

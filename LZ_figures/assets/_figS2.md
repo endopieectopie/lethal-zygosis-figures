@@ -57,13 +57,33 @@ The 8 frames (2048×2048) were taken from the supplied figure assembly
 composited with headers into `assets/s2_grid.png` by
 `R/make_s2_grid.R` — left pair: rfp-marked Rref × gfp-marked EcoRV
 recipient; right pair: the reciprocal marking. The marking/donor
-schematic above the grid is `assets/schematic figS2 head.png`; row
-times (3 h, 5 h) are baked into the grid on the right.
+schematic above the grid is `assets/schematic figS2 head.png` with its
+text labels stripped and redrawn as editable `draw_text`; row times
+(3 h, 5 h) are likewise editable text.
 
 
 ``` r
+# s2_grid.png is 2970x2346 (aspect 1.266); the chunk matches its aspect so
+# canvas fractions map 1:1 to pixels. Schematic labels and 3h/5h are
+# editable draw_text, not baked pixels (positions mapped from the source
+# schematic via its scale/offset in make_s2_grid.R).
 pA <- ggdraw() +
-  draw_image(here("assets", "s2_grid.png"))
+  draw_image(here("assets", "s2_grid.png")) +
+  # marking labels under the top recipient icons
+  draw_text(c("rfp", "gfp", "EcoRV", "rfp", "EcoRV", "gfp"),
+            x = c(0.193, 0.284, 0.284, 0.660, 0.648, 0.755),
+            y = c(0.905, 0.880, 0.853, 0.888, 0.856, 0.879),
+            size = 9, fontface = "bold") +
+  # donor labels centred under each donor cell icon
+  draw_text(rep("donor", 4),
+            x = c(0.121, 0.370, 0.607, 0.850), y = 0.681,
+            size = 9, fontface = "bold") +
+  draw_text(c("- RP4", "+ RP4", "- RP4", "+ RP4"),
+            x = c(0.121, 0.370, 0.607, 0.850), y = 0.647,
+            size = 9, fontface = "bold") +
+  # row time labels, right edge
+  draw_text(c("3h", "5h"), x = 0.976, y = c(0.461, 0.154),
+            size = 9, fontface = "bold")
 pA
 ```
 
@@ -86,8 +106,8 @@ pB <- ggplot() +
                 group = interaction(Donor, Recipient))) +
   facet_grid(~ Recipient) +
   scale_color_manual(values = donor_cols, name = "Donor") +
-  theme_lz() +
-  labs(x = "time (h)", y = "ratio RFP vs GFP\nfluorescence")
+  theme_lz_nature() +
+  labs(x = "time (h)", y = "ratio RFP vs GFP")
 pB
 ```
 
@@ -110,4 +130,7 @@ figS2
 
 ``` r
 save_fig(figS2, "figS2", width_in = 7, height_in = 6.5)
+# per-panel exports (NatRev: each panel as a separate file)
+save_fig(pA, "figS2_A", width_in = 6.5, height_in = 5.13)
+save_fig(pB, "figS2_B", width_in = 6.5, height_in = 2.2)
 ```

@@ -28,19 +28,30 @@ W <- image_info(grid)$width; H <- image_info(grid)$height
 # column centres in grid:                 360, 1080, 1800, 2520 px
 # x' = a*x + b  ->  a = 2160/1189.5 = 1.816 ; b = 360 - a*73.5 = 227
 sch   <- image_read("assets/schematic figS2 head.png")   # 1340 x 482
+
+# strip text labels (rfp/gfp/EcoRV/donor +-RP4) — redrawn as editable
+# draw_text in figS2.qmd. Rects in source coords (x0,y0,w,h), measured
+# from dark-pixel cluster scans; icon bottoms are at ~y110 (top cells)
+# and ~y380 (donor cells) so rects stay clear of them.
+txt_rects <- list(
+  c(150,  88,  82,  52),   # rfp (left pair)
+  c(270, 120, 140,  85),   # gfp + EcoRV (left pair)
+  c(830,  78, 205,  62),   # rfp (right pair)
+  c(835, 142, 205,  63),   # EcoRV (right pair)
+  c(1040, 118, 135,  52),  # gfp (right pair)
+  c(  0, 385, 1340, 96)    # donor +-RP4 strip (all four columns)
+)
+for (r in txt_rects)
+  sch <- image_composite(
+    sch, image_blank(r[3], r[4], color = "white"),
+    offset = sprintf("+%d+%d", r[1], r[2]))
+
 sch_s <- image_scale(sch, "2434x")                        # 1340*1.816 -> 2434 x 875
 head_h <- image_info(sch_s)$height + 30                    # + slight margin
 
 comp <- image_blank(W + lab_r, H + head_h, color = "white") |>
   image_composite(sch_s, offset = "+227+15") |>
-  image_composite(grid, offset = sprintf("+0+%d", head_h))
+  image_composite(grid, offset = sprintf("+%d+%d", 0, head_h))
 
-# row labels on the right (3h / 5h)
-for (i in 0:1) {
-  cy <- head_h + (i + 0.5) * (H / 2)
-  comp <- image_annotate(comp, c("3h", "5h")[i + 1], size = 64,
-                         weight = 700, color = "black",
-                         location = sprintf("+%d+%d", W + 20, round(cy - 35)))
-}
 image_write(comp, "assets/s2_grid.png")
 print(image_info(comp))
