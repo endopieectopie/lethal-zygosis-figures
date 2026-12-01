@@ -99,13 +99,16 @@ TukeyHSD(aov(lm_C))
 
 ### A — experimental design
 
-Schematic provided as `assets/Competitive lethal zygosis assays.png`.
+Schematic rebuilt natively (`schem_lz_assay()` in
+`R/schematic_helpers.R`, shared with figS10's header — replaces the
+baked `assets/Competitive lethal zygosis assays.png`).
 
 ```{r}
 #| label: fig1A
+#| fig-height: 1.9
 pA <- ggdraw() +
-  draw_image(here("assets", "schematic_A_trimmed.png"),
-             width = 0.96, y = -0.07) +
+  draw_plot(schem_lz_assay(), width = 0.96, x = 0.02, y = 0,
+            height = 0.9) +
   draw_label("Competitive lethal zygosis assay", x = 0.5, y = 0.98,
              hjust = 0.5, vjust = 1, size = 11, fontface = "bold")
 pA

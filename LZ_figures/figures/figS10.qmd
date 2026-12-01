@@ -176,52 +176,16 @@ pB <- ggplot(counts2, aes(RM, prop_w_ant, colour = RM)) +
   labs(x = "Recipient identity", y = "Recipient proportion",
        colour = "RM in recipient")
 
-# header schematics: native rebuilds on ONE shared component spec —
-# both canvases are 447 px tall, cells are 280x190 at y47-237, labels
-# share the y345 baseline, and brace/flask reuse the same rasters, so
-# every part renders at identical size across A and B (same px/inch).
-# Donor glyph follows schematic B's style: plasmid ring at the
-# cell's upper right with the tail crossing the cell edge.
-navy <- "#0b1e31"; plg <- "#595959"
-
-donor_glyph <- \(x, y) list(
-  rr(x, y, 280, 190, fill = "white", col = navy, lw = 2.5),
-  geom_polygon(data = ell(x + 182, y + 93, 66, 55), aes(x, y),
-               fill = plg),
-  geom_polygon(data = ell(x + 182, y + 93, 34, 28), aes(x, y),
-               fill = "white"),
-  geom_segment(aes(x = x + 228, y = y + 123, xend = x + 331,
-                   yend = y + 183),
-               colour = plg, linewidth = 2.2, lineend = "round")
-)
-brace_g <- image_read(here("assets", "s10_braceA.png"))  # 225x447
-flask_g <- image_read(here("assets", "s10_flaskA.png"))  # 243x280
-
-schemA <- ggplot() +
-  donor_glyph(77, 47) +
-  rr(748, 47, 280, 190, fill = "#8B0000", col = navy, lw = 2.5) +
-  rr(1408, 47, 280, 190, fill = "#FFA500", col = navy, lw = 2.5) +
-  geom_text(data = data.frame(t = c("50%", "25%", "25%"),
-                              x = c(525, 1155, 1790), y = 160),
-            aes(x, y, label = t), size = 3.6) +
-  geom_text(data = data.frame(t = "donor ± RP4", x = 217, y = 345),
-            aes(x, y, label = t), size = 3.4) +
-  geom_text(data = data.frame(t = c('italic(R)["ref"]',
-                                    'italic(R)["test"]'),
-                              x = c(888, 1548), y = 345),
-            aes(x, y, label = t), size = 3.6, parse = TRUE,
-            fontface = "bold") +
-  img_grob(brace_g, 1890, 0, 225, 447) +
-  img_grob(flask_g, 2145, 5, 243, 280) +
-  geom_text(data = data.frame(t = "3h agar\nmating", x = 2265, y = 360),
-            aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
-  scale_y_reverse() +
-  coord_fixed(xlim = c(0, 2388), ylim = c(447, 0), clip = "off") +
-  theme_void()
+# header schematics on one shared spec — both canvases 447 px tall,
+# cells 280x190 at y47-237, labels share the y345 baseline, and
+# brace/flask reuse the same rasters, so every part renders at
+# identical size in A and B. Panel A uses schem_lz_assay(), the same
+# native schematic as fig1 panel A (see R/schematic_helpers.R).
+schemA <- schem_lz_assay()
 
 schemB <- ggplot() +
   donor_glyph(77, 47) +
-  rr(748, 47, 280, 190, fill = "#FFA500", col = navy, lw = 2.5) +
+  rr(748, 47, 280, 190, fill = "#FFA500", col = navy_schem, lw = 2.5) +
   geom_text(data = data.frame(t = c("10%", "90%"),
                               x = c(525, 1174), y = 160),
             aes(x, y, label = t), size = 3.6) +
@@ -229,8 +193,10 @@ schemB <- ggplot() +
             aes(x, y, label = t), size = 3.4) +
   geom_text(data = data.frame(t = "recipient", x = 888, y = 345),
             aes(x, y, label = t), size = 3.4, fontface = "bold") +
-  img_grob(brace_g, 1320, 0, 225, 447) +
-  img_grob(flask_g, 1560, 5, 243, 280) +
+  img_grob(image_read(here("assets", "s10_braceA.png")),
+           1320, 0, 225, 447) +
+  img_grob(image_read(here("assets", "s10_flaskA.png")),
+           1560, 5, 243, 280) +
   geom_text(data = data.frame(t = "24h liquid\nmating\n(low density)",
                               x = 1680, y = 355),
             aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
