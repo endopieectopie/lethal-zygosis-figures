@@ -13,24 +13,11 @@ rows <- lapply(conds, function(cond) {
 })
 grid <- image_append(do.call(c, rows), stack = TRUE)   # 1031 x 872
 info <- image_info(grid); cat("grid:", info$width, "x", info$height, "\n")
-# header strip + left label strip
+# header strip + left label strip (kept as white space; labels are drawn
+# as editable draw_text overlays in figS1.qmd, not baked into the raster)
 W <- info$width; H <- info$height
 lab_w <- 120; head_h <- 56
 comp <- image_blank(W + lab_w, H + head_h, color = "white") |>
   image_composite(grid, offset = sprintf("+%d+%d", lab_w, head_h))
-# channel headers centred over each column
-for (i in seq_along(channels)) {
-  cx <- lab_w + (i - 0.5) * (W / 3)
-  comp <- image_annotate(comp, channels[i], size = 34, weight = 700,
-                         color = "black",
-                         location = sprintf("+%d+%d", round(cx - 60), 8))
-}
-# row labels centred on each row (2 lines, right-aligned feel via offset)
-for (i in seq_along(row_labs)) {
-  cy <- head_h + (i - 0.5) * (H / 4)
-  comp <- image_annotate(comp, row_labs[i], size = 30,
-                         color = "black",
-                         location = sprintf("+%d+%d", 2, round(cy - 38)))
-}
 image_write(comp, "assets/s1_grid.png")
 print(image_info(comp))

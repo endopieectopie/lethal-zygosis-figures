@@ -100,28 +100,76 @@ summary(aov(lm_D))
 The 12 cells were sliced from the supplied composite
 (`assets/image for fig S1 A.png`; columns −RP4, −RP4, +RP4, +RP4;
 rows GFP, PI, merge) into `assets/s1_cells/` and are re-assembled here
-as 4 condition rows × 3 channel columns under the `donor / Rtest-gfp`
-schematic (`assets/s1_schematic.png`, cropped from the same composite).
+as 4 condition rows × 3 channel columns. The grid is drawn with blank
+label strips (`R/make_s1_grid.R`) and labels overlaid as editable text;
+the `donor / Rtest-gfp` schematic is rebuilt natively from primitives.
 
 ```{r}
 #| label: figS1A-images
 #| fig-width: 3.5
 #| fig-height: 4.8
-# 12 cells pre-composited into one raster with uniform cells, white
-# gutters and baked row/column labels (R/make_s1_grid.R) — nested
-# plot_grid collapsed the last row, so the grid is drawn as a unit.
-micro_grid <- ggdraw() +
-  draw_image(here("assets", "s1_grid.png"))
+library(grid)
 
-schemA <- ggdraw() +
-  draw_image(here("assets", "s1_schematic.png"), width = 0.62,
-             x = 0.225, y = -0.12) +
-  draw_label("PI staining of single recipient strains",
-             x = 0.5, y = 0.99, hjust = 0.5, vjust = 1,
-             size = 9, fontface = "bold")
+# ---- schematic (native rebuild of s1_schematic.png) ------------------------
+navy <- "#0b1e31"
+schem <- ggplot() +
+  # header
+  geom_text(data = data.frame(t = "PI staining of single recipient strains",
+                              x = 657, y = 12),
+            aes(x, y, label = t), size = 3.0, fontface = "bold",
+            vjust = 0) +
+  # donor cell (outline) with plasmid glyph inside
+  rr(30, 55, 290, 165, fill = "white", col = navy, lw = 1.8) +
+  geom_polygon(data = ell(175, 140, 55, 52), aes(x, y), fill = NA,
+               colour = "#595959", linewidth = 1.6) +
+  geom_segment(aes(x = 205, y = 105, xend = 252, yend = 62),
+               colour = "#595959", linewidth = 3, lineend = "round") +
+  # recipient cell (green)
+  rr(850, 55, 290, 165, fill = "#37f001", col = navy, lw = 2.2) +
+  # mix fractions
+  geom_text(data = data.frame(t = "50%", x = c(500, 1225), y = 140),
+            aes(x, y, label = t), size = 3.8) +
+  # labels under cells
+  geom_text(data = data.frame(t = "donor", x = 175, y = 275),
+            aes(x, y, label = t), size = 3.4) +
+  geom_text(data = data.frame(t = "± RP4", x = 175, y = 340),
+            aes(x, y, label = t), size = 3.4) +
+  geom_text(data = data.frame(t = 'italic(R)["test"]*"-"*italic(gfp)',
+                              x = 995, y = 275),
+            aes(x, y, label = t), size = 3.4, parse = TRUE) +
+  geom_text(data = data.frame(t = "± EcoRV", x = 995, y = 340),
+            aes(x, y, label = t), size = 3.4) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, 1315), ylim = c(396, 0), clip = "off") +
+  theme_void()
+
+# ---- microscopy grid --------------------------------------------------------
+# label-free composite (1152 x 960 incl. white strips); editable labels at
+# pixel coords so positions are exact
+micro_grid <- ggplot() +
+  annotation_custom(
+    rasterGrob(image_read(here("assets", "s1_grid.png")),
+               interpolate = TRUE),
+    xmin = 0, xmax = 1152, ymin = 0, ymax = 960) +
+  # column headers (GFP / PI / merge)
+  geom_text(data = data.frame(t = c("GFP", "PI", "merge"),
+                              x = 120 + (c(0.5, 1.5, 2.5) * 1032/3),
+                              y = 30),
+            aes(x, y, label = t), size = 3.4, fontface = "bold") +
+  # row labels (donor plasmid / EcoRV status), right-aligned
+  geom_text(data = data.frame(
+              t = c("-RP4\n-EcoRV", "-RP4\n+EcoRV",
+                    "+RP4\n-EcoRV", "+RP4\n+EcoRV"),
+              x = 112,
+              y = 56 + (c(0.5, 1.5, 2.5, 3.5) * 904/4)),
+            aes(x, y, label = t), size = 3.0, hjust = 1,
+            lineheight = 0.9) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, 1152), ylim = c(960, 0)) +
+  theme_void()
 
 pA <- plot_grid(
-  schemA,
+  schem,
   micro_grid,
   ncol = 1, rel_heights = c(0.34, 1)
 )
@@ -137,8 +185,8 @@ pB <- ggplot(counts_S1, aes(plasmid, change_rec, fill = recipient)) +
   geom_point(position = position_dodge(0.75)) +
   sig_bracket_geoms(posthoc_B) +
   scale_fill_manual(values = rm_fills()) +
-  theme_lz() + theme(legend.position = "none") +
-  labs(x = "plasmid in donor strain", y = "change in\nRtest proportion",
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "plasmid in donor strain", y = "change in Rtest proportion",
        fill = "RM in recipient")
 pB
 ```
@@ -158,7 +206,7 @@ pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols, name = "Recipient",
                      labels = c("ref", "test")) +
-  theme_lz() +
+  theme_lz_nature() +
   theme(legend.position = "inside",
         legend.position.inside = c(0.035, 0.07),
         legend.justification = c(0, 0),
@@ -167,11 +215,11 @@ pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
         legend.box.background = element_rect(colour = "black",
                                              linewidth = 0.3, fill = "white"),
         legend.box.margin = margin(3, 6, 3, 6),
-        legend.title = element_text(size = 9, hjust = 0),
-        legend.text = element_text(size = 9),
+        legend.title = element_text(size = 8, hjust = 0),
+        legend.text = element_text(size = 8),
         legend.key.size = unit(0.9, "lines"),
         legend.margin = margin(4, 8, 4, 8)) +
-  labs(x = "plasmids in donor strain", y = "transconjugants\n(cells/uL)")
+  labs(x = "plasmids in donor strain", y = "transconjugants (cells/uL)")
 pC
 ```
 
@@ -188,8 +236,8 @@ pD <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_fill_manual(values = rm_fills()) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +
-  theme_lz() + theme(legend.position = "none") +
-  labs(x = "plasmids in donor strain", y = "recipients\n(cells/uL)")
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "plasmids in donor strain", y = "recipients (cells/uL)")
 pD
 ```
 
@@ -219,4 +267,9 @@ figS1 <- ggdraw(figS1) +
   letter("D", 0.004, 0.212)
 figS1
 save_fig(figS1, "figS1", width_in = 7, height_in = 9)
+# per-panel exports (NatRev: each panel as a separate file)
+save_fig(pA, "figS1_A", width_in = 3.5, height_in = 4.8)
+save_fig(pB, "figS1_B", width_in = 2.5, height_in = 3.5)
+save_fig(pC, "figS1_C", width_in = 6.5, height_in = 2)
+save_fig(pD, "figS1_D", width_in = 6.5, height_in = 2)
 ```

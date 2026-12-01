@@ -180,7 +180,7 @@ pB <- ggplot() +
   theme_lz_nature() +
   theme(strip.background = element_blank(),
         legend.position = "inside",
-        legend.position.inside = c(0.79, 0.70),
+        legend.position.inside = c(0.72, 0.68),
         legend.background = element_rect(fill = "white",
                                          colour = "grey70",
                                          linewidth = 0.3),
