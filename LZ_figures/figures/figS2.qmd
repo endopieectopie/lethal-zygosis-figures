@@ -56,20 +56,127 @@ fluo_reps <- fluo |>
 
 ### A — confocal microscopy, 3 h and 5 h
 
-The 8 frames (2048×2048) were taken from the supplied figure assembly
-(`figs_assembly/FigS2.pptx`), downscaled into `assets/s2_cells/` and
-composited with headers into `assets/s2_grid.png` by
-`R/make_s2_grid.R` — left pair: rfp-marked Rref × gfp-marked EcoRV
-recipient; right pair: the reciprocal marking. The marking/donor
-schematic above the grid is `assets/schematic figS2 head.png`; row
-times (3 h, 5 h) are baked into the grid on the right.
+Panel A is rebuilt natively from the objects inside
+`figs_assembly/FigS2.pptx`: cell icons are PowerPoint `roundRect`
+shapes (magenta/green fills), donor cells are outline rects, the RP4
+plasmid is an ellipse + line glyph, the marking enzyme is a scissors
+image, and every label is a positioned text box — so the artwork and
+the text were never rasterised together. Frames are placed at their
+slide coordinates (EMU units); all text is editable `geom_text`.
 
 ```{r}
 #| label: figS2A-images
 #| fig-width: 6.5
-#| fig-height: 5.4
-pA <- ggdraw() +
-  draw_image(here("assets", "s2_grid.png"))
+#| fig-height: 4.55
+library(grid)
+srcdir <- "C:/Users/dracm/Desktop/LZ_paper/extract/pptx/FigS2"
+
+# ---- rasters -------------------------------------------------------------
+# microscopy frames at their slide positions (1080000 EMU squares)
+frames <- data.frame(
+  file = file.path(srcdir, c("image3.tif", "image2.tif",
+                             "image5.tif", "image4.tif",
+                             "image7.tif", "image6.tif",
+                             "image9.tif", "image8.tif")),
+  x = c(1489664, 2667978, 4050334, 5215568,
+        1486815, 2679789, 4050334, 5215568),
+  y = c(1854333, 1848102, 1856849, 1854333,
+        rep(3131948, 4)))
+fr_grobs <- lapply(seq_len(nrow(frames)), function(i)
+  annotation_custom(
+    rasterGrob(image_resize(image_read(frames$file[i]), "500x500"),
+               interpolate = TRUE),
+    xmin = frames$x[i], xmax = frames$x[i] + 1080000,
+    ymin = frames$y[i], ymax = frames$y[i] + 1080000))
+
+# scissors enzyme icon (rotated 90 deg on placement, as in the slide)
+sci <- image_read(file.path(srcdir, "image1.png")) |> image_rotate(90)
+sci_grobs <- list(
+  annotation_custom(rasterGrob(sci),
+                    xmin = 2673886, xmax = 2673886 + 194747,
+                    ymin = 404967,  ymax = 404967 + 182940),
+  annotation_custom(rasterGrob(sci),
+                    xmin = 4670685, xmax = 4670685 + 194747,
+                    ymin = 316941,  ymax = 316941 + 182940))
+
+# ---- schematic shapes -----------------------------------------------------
+cell <- data.frame(                       # roundRect cells (top row)
+  x = c(2154893, 2609515, 4611245, 5065867),
+  y = c(320200,  437748,  325468,  443016),
+  w = 327340, h = 212421,
+  fill = c("#E699E6", "#37F001", "#E699E6", "#37F001"))
+don <- data.frame(                        # donor cells (outline only)
+  x = c(1791750, 3037183, 4282616, 5528048), y = 1282396,
+  w = 327176, h = 212421)
+
+rr <- function(x, y, w, h, fill, col = "grey20", lw = 0.8, r = 0.16)
+  annotation_custom(
+    roundrectGrob(gp = gpar(fill = fill, col = col, lwd = lw),
+                  r = unit(r, "snpc")),
+    xmin = x, xmax = x + w, ymin = y, ymax = y + h)
+cell_grobs <- c(
+  mapply(rr, cell$x, cell$y, cell$w, cell$h, cell$fill, SIMPLIFY = FALSE),
+  mapply(rr, don$x, don$y, don$w, don$h,
+         MoreArgs = list(fill = NA), SIMPLIFY = FALSE))
+
+# RP4 plasmid glyph = ellipse outline + short tail line
+ell <- function(cx, cy, rx, ry, n = 60)
+  data.frame(x = cx + rx * cos(seq(0, 2 * pi, len = n)),
+             y = cy + ry * sin(seq(0, 2 * pi, len = n)))
+plas <- rbind(
+  ell(3207978 + 129411/2, 1318227 + 116818/2, 129411/2, 116818/2) |> mutate(g = 1),
+  ell(5690863 + 129411/2, 1315417 + 116818/2, 129411/2, 116818/2) |> mutate(g = 2))
+tails <- data.frame(x = c(3330036, 5812921), y = c(1349934, 1347124),
+                    xend = c(3330036, 5812921) + 45853,
+                    yend = c(1349934, 1347124) + 26307)
+conn <- data.frame(x = c(3372101, 5854986), y = c(1376949, 1374139),
+                   xend = c(3372101, 5854986) + 94014,
+                   yend = c(1376949, 1374139) + 38184)
+
+# ---- labels (text-box positions, multi-line split) ------------------------
+bx  <- c(2522722, 4486016) + 576000/2   # two-line label boxes
+lab_top <- geom_text(
+  data = data.frame(
+    t = c("rfp", "gfp", "EcoRV", "rfp", "EcoRV", "gfp"),
+    x = c(2029664 + 576000/2, bx[1], bx[1], bx[2], bx[2],
+          4979074 + 576000/2),
+    y = c(530966 + 230832/2, 622064 + 369332/2 + c(-90000, 90000),
+          536234 + 369332/2 + c(-90000, 90000), 627332 + 230832/2) + 30000),
+  aes(x, y, label = t), size = 2.9, fontface = "italic")
+
+lab_don <- geom_text(
+  data = data.frame(
+    t = c("donor", "- RP4", "donor", "+ RP4",
+          "donor", "- RP4", "donor", "+ RP4"),
+    x = rep(c(1701328, 2989737, 4278146, 5566556) + 490787/2, each = 2),
+    y = rep(1485001 + 369332/2 + c(-80000, 80000), 4)),
+  aes(x, y, label = t), size = 2.9)
+
+lab_time <- geom_text(
+  data = data.frame(t = c("3h", "5h"),
+                    x = 6725288 + 380232/2,
+                    y = c(2293886, 3518060) + 307777/2),
+  aes(x, y, label = t), size = 3.4)
+
+pA <- ggplot() +
+  cell_grobs + fr_grobs + sci_grobs +
+  geom_segment(aes(x = x, y = y, xend = xend, yend = yend),
+               data = data.frame(x = c(1791750, 4283503),
+                                 y = c(1014916, 1012795),
+                                 xend = c(1791750, 4283503) + 1605958,
+                                 yend = c(1014916, 1012795)),
+               linewidth = 1) +
+  geom_polygon(data = plas, aes(x, y, group = g),
+               fill = NA, colour = "grey35", linewidth = 0.6) +
+  geom_segment(data = tails, aes(x = x, y = y, xend = xend, yend = yend),
+               colour = "grey35", linewidth = 0.6) +
+  geom_segment(data = conn, aes(x = x, y = y, xend = xend, yend = yend),
+               colour = "grey35", linewidth = 1.1) +
+  lab_top + lab_don + lab_time +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(1400000, 7150000),
+              ylim = c(4300000, 280000), clip = "off") +
+  theme_void()
 pA
 ```
 
@@ -92,8 +199,15 @@ pB <- ggplot() +
                 group = interaction(Donor, Recipient))) +
   facet_grid(~ Recipient) +
   scale_color_manual(values = donor_cols, name = "Donor") +
-  theme_lz() +
-  labs(x = "time (h)", y = "ratio RFP vs GFP\nfluorescence")
+  theme_lz_nature() +
+  theme(strip.background = element_blank(),
+        legend.position = "inside",
+        legend.position.inside = c(0.78, 0.88),
+        legend.background = element_rect(fill = "white",
+                                         colour = "grey70",
+                                         linewidth = 0.3),
+        legend.margin = margin(2, 4, 2, 4)) +
+  labs(x = "time (h)", y = "ratio RFP vs GFP")
 pB
 ```
 
@@ -102,13 +216,18 @@ pB
 ```{r}
 #| label: figS2-assembly
 #| fig-width: 7
-#| fig-height: 6.5
-figS2 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(1.5, 1))
+#| fig-height: 7.3
+# pA has a fixed EMU aspect (1.43 w/h) so needs ~4.9in at 7in wide;
+# pB ~2.4in -> rel_heights ~2:1
+figS2 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(2.04, 1))
 figS2 <- ggdraw(figS2) +
   draw_label("A", x = 0.004, y = 0.995, hjust = 0, vjust = 1,
              fontface = "bold", size = 14) +
-  draw_label("B", x = 0.004, y = 0.40, hjust = 0, vjust = 1,
+  draw_label("B", x = 0.004, y = 0.335, hjust = 0, vjust = 1,
              fontface = "bold", size = 14)
 figS2
-save_fig(figS2, "figS2", width_in = 7, height_in = 6.5)
+save_fig(figS2, "figS2", width_in = 7, height_in = 7.3)
+# per-panel exports (NatRev: each panel as a separate file)
+save_fig(pA, "figS2_A", width_in = 6.5, height_in = 4.55)
+save_fig(pB, "figS2_B", width_in = 6.5, height_in = 2.2)
 ```
