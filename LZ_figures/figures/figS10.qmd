@@ -133,16 +133,13 @@ pA <- ggplot(counts_summ) +
             lineheight = 0.9, inherit.aes = FALSE) +
   scale_color_manual(values = rtest_cols) +
   coord_cartesian(ylim = c(-0.78, 0.09)) +
-  theme_lz() +
-  theme(text = element_text(size = 12),
-        legend.position = "inside",
+  theme_lz_nature() +
+  theme(legend.position = "inside",
         legend.position.inside = c(0.02, 0.80),
         legend.justification.inside = c(0, 1),
         legend.background = element_rect(colour = "grey40",
                                          fill = scales::alpha("white", 0.9)),
-        legend.key.size = unit(0.3, "cm"),
-        legend.text = element_text(size = 9),
-        legend.title = element_text(size = 9)) +
+        legend.key.size = unit(0.3, "cm")) +
   labs(x = "change in Rtest proportion in absence of antibiotics",
        y = "change in Rtest proportion with antibiotic selection",
        col = "Rtest strain")
@@ -167,29 +164,85 @@ pB <- ggplot(counts2, aes(RM, prop_w_ant, colour = RM)) +
                          colour = strip_label, face = "bold"))) +
   scale_color_manual(values = rm_cols) +
   coord_cartesian(ylim = c(0, 1)) +
-  theme_lz() +
-  theme(text = element_text(size = 12),
-        panel.grid.major.x = element_blank(),
+  theme_lz_nature() +
+  theme(panel.grid.major.x = element_blank(),
         axis.text.x = element_blank(),
         axis.ticks.x = element_blank(),
         legend.position = "inside",
         legend.position.inside = c(0.86, 0.27),
         legend.background = element_rect(colour = "grey40",
                                          fill = scales::alpha("white", 0.9)),
-        legend.key.size = unit(0.3, "cm"),
-        legend.text = element_text(size = 9),
-        legend.title = element_text(size = 9)) +
+        legend.key.size = unit(0.3, "cm")) +
   labs(x = "Recipient identity", y = "Recipient proportion",
        colour = "RM in recipient")
 
-# header: one centred schematic per panel (built by
-# R/make_s10_header.R; scaled so their text heights match).
-# A is drawn at ~84% cell width offset right so it spans the plot
-# boundary (panel area) rather than the whole cell incl. axis margins.
+# header schematics: native rebuilds of schematic_A_trimmed.png
+# (2388x447) and `schematic fig210B.png` (980x314). Cells, plasmid
+# glyphs and all labels are editable; brace + flask kept as cropped
+# rasters (no text in them).
+navy <- "#0b1e31"; plg <- "#595959"
+ring_grey <- \(cx, cy, rx, ry, hx, hy) list(
+  geom_polygon(data = ell(cx, cy, rx, ry), aes(x, y), fill = plg),
+  geom_polygon(data = ell(cx, cy, hx, hy), aes(x, y), fill = "white")
+)
+
+schemA <- ggplot() +
+  rr(77, 48, 280, 190, fill = "white", col = navy, lw = 2.5) +
+  ring_grey(240, 130, 68, 55, 40, 30) +
+  geom_segment(aes(x = 278, y = 148, xend = 348, yend = 198),
+               colour = plg, linewidth = 2.2, lineend = "round") +
+  rr(748, 47, 280, 190, fill = "#8B0000", col = navy, lw = 2.5) +
+  rr(1408, 54, 281, 190, fill = "#FFA500", col = navy, lw = 2.5) +
+  geom_text(data = data.frame(t = c("50%", "25%", "25%"),
+                              x = c(525, 1155, 1820), y = 160),
+            aes(x, y, label = t), size = 3.6) +
+  geom_text(data = data.frame(t = "donor ± RP4", x = 200, y = 345),
+            aes(x, y, label = t), size = 3.4) +
+  geom_text(data = data.frame(t = c('italic(R)["ref"]',
+                                    'italic(R)["test"]'),
+                              x = c(888, 1548), y = 345),
+            aes(x, y, label = t), size = 3.8, parse = TRUE,
+            fontface = "bold") +
+  img_grob(image_read(here("assets", "s10_braceA.png")),
+           1890, 0, 225, 447) +
+  img_grob(image_read(here("assets", "s10_flaskA.png")),
+           2145, 5, 243, 280) +
+  geom_text(data = data.frame(t = "3h agar\nmating", x = 2260, y = 360),
+            aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, 2388), ylim = c(447, 0), clip = "off") +
+  theme_void()
+
+schemB <- ggplot() +
+  rr(23, 29, 114, 82, fill = "white", col = navy, lw = 2) +
+  ring_grey(97, 68, 27, 24, 13, 12) +
+  geom_segment(aes(x = 116, y = 82, xend = 158, yend = 108),
+               colour = plg, linewidth = 1.4, lineend = "round") +
+  rr(363, 31, 113, 78, fill = "#FFA500", col = navy, lw = 2) +
+  geom_text(data = data.frame(t = c("10%", "90%"), x = c(243, 560),
+                              y = 73),
+            aes(x, y, label = t), size = 3.4) +
+  geom_text(data = data.frame(t = "donor", x = 76, y = 165),
+            aes(x, y, label = t), size = 3.2) +
+  geom_text(data = data.frame(t = "recipient", x = 420, y = 175),
+            aes(x, y, label = t), size = 3.2, fontface = "bold") +
+  img_grob(image_read(here("assets", "s10_braceB.png")),
+           630, 2, 90, 312) +
+  img_grob(image_read(here("assets", "s10_flaskB.png")),
+           760, 5, 120, 118) +
+  geom_text(data = data.frame(t = "24h liquid\nmating\n(low density)",
+                              x = 975, y = 210),
+            aes(x, y, label = t), size = 3.0, hjust = 1,
+            lineheight = 0.95) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, 980), ylim = c(314, 0), clip = "off") +
+  theme_void()
+
+# A spans ~84% of its cell offset right (over the plot boundary);
+# B centred at ~60% so both schematics size-match their panels
 header <- plot_grid(
-  ggdraw() + draw_image(here("assets", "s10_headA.png"),
-                        width = 0.84, x = 0.10),
-  ggdraw() + draw_image(here("assets", "s10_headB.png")),
+  ggdraw() + draw_plot(schemA, width = 0.84, x = 0.10),
+  ggdraw() + draw_plot(schemB, width = 0.62, x = 0.19),
   nrow = 1, rel_widths = c(1.1, 1),
   labels = c("A", "B"), label_size = 14)
 
