@@ -29,6 +29,9 @@ book:
         - figures/figS9.qmd
         - figures/figS10.qmd
         - figures/figS11.qmd
+    - part: "Model"
+      chapters:
+        - figures/model.qmd
     - session.qmd
 
 format:

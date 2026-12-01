@@ -139,6 +139,12 @@ as in the manuscript figure.
 #| label: figS3-assembly
 #| fig-width: 7
 #| fig-height: 9
+#| fig-cap: >
+#|   Effect of RP4 knockout mutants (doriT, dtrbC, dtrbK) on lethal
+#|   zygosis. (A) Change in Rtest proportion for donor RP4 variants.
+#|   (B) Transconjugant and (C) recipient densities for Rref (dark red)
+#|   and Rtest (orange) across donor plasmids. Boxplot centre = median,
+#|   boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates.
 leg_fill <- get_legend(
   pA + theme(legend.position = "top",
              legend.box.margin = margin(0, 0, 0, 0)) +

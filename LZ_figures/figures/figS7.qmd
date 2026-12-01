@@ -69,6 +69,12 @@ counts_high$plasmid <- factor(counts_high$plasmid,
 #| label: figS7-assembly
 #| fig-width: 9
 #| fig-height: 6
+#| fig-cap: >
+#|   Transconjugant/recipient (T/R) ratio for RP4, pB10 and RIP113 donors
+#|   conjugated into each natural isolate recipient (3 h,
+#|   high-concentration mating). Detection-limit floor applied where no
+#|   transconjugant colonies were observed (triangles). Boxplot centre =
+#|   median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates.
 ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
 
 figS7 <- ggplot(counts_high,

@@ -195,6 +195,15 @@ pB
 #| label: figS2-assembly
 #| fig-width: 7
 #| fig-height: 7.3
+#| fig-cap: >
+#|   Outcome of competition between RM- and RM+ strains visualised by
+#|   confocal microscopy. EcoRV-carrying and RM-negative strains
+#|   reciprocally marked with RFP and GFP were competed in the presence
+#|   of donors with or without RP4 plasmid. The edge of spots was imaged
+#|   after 3 h or 5 h at 37 C. GFP is shown in green and RFP in magenta.
+#|   Graphs at the bottom show the ratio of red vs green fluorescence
+#|   over time, in the absence of donors (black), and with donors
+#|   without (dark red) or with RP4 (orange).
 # pA has a fixed EMU aspect (1.43 w/h) so needs ~4.9in at 7in wide;
 # pB ~2.4in -> rel_heights ~2:1
 figS2 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(2.04, 1))

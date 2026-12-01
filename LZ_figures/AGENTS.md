@@ -32,6 +32,10 @@ In RStudio: open `LZ_figures` as a project, use the Build/Render pane.
   `sig_bracket_geoms()`, `p_to_label()`.
 - `R/image_panels.R` — `prep_image()`, `merge_channels()`, `image_panel()`
   (scale bars), `save_fig()` -> pdf + png 300dpi + tiff 600dpi LZW.
+- `R/model.R` — R port of the metacommunity model (EvoEpiLab/
+  defence-diversity `model.py`). `steady_state_profile()`,
+  `run_sweep()`, `row_cost_matrix()`. Exploratory only — figures read
+  the published CSVs.
 - Per chapter: data → wrangle → stats → one chunk per panel → cowplot
   assembly. Knit panel figures land in `output/figures/knitr/`.
 - Stats reported in prose must be inline-computed (`r ` expressions),
@@ -40,6 +44,9 @@ In RStudio: open `LZ_figures` as a project, use the Build/Render pane.
 
 ## Data
 
-Raw data stays in `../data_for_paper/` (read-only input). Figure 5's
-metacommunity model has no upstream code — it is reimplemented in
-`figures/fig5.qmd` per the Methods section.
+Raw data stays in `../data_for_paper/` (read-only input). Figure 5 /
+figS11 read the published model sweep CSVs from
+`../data_for_paper/5_model/` (which also mirrors the reference
+`model.py`/`metrics.py` from EvoEpiLab/defence-diversity). The
+native-R port for new sweeps is `R/model.R`, documented and validated
+in `figures/model.qmd`.

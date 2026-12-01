@@ -102,6 +102,14 @@ pB
 #| label: figS8-assembly
 #| fig-width: 7
 #| fig-height: 7.5
+#| fig-cap: >
+#|   RP4 effect on cell death in natural isolates. (A) Confocal
+#|   microscopy images of GFP-marked recipients (green fluorescence)
+#|   after propidium iodide (PI) staining (red fluorescence), depending
+#|   on RP4 presence in donors and recipient identity, at 3 h.
+#|   (B) Intensity of PI fluorescence from 0 to 5 h; grey points are
+#|   individual regions of interest, black points and bars show
+#|   mean +/- s.e.m. per replicate.
 figS8 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(1.7, 1),
                    labels = c("A", "B"), label_size = 9)
 figS8

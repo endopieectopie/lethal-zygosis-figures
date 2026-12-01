@@ -444,6 +444,17 @@ pE
 #| label: fig4-assembly
 #| fig-width: 9
 #| fig-height: 9.5
+#| fig-cap: >
+#|   (A) E. coli isolates R1.9 and R3.1 sampled from grazing cattle in
+#|   the same field. (B) Change in gfp-marked recipient proportion after
+#|   3 h agar mating with donor +/- RP4; marking schemes shown above each
+#|   facet. (C) Confocal microscopy of the mating colonies (GFP green,
+#|   RFP magenta) and the RFP:GFP fluorescence ratio over time
+#|   (mean +/- SE). (D) R1.9 Type II RM locus (EcoO109IM, EcoO109IR,
+#|   EcoO109IREP); left, % 5mC at RGGNCCY sites in R1.9 vs R3.1; right,
+#|   transconjugant/recipient ratio for RP4 and pOX38 in R1.9 vs R1.9 dRM
+#|   recipients. (E) Change in R1.9 proportion vs R3.1 rfp with donor
+#|   +/- pOX38 for wt and dRM R1.9 variants.
 left_col <- plot_grid(
   pA, pB, pC,
   ncol = 1,

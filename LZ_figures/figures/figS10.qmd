@@ -72,6 +72,13 @@ counts2$plasmid <- factor(counts2$plasmid, levels = c("R1", "pRK100"))
 #| label: figS10-assembly
 #| fig-width: 7.2
 #| fig-height: 9.2
+#| fig-cap: >
+#|   (A) Change in Rtest proportion with antibiotic selection vs
+#|   without, for each plasmid-recipient pairing (mean +/- SE, n = 6);
+#|   y = x line shown. (B) Recipient proportion at 3 h for pairings that
+#|   select for the RM system carried by the test strain (R1 and pRK100
+#|   donors). Boxplot centre = median, boxes = Q1-Q3, whiskers =
+#|   1.5xIQR, dots = replicates.
 # panel A: opportunity cost (no selection) vs lethal zygosis (selection)
 # Rtest-strain colours: Darjeeling1 (same wes palette family as the
 # RM/recipient colours in Fig 3)

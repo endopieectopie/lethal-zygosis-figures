@@ -248,6 +248,14 @@ pD
 #| label: figS1-assembly
 #| fig-width: 7
 #| fig-height: 9
+#| fig-cap: >
+#|   (A) Confocal microscopy of competition between RM- and RM+ strains
+#|   (GFP-marked recipients, PI stain red) at colony edges after 3 h.
+#|   (B) Change in Rtest proportion for the RP4+pEcoRV donor condition
+#|   (same experiment as Fig 1B). (C) Transconjugant density and (D)
+#|   recipient density for Rref (dark red) and Rtest (orange) across
+#|   donor plasmids. Boxplot centre = median, boxes = Q1-Q3, whiskers =
+#|   1.5xIQR, dots = replicates (n = 6).
 # A + B portrait side by side on top; C, D stacked below
 figS1 <- plot_grid(
   plot_grid(pA, pB, nrow = 1, rel_widths = c(1.35, 1)),

@@ -33,6 +33,11 @@ edges <- read.csv(here("assets", "s9_edges.csv"))
 #| label: figS9-assembly
 #| fig-width: 5.2
 #| fig-height: 9.5
+#| fig-cap: >
+#|   Pangenome neighbourhood of the defence hotspot in the R1.9 and R3.1
+#|   genomes. Nodes are pangenome gene clusters in genomic order; edges
+#|   connect adjacent clusters in each genome. Orange = R1.9-only
+#|   clusters, blue = R3.1-only, grey = shared; square = tRNA.
 cls_cols <- c(R19only = "#E66100", R31only = "#0072B2",
               shared = "grey50")
 

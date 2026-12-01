@@ -72,6 +72,14 @@ posthoc_A <- posthoc_A |>
 #| label: figS4-assembly
 #| fig-width: 5
 #| fig-height: 4
+#| fig-cap: >
+#|   Effect of RP4 carriage in recipients on lethal zygosis. Change in
+#|   Rtest proportion in competition with a donor carrying no plasmid
+#|   (salmon) or RP4v2 (teal), for test recipients carrying no defence
+#|   (none), EcoRV, or EcoRV plus a resident RP4. Boxplot centre =
+#|   median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates (n = 6).
+#|   Brackets: emmeans pairwise contrasts of donor plasmid within each
+#|   recipient (*** p < 0.001).
 figS4 <- ggplot(counts_S4,
                 aes(recipient, change_rec, fill = plasmid)) +
   geom_boxplot(outlier.shape = NA,

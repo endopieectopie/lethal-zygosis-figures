@@ -56,6 +56,12 @@ summary(aov(lm1))
 #| label: figS6-assembly
 #| fig-width: 7.5
 #| fig-height: 4.5
+#| fig-cap: >
+#|   Competitions carried out in liquid medium. (A) Change in Rtest
+#|   proportion by recipient RM carriage and donor plasmid.
+#|   (B) Transconjugant/recipient ratio on the same pairings. Boxplot
+#|   centre = median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots =
+#|   replicates.
 pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +

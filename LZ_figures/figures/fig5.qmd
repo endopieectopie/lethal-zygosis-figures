@@ -276,6 +276,17 @@ pC
 #| label: fig5-assembly
 #| fig-width: 9
 #| fig-height: 8
+#| fig-cap: >
+#|   (A) Schematic of the model: three defence systems (D1-D3), each
+#|   protecting against one phage; eight genotypes per community
+#|   (presence/absence of each defence); eight communities linked by
+#|   migration, each with its own cost per defence. (B) Proportion of
+#|   genotypes at equilibrium that carry a defence system vs that
+#|   average cost across communities. (C) Number of genotypes coexisting
+#|   at equilibrium vs the variability in costs between communities
+#|   (mean pairwise Euclidean distance between community cost profiles).
+#|   Each point is one of 10,000 simulated cost configurations
+#|   (continuous sweep; see Fig. S10 for the binary parametrisation).
 fig5 <- plot_grid(
   ggdraw() + draw_label("A", x = 0.01, y = 0.98, hjust = 0, vjust = 1,
                         fontface = "bold", size = 9),

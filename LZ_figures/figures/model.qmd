@@ -1,0 +1,117 @@
+# Metacommunity model {#sec-model}
+
+```{r setup, include=FALSE}
+source(here::here("R", "_setup.R"))
+source(here::here("R", "model.R"))
+```
+
+The metacommunity model behind Figure 5 and Figure S11 was published
+with its own repository — [`EvoEpiLab/defence-diversity`](https://github.com/EvoEpiLab/defence-diversity)
+(Python / scipy). A copy of its `model.py` and the resulting sweep
+CSVs live in `data_for_paper/5_model/`.
+
+`R/model.R` is a faithful R port of that simulation. The figure
+chapters **still read the published CSVs** — nothing in this chapter
+feeds the manuscript figures — but the port lets new configurations
+be explored without leaving R, and the live check below confirms the
+two implementations agree.
+
+## Model definition
+
+As described in the manuscript Methods (*Metacommunity model*):
+
+- **8 communities** linked by symmetric migration (rate `m = 0.01`)
+- **3 phages** with uniform impact (`0.2` on every vulnerable strain)
+- **3 defence systems**, each protecting against one phage
+- **8 genotypes** — one per combination of defences (`000` … `111`)
+
+Each community has its own cost for each defence; a genotype's cost is
+the sum of the costs of the defences it carries. Dynamics follow
+logistic growth (carrying capacity `K = 100`, `r0 = 1`), minus defence
+costs, phage impact on undefended strains, and background death (0.1),
+plus migration:
+
+$$dB/dt \;=\; r_0\,B\left(1-\frac{N}{K}\right) \;-\; c\,B \;-\; p\,B \;+\; m\,(\mathrm{MIG}\,B) \;-\; 0.1\,B$$
+
+Each configuration is integrated to $t = 10^5$ with LSODA (the same
+Fortran solver scipy's `solve_ivp` uses, via `deSolve::ode`). A
+genotype counts as present if its abundance exceeds $10^{-3}$ in at
+least one community.
+
+## A worked run
+
+`steady_state_profile()` takes one 8 × 3 cost matrix (per-community
+cost of each defence) and returns the steady state:
+
+```{r worked-example}
+# a configuration pulled from the published continuous sweep
+sweep <- read.csv(lz_data("5_model", "continuous_sweep.csv"),
+                  check.names = FALSE)
+
+cost_matrix <- row_cost_matrix(sweep[5000, ])
+cost_matrix   # rows = communities, cols = cost of D1, D2, D3
+
+res <- steady_state_profile(cost_matrix)
+
+tibble(genotype = GENOTYPE_LABELS,
+       present  = res$present,
+       total_abundance = res$totals)
+```
+
+## Validation against the published output
+
+Every row of the sweep CSVs contains its own cost matrix, so the R
+port can be rerun on the exact published configurations and compared
+directly. A 300-row sample of each sweep (~15 s):
+
+```{r validation}
+set.seed(0)
+check <- function(sw, n = 150) {
+  idx <- sample(nrow(sw), n)
+  vapply(idx, \(i) {
+    res <- steady_state_profile(row_cost_matrix(sw[i, ]))
+    identical(paste(GENOTYPE_LABELS[res$present], collapse = ","),
+              sw$genotypes_present[i])
+  }, logical(1))
+}
+
+tibble(mode = c("continuous", "binary"),
+       configs_checked = 150,
+       exact_genotype_matches = c(
+         sum(check(sweep)),
+         sum(check(read.csv(lz_data("5_model", "binary_sweep.csv"),
+                            check.names = FALSE)))))
+```
+
+Full-sweep verification (all 10,000 + 6,435 rows) reproduces the
+published genotype sets exactly; the sample above runs live at render
+time. Per-configuration equilibrium is also insensitive to the random
+initial condition — the published runs used NumPy's
+`RandomState(42)`, which R cannot reproduce bit-for-bit, but the
+present/absent outcome is unchanged for any uniform start.
+
+## Running a new sweep
+
+`run_sweep()` accepts a list (or 8 × 3 × n array) of cost matrices and
+returns a data frame in the same layout as the repository's
+`results/<mode>_sweep.csv`, ready for `add_model_metrics()`:
+
+```{r new-sweep}
+# five toy configurations: escalating cost of D1 in community 1
+new_costs <- lapply(seq(0, 0.4, length.out = 5), \(c1) {
+  cm <- matrix(0.16, NUM_COMM, NUM_DEFENSES)
+  cm[1, 1] <- c1
+  cm
+})
+
+new_rows <- run_sweep(new_costs)
+new_rows |>
+  select(num_genotypes_equilibrium, genotypes_present) |>
+  mutate(cost_d1_comm1 = seq(0, 0.4, length.out = 5), .before = 1)
+```
+
+The two published sweep modes can be regenerated the same way —
+`binary` is the exhaustive set of 6,435 combinations of the 8 possible
+`{0.15, 0.25}` cost profiles across communities; `continuous` is 10,000
+random draws stratified by number of distinct profiles (see the
+repository README for exact sampling details).

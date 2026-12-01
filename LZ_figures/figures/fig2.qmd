@@ -144,6 +144,15 @@ pC
 #| label: fig2-assembly
 #| fig-width: 7.5
 #| fig-height: 5.5
+#| fig-cap: >
+#|   (A) Change in Rtest proportion after competition with donors
+#|   carrying each of 11 plasmids, for RM- (white) and RM+ EcoRV (grey)
+#|   test recipients, across agar treatments. Brackets: emmeans pairwise
+#|   contrasts of recipient_RM within each plasmid x treatment,
+#|   Tukey-adjusted, p < 0.05 only. (B, C) For EcoRV recipients: change
+#|   in Rtest proportion against (B) log10 transfer efficiency into the
+#|   reference recipient and (C) restriction efficiency (bias in transfer
+#|   against Rtest). Points coloured by donor plasmid.
 fig2 <- plot_grid(
   plot_grid(pA + theme(legend.position = "none"), legend_RM,
             nrow = 1, rel_widths = c(2, 0.3), labels = c("A", ""),

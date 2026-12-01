@@ -173,6 +173,14 @@ pC
 #| label: fig1-assembly
 #| fig-width: 5
 #| fig-height: 5
+#| fig-cap: >
+#|   EcoRV carriage leads to death in the presence of conjugative plasmid
+#|   RP4 by preventing plasmid establishment. (A) Experimental design.
+#|   (B) Change in proportion of Rtest vs Rref recipients with donor
+#|   carrying no plasmid or RP4. (C) PI fluorescence intensity over 5 h by
+#|   RP4/EcoRV presence. Boxplot centre = median, boxes = Q1-Q3, whiskers
+#|   = 1.5xIQR, dots = replicates (n = 6). RP4+pEcoRV donor data, density
+#|   panels and microscopy images are in Figure S1.
 fig1 <- plot_grid(
   pA, pB, pC,
   nrow = 3, labels = c("A", "B", "C"), label_size = 9,
