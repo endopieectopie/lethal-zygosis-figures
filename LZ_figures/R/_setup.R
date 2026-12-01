@@ -32,7 +32,9 @@ theme_set(theme_lz())
 dir.create(file.path(PROJ_OUT, "figures", "knitr"),
            recursive = TRUE, showWarnings = FALSE)
 knitr::opts_chunk$set(
-  fig.path = file.path(PROJ_OUT, "figures", "knitr") |>
+  # relative to each chapter's render dir (figures/) — absolute Windows
+  # paths get sanitised by quarto into a mangled "C-/..." tree
+  fig.path = file.path("..", "output", "figures", "knitr") |>
     paste0("/"),
   dev = c("png", "pdf")
 )
