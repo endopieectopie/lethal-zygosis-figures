@@ -196,9 +196,9 @@ schemB <- ggplot() +
   img_grob(image_read(here("assets", "s10_braceA.png")),
            1320, 0, 225, 447) +
   img_grob(image_read(here("assets", "s10_flaskB.png")),
-           1553, 5, 254, 280) +
+           1540, 0, 280, 305) +
   geom_text(data = data.frame(t = "24h liquid\nmating\n(low density)",
-                              x = 1680, y = 372),
+                              x = 1680, y = 398),
             aes(x, y, label = t), size = 3.2, lineheight = 0.95) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1810), ylim = c(447, 0), clip = "off") +
