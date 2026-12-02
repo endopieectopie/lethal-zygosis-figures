@@ -39,13 +39,6 @@ fluo <- fluo |>
   droplevels() |>
   mutate(facet = interaction(Donor, Recipient, sep = " ",
                              lex.order = TRUE))
-
-fluo_reps <- fluo |>
-  summarise(mean = mean(red_mean, na.rm = TRUE),
-            sd   = sd(red_mean, na.rm = TRUE),
-            se   = sd / sqrt(n()),
-            .by  = c(Time.point, treatment, replicate, Donor, Recipient,
-                     facet))
 ```
 
 ## Plots
@@ -84,15 +77,9 @@ pA
 #| label: figS8B
 #| fig-width: 6.5
 #| fig-height: 2.5
-pB <- ggplot() +
-  geom_jitter(data = fluo,
-              aes(as.factor(Time.point), red_mean),
-              width = 0.15, height = 0, size = 0.3, col = "gray") +
-  geom_point(data = fluo_reps,
-             aes(as.factor(Time.point), mean), size = 1.2) +
-  geom_segment(data = fluo_reps,
-               aes(x = as.factor(Time.point), xend = as.factor(Time.point),
-                   y = mean - se, yend = mean + se)) +
+pB <- ggplot(fluo, aes(as.factor(Time.point), red_mean)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, height = 0, size = 0.5, col = "gray40") +
   facet_wrap(~ facet, nrow = 1) +
   theme_lz_nature() +
   theme(panel.grid.major.x = element_blank(),

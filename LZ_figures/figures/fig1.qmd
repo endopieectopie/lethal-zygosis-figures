@@ -157,20 +157,10 @@ pB
 
 ```{r}
 #| label: fig1C
-fluo_reps <- fluo |>
-  group_by(Time.point, treatment, replicate, Donor, Recipient) |>
-  summarise(mean = mean(red_mean, na.rm = TRUE),
-            sd   = sd(red_mean, na.rm = TRUE),
-            se   = sd / sqrt(n()), .groups = "drop")
-
-pC <- ggplot() +
-  geom_jitter(data = fluo, aes(as.factor(Time.point), red_mean),
-              width = 0.15, height = 0, size = 0.1, col = "gray",
+pC <- ggplot(fluo, aes(as.factor(Time.point), red_mean)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, height = 0, size = 0.5, col = "gray40",
               seed = SEED) +
-  geom_point(data = fluo_reps, aes(as.factor(Time.point), mean), size = 0.5) +
-  geom_segment(data = fluo_reps,
-               aes(x = as.factor(Time.point), xend = as.factor(Time.point),
-                   y = mean - se, yend = mean + se)) +
   facet_grid(~ replicate) +
   theme_lz_nature() +
   theme(panel.grid.major.x = element_blank(),
