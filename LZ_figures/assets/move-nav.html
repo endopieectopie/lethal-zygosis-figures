@@ -1,0 +1,13 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector("nav.page-navigation");
+    var main = document.getElementById("quarto-document-content");
+    var header = document.getElementById("title-block-header");
+    if (!nav || !main) return;
+    if (header && header.parentNode === main) {
+      main.insertBefore(nav, header.nextSibling);
+    } else {
+      main.insertBefore(nav, main.firstChild);
+    }
+  });
+</script>

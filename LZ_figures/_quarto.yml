@@ -47,7 +47,9 @@ format:
     code-fold: show
     code-tools: true
     fig-dpi: 150
+    page-layout: full
     css: assets/book.css
+    include-after-body: assets/move-nav.html
 
 execute:
   echo: true
