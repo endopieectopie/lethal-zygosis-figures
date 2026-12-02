@@ -137,7 +137,7 @@ schem <- ggplot() +
             vjust = 0) +
   # donor cell (outline) with plasmid glyph inside
   rr(30, 55, 290, 165, fill = "white", col = navy, lw = 1.8) +
-  plasmid_img(204, 137, ring_dia = 91) +
+  plasmid_img(241, 137, ring_dia = 91) +
   # recipient cell (green)
   rr(850, 55, 290, 165, fill = "#37f001", col = navy, lw = 2.2) +
   # mix fractions

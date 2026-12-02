@@ -212,12 +212,12 @@ schemB <- ggplot() +
   rr(5,   24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
   rr(245,  7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
   rr(243, 226, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  plasmid_img(112, 104, ring_dia = 80) +
+  plasmid_img(121, 104, ring_dia = 80) +
   # right group: donor + R3.1 gfp (top) / R1.9 rfp (bottom)
   rr(985,  24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
   rr(1242,  8, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
   rr(1240, 228, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
-  plasmid_img(1092, 104, ring_dia = 80) +
+  plasmid_img(1101, 104, ring_dia = 80) +
   # strain labels, centred on their cells
   geom_text(data = data.frame(
               t = c("R3.1 rfp", "R1.9 gfp", "R3.1 gfp", "R1.9 rfp"),
@@ -401,7 +401,7 @@ pD
 schemE <- ggplot() +
   # donor cell + plasmid glyph
   rr(11, 4, 256, 170, fill = "#e2e2e2", col = navy, lw = 2) +
-  plasmid_img(170, 89, ring_dia = 94) +
+  plasmid_img(186, 89, ring_dia = 94) +
   # recipients: R1.9 (grey outline) and R3.1 rfp (magenta)
   rr(648, 4, 258, 170, fill = "white", col = navy, lw = 2) +
   rr(1180, 4, 256, 170, fill = "#e699e6", col = navy, lw = 2) +

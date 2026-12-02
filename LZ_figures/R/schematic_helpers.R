@@ -57,7 +57,7 @@ donor_glyph <- function(x, y, w = 280, h = 190) {
   s <- w / 280          # scale factor vs the 280x190 reference cell
   list(
     rr(x, y, w, h, fill = "white", col = navy_schem, lw = 2.5),
-    plasmid_img(x + 0.62 * w, y + 0.50 * h, ring_dia = 104 * s)
+    plasmid_img(x + 0.677 * w, y + 0.50 * h, ring_dia = 104 * s)
   )
 }
 

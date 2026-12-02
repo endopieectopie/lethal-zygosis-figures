@@ -125,7 +125,7 @@ sci_grobs <- lapply(cell$cx[c(2, 3)], function(cx)
 
 # plasmid + pilus overlay on the +RP4 donor cells (cols 2 and 4)
 plas_grobs <- lapply(cc[c(2, 4)], function(cx)
-  plasmid_img(cx + 0.12 * dw, y_don + dh/2, ring_dia = 0.5 * dh))
+  plasmid_img(cx + 0.5 * dw - 0.43 * dh, y_don + dh/2, ring_dia = 0.5 * dh))
 
 # ---- labels ---------------------------------------------------------------
 lab_top <- geom_text(
