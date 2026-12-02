@@ -92,7 +92,7 @@ pB <- ggplot() +
         strip.text = element_blank(),
         strip.background = element_blank(),
         plot.margin = margin(5.5, 55, 5.5, 10)) +
-  labs(x = "time (h)", y = "PI intensity")
+  labs(x = "time (h)", y = "PI fluorescence intensity")
 pB
 ```
 

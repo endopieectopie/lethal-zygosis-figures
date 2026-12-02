@@ -1,15 +1,15 @@
 # Figure 5 — Metacommunity model {#sec-fig5}
 
 > **Working caption** (revise with manuscript): (A) Schematic of the
-> model: three defence systems (D1–D3), each protecting against one
+> model: three defense systems (D1–D3), each protecting against one
 > phage; eight genotypes per community (presence/absence of each
-> defence); eight communities linked by migration, each with its own
-> cost per defence. (B) Proportion of genotypes at equilibrium that
-> carry a defence system vs that defence's average cost across
+> defense); eight communities linked by migration, each with its own
+> cost per defense. (B) Proportion of genotypes at equilibrium that
+> carry a defense system vs that defense's average cost across
 > communities. (C) Number of genotypes coexisting at equilibrium vs the
 > variability in costs between communities (mean pairwise Euclidean
 > distance between community cost profiles). Each point is one of
-> 10,000 simulated cost configurations (continuous sweep; see Fig. S10
+> 10,000 simulated cost configurations (continuous sweep; see Fig. S11
 > for the binary parametrisation).
 
 ```{r}
@@ -21,7 +21,7 @@ source(here::here("R", "_setup.R"))
 ## Data
 
 Simulation output from the model repository
-(`github.com/EvoEpiLab/defence-diversity`, `results/`). One row per
+(`github.com/EvoEpiLab/defense-diversity`, `results/`). One row per
 cost configuration: per-community costs (`community_j_cD`), the
 genotypes present at equilibrium and their abundances. No
 resimulation needed — derived metrics are recomputed below exactly as
@@ -75,7 +75,7 @@ roundrect_df <- function(xmin, xmax, ymin, ymax, r = 2, n = 12) {
     cxs, cys, ang))
 }
 
-# phage glyphs: rendered bacteriophage (Phage.avif) tinted per defence
+# phage glyphs: rendered bacteriophage (Phage.avif) tinted per defense
 phage_imgs <- lapply(
   here::here("assets", sprintf("phage_%s.png", names(def_cols))),
   png::readPNG)
@@ -109,8 +109,8 @@ pd <- pd +
   scale_fill_manual(values = def_cols, guide = "none") +
   annotate("text", x = bx, y = 43.6, label = names(def_cols),
            colour = lbl_col, size = 2.8, fontface = "bold") +
-  # blunt-ended (inhibition) connectors: each defence blocks its own
-  # phage, drawn in the defence's line colour
+  # blunt-ended (inhibition) connectors: each defense blocks its own
+  # phage, drawn in the defense's line colour
   geom_segment(data = data.frame(x = bx, y = 38.2, yend = 34.8),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
@@ -118,14 +118,14 @@ pd <- pd +
                                  y = 34.8, yend = 34.8),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
-# tinted phage images below each defence square (rect keeps the
+# tinted phage images below each defense square (rect keeps the
 # 1202x1471 image aspect: w/h = 0.817)
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
                                xmin = bx[i] - 3.68, xmax = bx[i] + 3.68,
                                ymin = 23.6, ymax = 32.6,
                                interpolate = TRUE)
-# ---- middle block: 8 genotypes x 3 defence boxes ----
+# ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
 gy <- seq(41.3, 20.3, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
@@ -277,16 +277,16 @@ pC
 #| fig-width: 9
 #| fig-height: 8
 #| fig-cap: >
-#|   (A) Schematic of the model: three defence systems (D1-D3), each
+#|   (A) Schematic of the model: three defense systems (D1-D3), each
 #|   protecting against one phage; eight genotypes per community
-#|   (presence/absence of each defence); eight communities linked by
-#|   migration, each with its own cost per defence. (B) Proportion of
-#|   genotypes at equilibrium that carry a defence system vs that
+#|   (presence/absence of each defense); eight communities linked by
+#|   migration, each with its own cost per defense. (B) Proportion of
+#|   genotypes at equilibrium that carry a defense system vs that
 #|   average cost across communities. (C) Number of genotypes coexisting
 #|   at equilibrium vs the variability in costs between communities
 #|   (mean pairwise Euclidean distance between community cost profiles).
 #|   Each point is one of 10,000 simulated cost configurations
-#|   (continuous sweep; see Fig. S10 for the binary parametrisation).
+#|   (continuous sweep; see Fig. S11 for the binary parametrisation).
 fig5 <- plot_grid(
   ggdraw() + draw_label("A", x = 0.01, y = 0.98, hjust = 0, vjust = 1,
                         fontface = "bold", size = 9),

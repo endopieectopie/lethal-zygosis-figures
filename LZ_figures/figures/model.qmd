@@ -6,7 +6,7 @@ source(here::here("R", "model.R"))
 ```
 
 The metacommunity model behind Figure 5 and Figure S11 was published
-with its own repository — [`EvoEpiLab/defence-diversity`](https://github.com/EvoEpiLab/defence-diversity)
+with its own repository — [`EvoEpiLab/defense-diversity`](https://github.com/EvoEpiLab/defense-diversity)
 (Python / scipy). A copy of its `model.py` and the resulting sweep
 CSVs live in `data_for_paper/5_model/`.
 
@@ -22,12 +22,12 @@ As described in the manuscript Methods (*Metacommunity model*):
 
 - **8 communities** linked by symmetric migration (rate `m = 0.01`)
 - **3 phages** with uniform impact (`0.2` on every vulnerable strain)
-- **3 defence systems**, each protecting against one phage
-- **8 genotypes** — one per combination of defences (`000` … `111`)
+- **3 defense systems**, each protecting against one phage
+- **8 genotypes** — one per combination of defenses (`000` … `111`)
 
-Each community has its own cost for each defence; a genotype's cost is
-the sum of the costs of the defences it carries. Dynamics follow
-logistic growth (carrying capacity `K = 100`, `r0 = 1`), minus defence
+Each community has its own cost for each defense; a genotype's cost is
+the sum of the costs of the defenses it carries. Dynamics follow
+logistic growth (carrying capacity `K = 100`, `r0 = 1`), minus defense
 costs, phage impact on undefended strains, and background death (0.1),
 plus migration:
 
@@ -41,7 +41,7 @@ least one community.
 ## A worked run
 
 `steady_state_profile()` takes one 8 × 3 cost matrix (per-community
-cost of each defence) and returns the steady state:
+cost of each defense) and returns the steady state:
 
 ```{r worked-example}
 # a configuration pulled from the published continuous sweep

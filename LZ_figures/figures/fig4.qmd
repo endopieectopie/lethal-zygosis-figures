@@ -344,7 +344,7 @@ gcomp <- ggplot(counts_met_plot, aes(I, fill = strain, col = strain)) +
         legend.background = element_rect(colour = "black", linewidth = 0.3,
                                          fill = "white"),
         legend.margin = margin(3, 6, 3, 6)) +
-  labs(x = "% 5mC at RGGNCCY", y = "nb of sites",
+  labs(x = "% 5mC at RGGNCCY", y = "number of sites",
        fill = "Strain", colour = "Strain")
 
 g_tra <- ggplot(counts_tra,
@@ -367,7 +367,7 @@ g_tra <- ggplot(counts_tra,
                                          fill = "white"),
         legend.margin = margin(3, 6, 3, 6)) +
   guides(shape = "none", colour = guide_legend(title = "Plasmid")) +
-  labs(x = "recipient", y = "T/R ratio")
+  labs(x = "recipient", y = "transconjugants / recipients")
 
 pD <- plot_grid(
   schemD,

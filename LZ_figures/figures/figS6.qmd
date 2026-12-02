@@ -68,7 +68,7 @@ pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
   facet_grid(~ plasmid) +
   theme_lz_nature() +
   theme(strip.background = element_blank()) +
-  labs(x = "RM in test recipient", y = "change in Rt proportion")
+  labs(x = "RM in test recipient", y = "change in Rtest proportion")
 
 pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
   geom_boxplot(outlier.shape = NA) +
@@ -77,7 +77,7 @@ pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
   scale_y_log10() +
   theme_lz_nature() +
   theme(strip.background = element_blank()) +
-  labs(x = "RM in test recipient", y = "T/R ratio")
+  labs(x = "RM in test recipient", y = "transconjugants / recipients")
 
 figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),
                    align = "v", axis = "l", labels = c("A", "B"),

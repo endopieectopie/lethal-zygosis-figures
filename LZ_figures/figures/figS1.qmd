@@ -220,7 +220,7 @@ pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
         legend.text = element_text(size = 8),
         legend.key.size = unit(0.9, "lines"),
         legend.margin = margin(4, 8, 4, 8)) +
-  labs(x = "plasmids in donor strain", y = "transconjugants (cells/uL)")
+  labs(x = "plasmids in donor strain", y = "transconjugants (cells/µL)")
 pC
 ```
 
@@ -238,7 +238,7 @@ pD <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +
   theme_lz_nature() + theme(legend.position = "none") +
-  labs(x = "plasmids in donor strain", y = "recipients (cells/uL)")
+  labs(x = "plasmids in donor strain", y = "recipients (cells/µL)")
 pD
 ```
 

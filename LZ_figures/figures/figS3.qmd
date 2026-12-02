@@ -108,7 +108,7 @@ pB <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_color_manual(values = recipient_cols, name = "Recipient",
                      labels = c("ref", "test")) +
   theme_lz_nature() + theme(legend.position = "none") +
-  labs(x = "RP4 variant", y = "transconjugants (cells/uL)")
+  labs(x = "RP4 variant", y = "transconjugants (cells/µL)")
 pB
 ```
 
@@ -126,7 +126,7 @@ pC <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
   scale_y_log10() +
   scale_color_manual(values = recipient_cols) +
   theme_lz_nature() + theme(legend.position = "none") +
-  labs(x = "RP4 variant", y = "recipients (cells/uL)")
+  labs(x = "RP4 variant", y = "recipients (cells/µL)")
 pC
 ```
 

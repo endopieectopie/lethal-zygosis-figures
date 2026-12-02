@@ -2,11 +2,11 @@
 
 > **Working caption** (revise with SI draft): In the binary-cost model,
 > greater variability of defense costs among communities supports more
-> coexisting genotypes. (A) Number of distinct defence-cost profiles
+> coexisting genotypes. (A) Number of distinct defense-cost profiles
 > across the eight communities vs number of genotypes at equilibrium.
 > (B) Mean pairwise Euclidean distance between community cost profiles
 > vs number of genotypes at equilibrium. Each point is one of 6,435
-> model configurations (defence costs drawn from {0.15, 0.25} — below
+> model configurations (defense costs drawn from {0.15, 0.25} — below
 > and above the phage-mortality threshold).
 
 ```{r}
@@ -18,7 +18,7 @@ source(here::here("R", "_setup.R"))
 ## Data
 
 `5_model/binary_sweep.csv` — 6,435 configurations of the metacommunity
-model with binary defence costs.
+model with binary defense costs.
 
 ```{r}
 #| label: data
@@ -42,11 +42,11 @@ sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 #| fig-cap: >
 #|   In the binary-cost model, greater variability of defense costs
 #|   among communities supports more coexisting genotypes. (A) Number of
-#|   distinct defence-cost profiles across the eight communities vs
+#|   distinct defense-cost profiles across the eight communities vs
 #|   number of genotypes at equilibrium. (B) Mean pairwise Euclidean
 #|   distance between community cost profiles vs number of genotypes at
 #|   equilibrium. Each point is one of 6,435 model configurations
-#|   (defence costs drawn from {0.15, 0.25} -- below and above the
+#|   (defense costs drawn from {0.15, 0.25} -- below and above the
 #|   phage-mortality threshold).
 # y jitter +-0.20, xlim as in plot_genotype_vs_euc.py (binary mode)
 pA <- ggplot(sweep, aes(n_profiles, num_genotypes_equilibrium)) +

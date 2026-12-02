@@ -90,7 +90,7 @@ figS7 <- ggplot(counts_high,
         strip.background = element_blank(),
         legend.position = "none") +
   guides(shape = "none") +
-  labs(x = "recipient", y = "T/R ratio")
+  labs(x = "recipient", y = "transconjugants / recipients")
 figS7
 save_fig(figS7, "figS7", width_in = 9, height_in = 6)
 ```

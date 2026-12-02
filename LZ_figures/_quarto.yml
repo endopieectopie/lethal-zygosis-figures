@@ -32,6 +32,9 @@ book:
     - part: "Model"
       chapters:
         - figures/model.qmd
+    - part: "Tables"
+      chapters:
+        - tables.qmd
     - session.qmd
 
 format:

@@ -163,7 +163,7 @@ pC <- ggplot() +
   theme_lz_nature() +
   theme(panel.grid.major.x = element_blank(),
         strip.background = element_blank()) +
-  labs(x = "time (h)", y = "PI intensity")
+  labs(x = "time (h)", y = "PI fluorescence intensity")
 pC
 ```
 

@@ -1,0 +1,57 @@
+# Supplementary tables {#sec-tables}
+
+```{r setup, include=FALSE}
+source(here::here("R", "_setup.R"))
+library(readxl)
+library(DT)
+
+# the workbook the manuscript/SI reference; lives with the manuscript
+# files rather than in data_for_paper/
+TABLES_XLSX <- "D:/manuscript_LZ/Tables_1.xlsx"
+```
+
+```{r tables-read, include=FALSE}
+read_table <- function(sheet)
+  read_excel(TABLES_XLSX, sheet = sheet)
+
+lz_table <- function(df, ..., pageLength = nrow(df), scrollX = FALSE) {
+  datatable(df, rownames = FALSE, ...,
+            options = list(pageLength = pageLength, scrollX = scrollX,
+                           dom = "ft"))
+}
+```
+
+### Table S1: strains used in this study
+
+```{r}
+#| label: table-S1
+lz_table(read_table("Table S1"))
+```
+
+### Table S2: list of conjugative plasmids and antibiotics used for selection
+
+```{r}
+#| label: table-S2
+lz_table(read_table("Table S2"))
+```
+
+### Table S3: detail of competitor strains used for each competition experiment
+
+```{r}
+#| label: table-S3
+lz_table(read_table("Table S3"), pageLength = 25)
+```
+
+### Table S4: primers used in this study
+
+```{r}
+#| label: table-S4
+lz_table(read_table("Table S4"), pageLength = 25)
+```
+
+### Table S5: defence systems detected in strains R1.9 and R3.1
+
+```{r}
+#| label: table-S5
+lz_table(read_table("Table S5"), scrollX = TRUE)
+```
