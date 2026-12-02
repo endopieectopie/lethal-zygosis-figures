@@ -1,9 +1,12 @@
 # Figure S5 — Lethal zygosis is frequency dependent {#sec-figS5}
 
-> **Working caption** (revise with SI draft): Change in the proportion of
-> the RM recipient after competition against an RP4 donor, across
-> starting donor frequencies. Boxplot centre = median, boxes = Q1–Q3,
-> whiskers = 1.5×IQR, dots = replicates.
+> **Caption** (verbatim from SI draft):
+> Lethal zygosis is frequency dependent. The change in proportion of
+> Rtest carrying EcoRV against Rref is shown as a function of the
+> initial proportion of RP4 donors. The centre value of the boxplots
+> shows the median, boxes the first and third quartile, and whiskers
+> represent 1.5 times the interquartile range. Individual replicates
+> are shown as dots (n6).
 
 ```{r}
 #| label: setup
@@ -42,10 +45,12 @@ counts_fd <- counts_all |> filter(treatment != "")
 #| fig-width: 8
 #| fig-height: 5
 #| fig-cap: >
-#|   Change in the proportion of the RM recipient after competition
-#|   against an RP4 donor, across starting donor frequencies. Boxplot
-#|   centre = median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots =
-#|   replicates.
+#|   Lethal zygosis is frequency dependent. The change in proportion of
+#|   Rtest carrying EcoRV against Rref is shown as a function of the
+#|   initial proportion of RP4 donors. The centre value of the boxplots
+#|   shows the median, boxes the first and third quartile, and whiskers
+#|   represent 1.5 times the interquartile range. Individual replicates
+#|   are shown as dots (n6).
 figS5 <- ggplot(counts_fd,
                 aes(prop_don, prop_rec_w - prop_rec_w_t0)) +
   geom_boxplot(outlier.shape = NA) +

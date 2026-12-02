@@ -1,10 +1,10 @@
 # Figure S9 — Pangenome neighbourhood of the defence hotspot {#sec-figS9}
 
-> **Working caption** (revise with SI draft): Pangenome neighbourhood of
-> the defence hotspot in the R1.9 and R3.1 genomes. Nodes are pangenome
-> gene clusters in genomic order; edges connect adjacent clusters in each
-> genome. Orange = R1.9-only clusters, blue = R3.1-only, grey = shared;
-> square = tRNA.
+> **Caption** (verbatim from SI draft):
+> Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
+> compared. Nodes represent panaroo gene clusters, edges represent
+> adjacency in each genome. Annotations in bold are systems detected
+> in DefenseFinder.
 
 ```{r}
 #| label: setup
@@ -34,10 +34,10 @@ edges <- read.csv(here("assets", "s9_edges.csv"))
 #| fig-width: 5.2
 #| fig-height: 9.5
 #| fig-cap: >
-#|   Pangenome neighbourhood of the defence hotspot in the R1.9 and R3.1
-#|   genomes. Nodes are pangenome gene clusters in genomic order; edges
-#|   connect adjacent clusters in each genome. Orange = R1.9-only
-#|   clusters, blue = R3.1-only, grey = shared; square = tRNA.
+#|   Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
+#|   compared. Nodes represent panaroo gene clusters, edges represent
+#|   adjacency in each genome. Annotations in bold are systems detected
+#|   in DefenseFinder.
 cls_cols <- c(R19only = "#E66100", R31only = "#0072B2",
               shared = "grey50")
 

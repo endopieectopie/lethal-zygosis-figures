@@ -1,12 +1,16 @@
 # Figure S4 — Effect of RP4 carriage in recipients on lethal zygosis {#sec-figS4}
 
-> **Working caption** (revise with SI draft): Effect of RP4 carriage in
-> recipients on lethal zygosis. Change in Rtest proportion in competition
-> with a donor carrying no plasmid (salmon) or RP4v2 (teal), for test
-> recipients carrying no defence (none), EcoRV, or EcoRV plus a resident
-> RP4. Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR, dots =
-> replicates (n = 6). Brackets: emmeans pairwise contrasts of donor
-> plasmid within each recipient (\*** p < 0.001).
+> **Caption** (verbatim from SI draft):
+> Effect of RP4 carriage in recipients on lethal zygosis. The change
+> of frequency of Rtest recipients against Rref recipients is shown
+> after 3h mixing with a donor with either no plasmid or RP4v2 (a
+> variant of RP4 sensitive to Tc and resistant to Chl). Rtest
+> recipients carried either no plasmid, pEcoRV, or pEcoRV + RP4. The
+> centre value of the boxplots shows the median, boxes the first and
+> third quartile, and whiskers represent 1.5 times the interquartile
+> range. Individual replicates are shown as dots (n=6). RP4 presence
+> in EcoRV-carrying recipients cancelled the drop in EcoRV-carrying
+> strain proportion associated with RP4 carriage in donors.
 
 ```{r}
 #| label: setup
@@ -73,13 +77,16 @@ posthoc_A <- posthoc_A |>
 #| fig-width: 5
 #| fig-height: 4
 #| fig-cap: >
-#|   Effect of RP4 carriage in recipients on lethal zygosis. Change in
-#|   Rtest proportion in competition with a donor carrying no plasmid
-#|   (salmon) or RP4v2 (teal), for test recipients carrying no defence
-#|   (none), EcoRV, or EcoRV plus a resident RP4. Boxplot centre =
-#|   median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates (n = 6).
-#|   Brackets: emmeans pairwise contrasts of donor plasmid within each
-#|   recipient (*** p < 0.001).
+#|   Effect of RP4 carriage in recipients on lethal zygosis. The change
+#|   of frequency of Rtest recipients against Rref recipients is shown
+#|   after 3h mixing with a donor with either no plasmid or RP4v2 (a
+#|   variant of RP4 sensitive to Tc and resistant to Chl). Rtest
+#|   recipients carried either no plasmid, pEcoRV, or pEcoRV + RP4. The
+#|   centre value of the boxplots shows the median, boxes the first and
+#|   third quartile, and whiskers represent 1.5 times the interquartile
+#|   range. Individual replicates are shown as dots (n=6). RP4 presence
+#|   in EcoRV-carrying recipients cancelled the drop in EcoRV-carrying
+#|   strain proportion associated with RP4 carriage in donors.
 figS4 <- ggplot(counts_S4,
                 aes(recipient, change_rec, fill = plasmid)) +
   geom_boxplot(outlier.shape = NA,

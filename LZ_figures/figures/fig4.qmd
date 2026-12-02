@@ -1,15 +1,25 @@
-# Figure 4 — Natural isolates and the R1.9 Type II RM locus {#sec-fig4}
+# Figure 4 — Lethal zygosis leads to competitive exclusion of natural isolates carrying RM {#sec-fig4}
 
-> **Working caption** (revise with manuscript): (A) E. coli isolates R1.9
-> and R3.1 sampled from grazing cattle in the same field. (B) Change in
-> gfp-marked recipient proportion after 3 h agar mating with donor ± RP4;
-> marking schemes shown above each facet. (C) Confocal microscopy of the
-> mating colonies (GFP green, RFP magenta) and the RFP:GFP fluorescence
-> ratio over time (mean ± SE). (D) R1.9 Type II RM locus (EcoO109IM,
-> EcoO109IR, EcoO109IREP); left, % 5mC at RGGNCCY sites in R1.9 vs R3.1;
-> right, transconjugant/recipient ratio for RP4 and pOX38 in R1.9 vs
-> R1.9 dRM recipients. (E) Change in R1.9 proportion vs R3.1 rfp with
-> donor ± pOX38 for wt and dRM R1.9 variants.
+> **Caption** (verbatim from manuscript v7.1):
+> Lethal zygosis leads to competitive exclusion of natural isolates
+> carrying RM. A: natural isolates studied. R1.9 and R3.1 were
+> isolated from the same population. B shows the change in proportion
+> of the gfp-marked isolate against the rfp-marked isolate, depending
+> on exposure to a donor with or without RP4. C shows corresponding
+> confocal microscopy imaging. GFP is shown in green and RFP in
+> magenta. Graphs below show the ratio of RFP against GFP fluorescence
+> quantified over time. D: R1.9 Type II RM locus, methylation at its
+> recognition site and activity against plasmids. The left graph shows
+> the number of sites within each genome as a histogram, function of
+> the percent methylation of sequenced reads. The right graph shows
+> the effect of EcoO109I RM knockout on transfer efficiency for RP4
+> and pOX38, measured as the ratio of transconjugants per recipient. E
+> shows the change in proportion of the unmarked R1.9 isolate against
+> the rfp-marked R3.1 isolate, depending on pOX38 presence in the
+> donor and R1.9 locus inactivation. In B, D and E, the centre value
+> of the boxplots shows the median, boxes the first and third
+> quartile, and whiskers represent 1.5 times the interquartile range.
+> Individual replicates are shown as dots.
 
 ```{r}
 #| label: setup
@@ -445,16 +455,25 @@ pE
 #| fig-width: 9
 #| fig-height: 9.5
 #| fig-cap: >
-#|   (A) E. coli isolates R1.9 and R3.1 sampled from grazing cattle in
-#|   the same field. (B) Change in gfp-marked recipient proportion after
-#|   3 h agar mating with donor +/- RP4; marking schemes shown above each
-#|   facet. (C) Confocal microscopy of the mating colonies (GFP green,
-#|   RFP magenta) and the RFP:GFP fluorescence ratio over time
-#|   (mean +/- SE). (D) R1.9 Type II RM locus (EcoO109IM, EcoO109IR,
-#|   EcoO109IREP); left, % 5mC at RGGNCCY sites in R1.9 vs R3.1; right,
-#|   transconjugant/recipient ratio for RP4 and pOX38 in R1.9 vs R1.9 dRM
-#|   recipients. (E) Change in R1.9 proportion vs R3.1 rfp with donor
-#|   +/- pOX38 for wt and dRM R1.9 variants.
+#|   Lethal zygosis leads to competitive exclusion of natural isolates
+#|   carrying RM. A: natural isolates studied. R1.9 and R3.1 were
+#|   isolated from the same population. B shows the change in proportion
+#|   of the gfp-marked isolate against the rfp-marked isolate, depending
+#|   on exposure to a donor with or without RP4. C shows corresponding
+#|   confocal microscopy imaging. GFP is shown in green and RFP in
+#|   magenta. Graphs below show the ratio of RFP against GFP fluorescence
+#|   quantified over time. D: R1.9 Type II RM locus, methylation at its
+#|   recognition site and activity against plasmids. The left graph shows
+#|   the number of sites within each genome as a histogram, function of
+#|   the percent methylation of sequenced reads. The right graph shows
+#|   the effect of EcoO109I RM knockout on transfer efficiency for RP4
+#|   and pOX38, measured as the ratio of transconjugants per recipient. E
+#|   shows the change in proportion of the unmarked R1.9 isolate against
+#|   the rfp-marked R3.1 isolate, depending on pOX38 presence in the
+#|   donor and R1.9 locus inactivation. In B, D and E, the centre value
+#|   of the boxplots shows the median, boxes the first and third
+#|   quartile, and whiskers represent 1.5 times the interquartile range.
+#|   Individual replicates are shown as dots.
 left_col <- plot_grid(
   pA, pB, pC,
   ncol = 1,

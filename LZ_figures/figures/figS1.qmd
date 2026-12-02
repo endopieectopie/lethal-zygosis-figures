@@ -1,13 +1,15 @@
-# Figure S1 — Competition microscopy and density controls {#sec-figS1}
+# Figure S1 — Outcome of competition between RM- and RM+ strains visualised by confocal microscopy {#sec-figS1}
 
-> **Working caption** (revise with SI draft): (A) Confocal microscopy of
-> competition between RM− and RM+ strains (GFP-marked recipients, PI stain
-> red) at colony edges after 3 h — frames from `microscopy_used/stain_t3_*`.
-> (B) Change in Rtest proportion for the RP4+pEcoRV donor condition (same
-> experiment as Fig 1B). (C) Transconjugant density and (D) recipient
-> density for Rref (dark red) and Rtest (orange) across donor plasmids.
-> Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR, dots =
-> replicates (n = 6).
+> **Caption** (verbatim from SI draft):
+> Outcome of competition between RM- and RM+ strains visualised by
+> confocal microscopy. EcoRV-carrying and RM-negative strains
+> reciprocally marked with RFP and GFP were competed in the presence
+> of donors with or without RP4 plasmid. The edge of spots was imaged
+> after 3h or 5h at 37C. GFP is shown in green and RFP in magenta.
+> Graphs at the bottom show the ratio of red vs green fluorescence
+> over time, in the absence of donors (black), and with donors without
+> (dark red) or with RP4 (orange). Error bars indicate s.e.m. over 40
+> regions of interest.
 
 ```{r}
 #| label: setup
@@ -249,13 +251,15 @@ pD
 #| fig-width: 7
 #| fig-height: 9
 #| fig-cap: >
-#|   (A) Confocal microscopy of competition between RM- and RM+ strains
-#|   (GFP-marked recipients, PI stain red) at colony edges after 3 h.
-#|   (B) Change in Rtest proportion for the RP4+pEcoRV donor condition
-#|   (same experiment as Fig 1B). (C) Transconjugant density and (D)
-#|   recipient density for Rref (dark red) and Rtest (orange) across
-#|   donor plasmids. Boxplot centre = median, boxes = Q1-Q3, whiskers =
-#|   1.5xIQR, dots = replicates (n = 6).
+#|   Outcome of competition between RM- and RM+ strains visualised by
+#|   confocal microscopy. EcoRV-carrying and RM-negative strains
+#|   reciprocally marked with RFP and GFP were competed in the presence
+#|   of donors with or without RP4 plasmid. The edge of spots was imaged
+#|   after 3h or 5h at 37C. GFP is shown in green and RFP in magenta.
+#|   Graphs at the bottom show the ratio of red vs green fluorescence
+#|   over time, in the absence of donors (black), and with donors without
+#|   (dark red) or with RP4 (orange). Error bars indicate s.e.m. over 40
+#|   regions of interest.
 # A + B portrait side by side on top; C, D stacked below
 figS1 <- plot_grid(
   plot_grid(pA, pB, nrow = 1, rel_widths = c(1.35, 1)),

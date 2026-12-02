@@ -1,13 +1,17 @@
-# Figure 1 — EcoRV carriage leads to death in the presence of RP4
+# Figure 1 — EcoRV carriage leads to death in the presence of conjugative plasmid RP4 by preventing plasmid establishment # Figure 1 — EcoRV carriage leads to death in the presence of RP4
 
-> **Working caption** (revise with draft): EcoRV carriage leads to death in
-> the presence of conjugative plasmid RP4 by preventing plasmid
-> establishment. (A) Experimental design. (B) Change in proportion of
-> Rtest vs Rref recipients with donor carrying no plasmid or RP4.
-> (C) PI fluorescence intensity over 5 h by RP4/EcoRV presence. Boxplot
-> centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR, dots = replicates
-> (n = 6). RP4+pEcoRV donor data, density panels and microscopy images are
-> in @sec-figS1.
+> **Caption** (verbatim from manuscript v7.1):
+> EcoRV carriage leads to death in the presence of conjugative
+> plasmid RP4 by preventing plasmid establishment. A: experimental
+> design of competitive lethal zygosis experiments. The change of
+> proportion of Rtest recipients against Rref recipients, Rtest /
+> (Rtest+Rref) is shown in B, in the presence of a donor containing no
+> plasmid or RP4. The centre value of the boxplots shows the median,
+> boxes the first and third quartile, and whiskers represent 1.5 times
+> the interquartile range. Individual replicates are shown as dots
+> (n=6). C shows quantification of PI fluorescence intensity after
+> exposing individual recipient strains (± EcoRV) to donors ± RP4 for
+> 3h and 5h.
 
 ```{r}
 #| label: setup
@@ -174,13 +178,17 @@ pC
 #| fig-width: 5
 #| fig-height: 5
 #| fig-cap: >
-#|   EcoRV carriage leads to death in the presence of conjugative plasmid
-#|   RP4 by preventing plasmid establishment. (A) Experimental design.
-#|   (B) Change in proportion of Rtest vs Rref recipients with donor
-#|   carrying no plasmid or RP4. (C) PI fluorescence intensity over 5 h by
-#|   RP4/EcoRV presence. Boxplot centre = median, boxes = Q1-Q3, whiskers
-#|   = 1.5xIQR, dots = replicates (n = 6). RP4+pEcoRV donor data, density
-#|   panels and microscopy images are in Figure S1.
+#|   EcoRV carriage leads to death in the presence of conjugative
+#|   plasmid RP4 by preventing plasmid establishment. A: experimental
+#|   design of competitive lethal zygosis experiments. The change of
+#|   proportion of Rtest recipients against Rref recipients, Rtest /
+#|   (Rtest+Rref) is shown in B, in the presence of a donor containing no
+#|   plasmid or RP4. The centre value of the boxplots shows the median,
+#|   boxes the first and third quartile, and whiskers represent 1.5 times
+#|   the interquartile range. Individual replicates are shown as dots
+#|   (n=6). C shows quantification of PI fluorescence intensity after
+#|   exposing individual recipient strains (± EcoRV) to donors ± RP4 for
+#|   3h and 5h.
 fig1 <- plot_grid(
   pA, pB, pC,
   nrow = 3, labels = c("A", "B", "C"), label_size = 9,

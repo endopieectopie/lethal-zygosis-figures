@@ -1,11 +1,14 @@
 # Figure S3 — Effect of RP4 knockout mutants on lethal zygosis {#sec-figS3}
 
-> **Working caption** (revise with SI draft): Effect of RP4 knockout
-> mutants (doriT, dtrbC, dtrbK) on lethal zygosis. (A) Change in Rtest
-> proportion for donor RP4 variants. (B) Transconjugant and (C) recipient
-> densities for Rref (dark red) and Rtest (orange) across donor plasmids.
-> Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR, dots =
-> replicates.
+> **Caption** (verbatim from SI draft):
+> Effect of RP4 knockout mutants on lethal zygosis. A shows the
+> change of frequency of Rtest recipients against Rref recipients
+> after 3h mixing with a donor with either no plasmid or RP4 variants.
+> C shows the cell density of transconjugants, and D shows cell
+> density of both recipient strains for Rref (dark red) and Rtest
+> (orange). The centre value of the boxplots shows the median, boxes
+> the first and third quartile, and whiskers represent 1.5 times the
+> interquartile range. Individual replicates are shown as dots (n=6).
 
 ```{r}
 #| label: setup
@@ -140,11 +143,14 @@ as in the manuscript figure.
 #| fig-width: 7
 #| fig-height: 9
 #| fig-cap: >
-#|   Effect of RP4 knockout mutants (doriT, dtrbC, dtrbK) on lethal
-#|   zygosis. (A) Change in Rtest proportion for donor RP4 variants.
-#|   (B) Transconjugant and (C) recipient densities for Rref (dark red)
-#|   and Rtest (orange) across donor plasmids. Boxplot centre = median,
-#|   boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates.
+#|   Effect of RP4 knockout mutants on lethal zygosis. A shows the
+#|   change of frequency of Rtest recipients against Rref recipients
+#|   after 3h mixing with a donor with either no plasmid or RP4 variants.
+#|   C shows the cell density of transconjugants, and D shows cell
+#|   density of both recipient strains for Rref (dark red) and Rtest
+#|   (orange). The centre value of the boxplots shows the median, boxes
+#|   the first and third quartile, and whiskers represent 1.5 times the
+#|   interquartile range. Individual replicates are shown as dots (n=6).
 leg_fill <- get_legend(
   pA + theme(legend.position = "top",
              legend.box.margin = margin(0, 0, 0, 0)) +

@@ -1,14 +1,22 @@
-# Figure S2 — Competition microscopy {#sec-figS2}
+# Figure S2 — Details of EcoRV carriage effect in the presence of RP4 {#sec-figS2}
 
-> **Working caption** (revise with SI draft): Outcome of competition
-> between RM− and RM+ strains visualised by confocal microscopy.
-> EcoRV-carrying and RM-negative strains reciprocally marked with RFP and
-> GFP were competed in the presence of donors with or without RP4
-> plasmid. The edge of spots was imaged after 3 h or 5 h at 37 °C. GFP is
-> shown in green and RFP in magenta. Graphs at the bottom show the ratio
-> of red vs green fluorescence over time, in the absence of donors
-> (black), and with donors without (dark red) or with RP4 (orange).
-> Error bars indicate s.e.m. over 40 regions of interest.
+> **Caption** (verbatim from SI draft):
+> Details of EcoRV carriage effect in the presence of RP4. A: shows
+> confocal microscopy images of GFP-marked recipients after PI
+> staining at 3h, and quantification of PI fluorescence intensity over
+> 5h depending on RP4 and EcoRV presence in donors and recipients
+> respectively. PI staining (in red) shows increased fluorescence in
+> RP4 treatments, and is increased specifically when recipients
+> contain EcoRV, corresponding to death of the recipients by lethal
+> zygosis. Death is most apparent at the edge of colonies, where cells
+> are more concentrated (due to the “coffee-stain effect”). Panel B
+> shows the change of proportion of Rtest recipients against Rref
+> recipients, Rtest / (Rtest+Rref) in the presence of donors carrying
+> both RP4 and pEcoRV. C shows cell density of transconjugants, and D
+> shows total cell density for Rref (dark red) and Rtest (orange). The
+> centre value of the boxplots shows the median, boxes the first and
+> third quartile, and whiskers represent 1.5 times the interquartile
+> range. Individual replicates are shown as dots (n=6).
 
 ```{r}
 #| label: setup
@@ -196,14 +204,22 @@ pB
 #| fig-width: 7
 #| fig-height: 7.3
 #| fig-cap: >
-#|   Outcome of competition between RM- and RM+ strains visualised by
-#|   confocal microscopy. EcoRV-carrying and RM-negative strains
-#|   reciprocally marked with RFP and GFP were competed in the presence
-#|   of donors with or without RP4 plasmid. The edge of spots was imaged
-#|   after 3 h or 5 h at 37 C. GFP is shown in green and RFP in magenta.
-#|   Graphs at the bottom show the ratio of red vs green fluorescence
-#|   over time, in the absence of donors (black), and with donors
-#|   without (dark red) or with RP4 (orange).
+#|   Details of EcoRV carriage effect in the presence of RP4. A: shows
+#|   confocal microscopy images of GFP-marked recipients after PI
+#|   staining at 3h, and quantification of PI fluorescence intensity over
+#|   5h depending on RP4 and EcoRV presence in donors and recipients
+#|   respectively. PI staining (in red) shows increased fluorescence in
+#|   RP4 treatments, and is increased specifically when recipients
+#|   contain EcoRV, corresponding to death of the recipients by lethal
+#|   zygosis. Death is most apparent at the edge of colonies, where cells
+#|   are more concentrated (due to the “coffee-stain effect”). Panel B
+#|   shows the change of proportion of Rtest recipients against Rref
+#|   recipients, Rtest / (Rtest+Rref) in the presence of donors carrying
+#|   both RP4 and pEcoRV. C shows cell density of transconjugants, and D
+#|   shows total cell density for Rref (dark red) and Rtest (orange). The
+#|   centre value of the boxplots shows the median, boxes the first and
+#|   third quartile, and whiskers represent 1.5 times the interquartile
+#|   range. Individual replicates are shown as dots (n=6).
 # pA has a fixed EMU aspect (1.43 w/h) so needs ~4.9in at 7in wide;
 # pB ~2.4in -> rel_heights ~2:1
 figS2 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(2.04, 1))

@@ -1,11 +1,12 @@
 # Figure S7 — Conjugation efficiency for 3 plasmids into the natural isolate collection {#sec-figS7}
 
-> **Working caption** (revise with SI draft): Transconjugant/recipient
-> (T/R) ratio for RP4, pB10 and RIP113 donors conjugated into each
-> natural isolate recipient (3 h, high-concentration mating). Detection-
-> limit floor applied where no transconjugant colonies were observed
-> (triangles). Boxplot centre = median, boxes = Q1–Q3, whiskers =
-> 1.5×IQR, dots = replicates.
+> **Caption** (verbatim from SI draft):
+> Conjugation efficiency for 3 plasmids into the natural isolate
+> collection. Conjugation efficiency was calculated as the
+> transconjugants / recipients ratio. The centre value of the boxplots
+> shows the median, boxes the first and third quartile, and whiskers
+> represent 1.5 times the interquartile range. Individual replicates
+> are shown as dots (n=4).
 
 ```{r}
 #| label: setup
@@ -70,11 +71,12 @@ counts_high$plasmid <- factor(counts_high$plasmid,
 #| fig-width: 9
 #| fig-height: 6
 #| fig-cap: >
-#|   Transconjugant/recipient (T/R) ratio for RP4, pB10 and RIP113 donors
-#|   conjugated into each natural isolate recipient (3 h,
-#|   high-concentration mating). Detection-limit floor applied where no
-#|   transconjugant colonies were observed (triangles). Boxplot centre =
-#|   median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots = replicates.
+#|   Conjugation efficiency for 3 plasmids into the natural isolate
+#|   collection. Conjugation efficiency was calculated as the
+#|   transconjugants / recipients ratio. The centre value of the boxplots
+#|   shows the median, boxes the first and third quartile, and whiskers
+#|   represent 1.5 times the interquartile range. Individual replicates
+#|   are shown as dots (n=4).
 ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
 
 figS7 <- ggplot(counts_high,

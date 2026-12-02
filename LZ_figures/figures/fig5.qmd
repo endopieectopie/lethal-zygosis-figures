@@ -1,16 +1,23 @@
-# Figure 5 — Metacommunity model {#sec-fig5}
+# Figure 5 — Costly defense systems are lost, variability in defense costs across communities sustains genotypic diversity {#sec-fig5}
 
-> **Working caption** (revise with manuscript): (A) Schematic of the
-> model: three defense systems (D1–D3), each protecting against one
-> phage; eight genotypes per community (presence/absence of each
-> defense); eight communities linked by migration, each with its own
-> cost per defense. (B) Proportion of genotypes at equilibrium that
-> carry a defense system vs that defense's average cost across
-> communities. (C) Number of genotypes coexisting at equilibrium vs the
-> variability in costs between communities (mean pairwise Euclidean
-> distance between community cost profiles). Each point is one of
-> 10,000 simulated cost configurations (continuous sweep; see Fig. S11
-> for the binary parametrisation).
+> **Caption** (verbatim from manuscript v7.1):
+> Costly defense systems are lost, variability in defense costs
+> across communities sustains genotypic diversity. (A) Schematic of
+> the model. Each community carries a distinct cost for a given
+> defense system (bars), and each genotype is defined by the presence
+> or absence of each of three defense systems. Each defense system
+> confers protection against a specific phage. (B) The proportion of
+> genotypes carrying a defense system decreases with its average cost
+> across communities. (C) Greater variability in defense costs between
+> communities supports more coexisting genotypes across communities.
+> In B and C, each point represents one simulated configuration (n =
+> 10,000), in B the x-axis shows the average cost, in C the x-axis
+> measures the variability in defense costs between communities (mean
+> pairwise Euclidean distance between the eight communities' cost
+> profiles). The y-axis shows the number of genotypes coexisting at
+> equilibrium. Points are jittered vertically and drawn with
+> transparency, so darker regions indicate a higher concentration of
+> configurations.
 
 ```{r}
 #| label: setup
@@ -277,16 +284,23 @@ pC
 #| fig-width: 9
 #| fig-height: 8
 #| fig-cap: >
-#|   (A) Schematic of the model: three defense systems (D1-D3), each
-#|   protecting against one phage; eight genotypes per community
-#|   (presence/absence of each defense); eight communities linked by
-#|   migration, each with its own cost per defense. (B) Proportion of
-#|   genotypes at equilibrium that carry a defense system vs that
-#|   average cost across communities. (C) Number of genotypes coexisting
-#|   at equilibrium vs the variability in costs between communities
-#|   (mean pairwise Euclidean distance between community cost profiles).
-#|   Each point is one of 10,000 simulated cost configurations
-#|   (continuous sweep; see Fig. S11 for the binary parametrisation).
+#|   Costly defense systems are lost, variability in defense costs
+#|   across communities sustains genotypic diversity. (A) Schematic of
+#|   the model. Each community carries a distinct cost for a given
+#|   defense system (bars), and each genotype is defined by the presence
+#|   or absence of each of three defense systems. Each defense system
+#|   confers protection against a specific phage. (B) The proportion of
+#|   genotypes carrying a defense system decreases with its average cost
+#|   across communities. (C) Greater variability in defense costs between
+#|   communities supports more coexisting genotypes across communities.
+#|   In B and C, each point represents one simulated configuration (n =
+#|   10,000), in B the x-axis shows the average cost, in C the x-axis
+#|   measures the variability in defense costs between communities (mean
+#|   pairwise Euclidean distance between the eight communities' cost
+#|   profiles). The y-axis shows the number of genotypes coexisting at
+#|   equilibrium. Points are jittered vertically and drawn with
+#|   transparency, so darker regions indicate a higher concentration of
+#|   configurations.
 fig5 <- plot_grid(
   ggdraw() + draw_label("A", x = 0.01, y = 0.98, hjust = 0, vjust = 1,
                         fontface = "bold", size = 9),

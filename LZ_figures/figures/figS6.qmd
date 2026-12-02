@@ -1,10 +1,20 @@
-# Figure S6 — RP4 does not cause lethal zygosis in liquid conditions {#sec-figS6}
+# Figure S6 — RP4 plasmid does not cause lethal zygosis in liquid conditions {#sec-figS6}
 
-> **Working caption** (revise with SI draft): Competitions carried out in
-> liquid medium. (A) Change in Rtest proportion by recipient RM carriage
-> and donor plasmid. (B) Transconjugant/recipient ratio on the same
-> pairings. Boxplot centre = median, boxes = Q1–Q3, whiskers = 1.5×IQR,
-> dots = replicates.
+> **Caption** (verbatim from SI draft):
+> RP4 plasmid does not cause lethal zygosis in liquid conditions. A
+> shows the change in proportion of Rtest (with or without EcoRV)
+> against Rref in the presence of donors with or without RP4. In B,
+> the corresponding ratio of transconjugants to recipients is shown.
+> Total transconjugant and recipient values (T = Tref + Ttest, R =
+> Rref + Rtest) were used here to show that transfer efficiency is
+> strongly reduced compared to agar conditions, as EcoRV recipients
+> showed no transconjugants in this experiment. The centre value of
+> the boxplots shows the median, boxes the first and third quartile,
+> and whiskers represent 1.5 times the interquartile range. Individual
+> replicates are shown as dots (n6). RP4 had no significant effect on
+> Rtest proportion (change in proportion ~ plasmid * recipient,
+> recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
+> p=0.086).
 
 ```{r}
 #| label: setup
@@ -57,11 +67,20 @@ summary(aov(lm1))
 #| fig-width: 7.5
 #| fig-height: 4.5
 #| fig-cap: >
-#|   Competitions carried out in liquid medium. (A) Change in Rtest
-#|   proportion by recipient RM carriage and donor plasmid.
-#|   (B) Transconjugant/recipient ratio on the same pairings. Boxplot
-#|   centre = median, boxes = Q1-Q3, whiskers = 1.5xIQR, dots =
-#|   replicates.
+#|   RP4 plasmid does not cause lethal zygosis in liquid conditions. A
+#|   shows the change in proportion of Rtest (with or without EcoRV)
+#|   against Rref in the presence of donors with or without RP4. In B,
+#|   the corresponding ratio of transconjugants to recipients is shown.
+#|   Total transconjugant and recipient values (T = Tref + Ttest, R =
+#|   Rref + Rtest) were used here to show that transfer efficiency is
+#|   strongly reduced compared to agar conditions, as EcoRV recipients
+#|   showed no transconjugants in this experiment. The centre value of
+#|   the boxplots shows the median, boxes the first and third quartile,
+#|   and whiskers represent 1.5 times the interquartile range. Individual
+#|   replicates are shown as dots (n6). RP4 had no significant effect on
+#|   Rtest proportion (change in proportion ~ plasmid * recipient,
+#|   recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
+#|   p=0.086).
 pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +

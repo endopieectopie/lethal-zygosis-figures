@@ -1,14 +1,21 @@
-# Figure 2 — Defence-associated death across plasmid types {#sec-fig2}
+# Figure 2 — Defence-associated death happens across plasmid types but requires high transfer and defence efficiency {#sec-fig2}
 
-> **Working caption** (revise with manuscript): (A) Change in Rtest
-> proportion after competition with donors carrying each of 11 plasmids,
-> for RM− (white) and RM+ EcoRV (grey) test recipients, across agar
-> treatments. Brackets: emmeans pairwise contrasts of recipient_RM within
-> each plasmid × treatment, Tukey-adjusted, p < 0.05 only.
-> (B, C) For EcoRV recipients: change in Rtest proportion against
-> (B) log10 transfer efficiency into the reference recipient and
-> (C) restriction efficiency (bias in transfer against Rtest). Points
-> coloured by donor plasmid.
+> **Caption** (verbatim from manuscript v7.1):
+> Defence-associated death happens across plasmid types but requires
+> high transfer and defence efficiency. A shows the change in
+> proportion of test recipients against standard recipients depending
+> on plasmid donor, and with or without concentration of inocula. The
+> centre value of the boxplots shows the median, boxes the first and
+> third quartile, and whiskers represent 1.5 times the interquartile
+> range. Individual replicates are shown as dots (n=6). Asterisks
+> indicate plasmids for which RM carriage has a significant effect on
+> proportion change, corresponding to the effect of lethal zygosis (*,
+> 0.01 < p < 0.05; **, 0.001 < p < 0.01; *** p < 0.0001). In B and C,
+> the change in proportion of EcoRV-carrying recipient is shown for
+> individual replicates as a function of transfer efficiency
+> (quantified as Tref / Rref with T transconjugant density and R
+> recipient density, B) and of defence efficiency (quantified as
+> Tref/(Ttest+Tref), C).
 
 ```{r}
 #| label: setup
@@ -145,14 +152,21 @@ pC
 #| fig-width: 7.5
 #| fig-height: 5.5
 #| fig-cap: >
-#|   (A) Change in Rtest proportion after competition with donors
-#|   carrying each of 11 plasmids, for RM- (white) and RM+ EcoRV (grey)
-#|   test recipients, across agar treatments. Brackets: emmeans pairwise
-#|   contrasts of recipient_RM within each plasmid x treatment,
-#|   Tukey-adjusted, p < 0.05 only. (B, C) For EcoRV recipients: change
-#|   in Rtest proportion against (B) log10 transfer efficiency into the
-#|   reference recipient and (C) restriction efficiency (bias in transfer
-#|   against Rtest). Points coloured by donor plasmid.
+#|   Defence-associated death happens across plasmid types but requires
+#|   high transfer and defence efficiency. A shows the change in
+#|   proportion of test recipients against standard recipients depending
+#|   on plasmid donor, and with or without concentration of inocula. The
+#|   centre value of the boxplots shows the median, boxes the first and
+#|   third quartile, and whiskers represent 1.5 times the interquartile
+#|   range. Individual replicates are shown as dots (n=6). Asterisks
+#|   indicate plasmids for which RM carriage has a significant effect on
+#|   proportion change, corresponding to the effect of lethal zygosis (*,
+#|   0.01 < p < 0.05; **, 0.001 < p < 0.01; *** p < 0.0001). In B and C,
+#|   the change in proportion of EcoRV-carrying recipient is shown for
+#|   individual replicates as a function of transfer efficiency
+#|   (quantified as Tref / Rref with T transconjugant density and R
+#|   recipient density, B) and of defence efficiency (quantified as
+#|   Tref/(Ttest+Tref), C).
 fig2 <- plot_grid(
   plot_grid(pA + theme(legend.position = "none"), legend_RM,
             nrow = 1, rel_widths = c(2, 0.3), labels = c("A", ""),

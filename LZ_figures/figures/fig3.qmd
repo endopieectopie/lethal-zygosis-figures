@@ -1,11 +1,19 @@
-# Figure 3 — RM systems shield recipients from plasmid cost {#sec-fig3}
+# Figure 3 — Defence-associated lethal zygosis depends on specific RM-plasmid pairs but affects all types of RM systems {#sec-fig3}
 
-> **Working caption** (revise with manuscript): Plasmid effect on
-> recipient cell density (ratio of recipient density with vs without the
-> plasmid in the donor, log10 scale) for each RM system carried by the
-> test recipient, faceted by donor plasmid. Brackets: Dunnett contrasts
-> of each RM recipient against the RM− control (`none`) within each
-> plasmid, p < 0.05 only.
+> **Caption** (verbatim from manuscript v7.1):
+> Defence-associated lethal zygosis depends on specific RM-plasmid
+> pairs but affects all types of RM systems. The effect of conjugative
+> plasmid presence on the density of recipient strains carrying no
+> defence (“none”) or different RM systems is shown after 3h
+> competition, calculated as the relative density of recipients in the
+> presence of each conjugative plasmid compared to a no plasmid donor.
+> The centre value of the boxplots shows the median, boxes the first
+> and third quartile, and whiskers represent 1.5 times the
+> interquartile range. Individual replicates are shown as dots (n=6).
+> Asterisks indicate plasmids for which RM carriage has a significant
+> effect on cell density (Dunnett tests on log10(plasmid effect)
+> against the no RM control, * 0.05 < p < 0.01; **, 0.001 < p < 0.01;
+> *** p < 0.0001).
 
 ```{r}
 #| label: setup
@@ -126,11 +134,19 @@ p3
 #| fig-width: 9
 #| fig-height: 4.5
 #| fig-cap: >
-#|   Plasmid effect on recipient cell density (ratio of recipient density
-#|   with vs without the plasmid in the donor, log10 scale) for each RM
-#|   system carried by the test recipient, faceted by donor plasmid.
-#|   Brackets: Dunnett contrasts of each RM recipient against the RM-
-#|   control (none) within each plasmid, p < 0.05 only.
+#|   Defence-associated lethal zygosis depends on specific RM-plasmid
+#|   pairs but affects all types of RM systems. The effect of conjugative
+#|   plasmid presence on the density of recipient strains carrying no
+#|   defence (“none”) or different RM systems is shown after 3h
+#|   competition, calculated as the relative density of recipients in the
+#|   presence of each conjugative plasmid compared to a no plasmid donor.
+#|   The centre value of the boxplots shows the median, boxes the first
+#|   and third quartile, and whiskers represent 1.5 times the
+#|   interquartile range. Individual replicates are shown as dots (n=6).
+#|   Asterisks indicate plasmids for which RM carriage has a significant
+#|   effect on cell density (Dunnett tests on log10(plasmid effect)
+#|   against the no RM control, * 0.05 < p < 0.01; **, 0.001 < p < 0.01;
+#|   *** p < 0.0001).
 fig3 <- p3 + theme(plot.margin = margin(6, 6, 6, 6))
 fig3
 save_fig(fig3, "fig3", width_in = 9, height_in = 4.5)
