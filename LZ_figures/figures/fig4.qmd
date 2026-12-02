@@ -184,10 +184,13 @@ pA <- ggplot() +
               t = 'italic(E.~coli)~" sampled from grazing cattle"',
               x = 888, y = 262),
             aes(x, y, label = t), size = 2.8, parse = TRUE) +
-  geom_text(data = data.frame(t = "same field", x = 878, y = 559),
-            aes(x, y, label = t), size = 2.8) +
-  geom_text(data = data.frame(t = c("R1.9", "R3.1"), x = c(170, 372),
-                              y = 642),
+  # isolate pair centred under the brace notch (~x980): native cells
+  rr(810, 466, 140, 94, fill = "#e2e2e2", col = navy_schem, lw = 2) +
+  rr(1010, 466, 140, 94, fill = "#e2e2e2", col = navy_schem, lw = 2) +
+  geom_text(data = data.frame(t = "same field", x = 1200, y = 509),
+            aes(x, y, label = t), size = 2.8, hjust = 0) +
+  geom_text(data = data.frame(t = c("R1.9", "R3.1"), x = c(880, 1080),
+                              y = 605),
             aes(x, y, label = t), size = 2.8) +
   # cow cluster re-painted over the labels (transparent top layer)
   annotation_custom(
@@ -208,25 +211,27 @@ pA
 # schematic: native rebuild of fig4B_schematic.png (1737x355 px space)
 navy  <- "#0b1e31"
 schemB <- ggplot() +
+  # groups centred over the facet columns below (~x470 / ~x1312);
+  # donor->recipient gap equal on both sides (75)
   # left group: donor + R3.1 rfp (top) / R1.9 gfp (bottom)
-  rr(5,   46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
-  rr(243,  7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
-  rr(243, 226, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  plasmid_img(130, 104, ring_dia = 64) +
+  rr(253,  46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
+  rr(508,   7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
+  rr(508, 226, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
+  plasmid_img(378, 104, ring_dia = 64) +
   # right group: donor + R3.1 gfp (top) / R1.9 rfp (bottom)
-  rr(985,  46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
-  rr(1240,  7, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  rr(1240, 226, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
-  plasmid_img(1110, 104, ring_dia = 64) +
+  rr(1095,  46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
+  rr(1350,   7, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
+  rr(1350, 226, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
+  plasmid_img(1220, 104, ring_dia = 64) +
   # strain labels, centred on their cells
   geom_text(data = data.frame(
               t = c("R3.1 rfp", "R1.9 gfp", "R3.1 gfp", "R1.9 rfp"),
-              x = c(479, 479, 1475, 1475), y = c(65, 285, 65, 285)),
+              x = c(743, 743, 1585, 1585), y = c(65, 285, 65, 285)),
             aes(x, y, label = t), size = 2.8, hjust = 0) +
   # donor labels under donor cells
   geom_text(data = data.frame(
               t = c("donor", "± RP4", "donor", "± RP4"),
-              x = c(95, 95, 1075, 1075), y = c(208, 288, 208, 288)),
+              x = c(343, 343, 1185, 1185), y = c(208, 288, 208, 288)),
             aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1737), ylim = c(355, 0), clip = "off") +
@@ -238,7 +243,8 @@ gB <- ggplot(counts_4b, aes(plasmid, change_rec, col = plasmid)) +
   sig_bracket_geoms(posthoc_B) +
   facet_grid(~ recipient) +
   scale_color_manual(values = plasmid_cols) +
-  coord_cartesian(ylim = c(-0.5, 0.56)) +
+  coord_cartesian(ylim = c(-0.45, 0.55)) +
+  scale_y_continuous(breaks = c(-0.3, 0, 0.3)) +
   theme_lz_nature() +
   theme(legend.position = "inside",
         legend.position.inside = c(0.03, 0.97),
@@ -282,7 +288,8 @@ gC <- ggplot(fluo_reps, aes(as.factor(timepoint), mean, col = Donor,
   facet_grid(~ Recipient) +
   scale_color_manual(values = c("black", plasmid_cols[["RP4"]], "orange"),
                      labels = c("- RP4", "+ RP4", "Donor less")) +
-  coord_cartesian(ylim = c(0, 2.2)) +
+  coord_cartesian(ylim = c(0, 2.15)) +
+  scale_y_continuous(breaks = c(0, 1, 2)) +
   theme_lz_nature() +
   theme(legend.position = "inside",
         legend.position.inside = c(0.76, 0.95),
@@ -456,7 +463,7 @@ pE
 ```{r}
 #| label: fig4-assembly
 #| fig-width: 9
-#| fig-height: 9.5
+#| fig-height: 8.6
 #| fig-cap: >
 #|   Lethal zygosis leads to competitive exclusion of natural isolates
 #|   carrying RM. A: natural isolates studied. R1.9 and R3.1 were
@@ -508,5 +515,5 @@ fig4 <- ggdraw(fig4) +
              fontface = "bold", size = 9)
 fig4
 
-save_fig(fig4, "fig4", width_in = 9, height_in = 9.5)
+save_fig(fig4, "fig4", width_in = 9, height_in = 8.6)
 ```
