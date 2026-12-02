@@ -36,25 +36,20 @@ img_grob_c <- function(img, cx, cy, w, h, ...)
 navy_schem <- "#0b1e31"   # cell outline navy used across schematics
 plg        <- "#595959"   # plasmid grey
 
-# plasmid ring + pilus inside a donor cell: thick grey donut centred at
-# (cx, cy) with a bar leaving the ring edge at `angle` degrees — in
-# scale_y_reverse() space positive y is down, so angle > 0 points
-# down-right like the reference glyph.
-plasmid_pilus <- function(cx, cy, r_out, r_in = 0.55 * r_out,
-                          len = 2 * r_out, width = 0.45 * r_out,
-                          angle = 28, col = plg) {
-  a  <- angle * pi / 180
-  ca <- cos(a); sa <- sin(a)
-  s0 <- 0.3 * r_out; s1 <- s0 + len     # inner end buried in the ring
-  dx <- -sa * width / 2; dy <- ca * width / 2   # perpendicular half-width
-  bar <- data.frame(
-    x = cx + c(s0 * ca + dx, s1 * ca + dx, s1 * ca - dx, s0 * ca - dx),
-    y = cy + c(s0 * sa + dy, s1 * sa + dy, s1 * sa - dy, s0 * sa - dy))
-  list(
-    geom_polygon(data = ell(cx, cy, r_out, r_out), aes(x, y), fill = col),
-    geom_polygon(data = ell(cx, cy, r_in,  r_in),  aes(x, y),
-                 fill = "white"),
-    geom_polygon(data = bar, aes(x, y), fill = col))
+# plasmid + pilus raster overlay (assets/plasmid_pilus.png, 953x437,
+# trimmed, transparent). Placed by ring centre (cx, cy) and ring
+# diameter in plot units; the pilus bar reaches the crop's bottom-right
+# corner, i.e. ~0.76 of drawn width right and ~0.49 of height below
+# the ring centre, so it protrudes past a cell's right edge when the
+# ring sits right-of-centre.
+.plasmid_img <- NULL
+plasmid_img <- function(cx, cy, ring_dia) {
+  if (is.null(.plasmid_img))
+    .plasmid_img <<- image_read(here("assets", "plasmid_pilus.png"))
+  k  <- ring_dia / 447          # ring is ~447 px in the 953-px crop
+  W  <- 953 * k; H <- 437 * k
+  img_grob(.plasmid_img, x = cx - 0.238 * W, y = cy - 0.499 * H,
+           w = W, h = H)
 }
 
 # donor cell (white, navy outline) + plasmid ring & protruding pilus
@@ -62,8 +57,7 @@ donor_glyph <- function(x, y, w = 280, h = 190) {
   s <- w / 280          # scale factor vs the 280x190 reference cell
   list(
     rr(x, y, w, h, fill = "white", col = navy_schem, lw = 2.5),
-    plasmid_pilus(x + 0.63 * w, y + 0.50 * h,
-                  r_out = 52 * s, len = 130 * s, width = 24 * s)
+    plasmid_img(x + 0.62 * w, y + 0.50 * h, ring_dia = 104 * s)
   )
 }
 
