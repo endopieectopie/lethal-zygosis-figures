@@ -209,15 +209,15 @@ pA
 navy  <- "#0b1e31"
 schemB <- ggplot() +
   # left group: donor + R3.1 rfp (top) / R1.9 gfp (bottom)
-  rr(5,   24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
-  rr(245,  7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
+  rr(5,   46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
+  rr(243,  7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
   rr(243, 226, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  plasmid_img(121, 104, ring_dia = 80) +
+  plasmid_img(130, 104, ring_dia = 64) +
   # right group: donor + R3.1 gfp (top) / R1.9 rfp (bottom)
-  rr(985,  24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
-  rr(1242,  8, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  rr(1240, 228, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
-  plasmid_img(1101, 104, ring_dia = 80) +
+  rr(985,  46, 180, 116, fill = "#e2e2e2", col = navy, lw = 2) +
+  rr(1240,  7, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
+  rr(1240, 226, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
+  plasmid_img(1110, 104, ring_dia = 64) +
   # strain labels, centred on their cells
   geom_text(data = data.frame(
               t = c("R3.1 rfp", "R1.9 gfp", "R3.1 gfp", "R1.9 rfp"),
@@ -226,7 +226,7 @@ schemB <- ggplot() +
   # donor labels under donor cells
   geom_text(data = data.frame(
               t = c("donor", "± RP4", "donor", "± RP4"),
-              x = c(95, 95, 1085, 1085), y = c(230, 310, 230, 310)),
+              x = c(95, 95, 1075, 1075), y = c(208, 288, 208, 288)),
             aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1737), ylim = c(355, 0), clip = "off") +
@@ -403,7 +403,7 @@ schemE <- ggplot() +
   rr(11, 4, 256, 170, fill = "#e2e2e2", col = navy, lw = 2) +
   plasmid_img(186, 89, ring_dia = 94) +
   # recipients: R1.9 (grey outline) and R3.1 rfp (magenta)
-  rr(648, 4, 258, 170, fill = "white", col = navy, lw = 2) +
+  rr(648, 4, 256, 170, fill = "white", col = navy, lw = 2) +
   rr(1180, 4, 256, 170, fill = "#e699e6", col = navy, lw = 2) +
   # mix fractions between cells
   geom_text(data = data.frame(t = c("50%", "25%", "25%"),
