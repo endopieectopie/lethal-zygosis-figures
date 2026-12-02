@@ -288,7 +288,7 @@ gC <- ggplot(fluo_reps, aes(as.factor(timepoint), mean, col = Donor,
                    y = mean - se, yend = mean + se)) +
   geom_line() +
   facet_grid(~ Recipient) +
-  scale_color_manual(values = c("black", "darkred", "orange"),
+  scale_color_manual(values = c("black", plasmid_cols[["RP4"]], "orange"),
                      labels = c("- RP4", "+ RP4", "Donor less")) +
   coord_cartesian(ylim = c(0, 2.2)) +
   theme_lz_nature() +
@@ -357,8 +357,8 @@ schemD <- ggplot() +
 
 gcomp <- ggplot(counts_met_plot, aes(I, fill = strain, col = strain)) +
   geom_histogram() +
-  scale_fill_manual(values = c("red", "lightblue")) +
-  scale_color_manual(values = c("red", "lightblue")) +
+  scale_fill_manual(values = c("#E69F00", "#009E73")) +
+  scale_color_manual(values = c("#E69F00", "#009E73")) +
   theme_lz_nature() +
   theme(legend.position = "inside",
         legend.position.inside = c(0.97, 0.97),
