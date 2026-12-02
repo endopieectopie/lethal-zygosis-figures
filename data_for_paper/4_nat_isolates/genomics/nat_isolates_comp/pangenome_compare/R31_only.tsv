@@ -1,0 +1,669 @@
+Gene	Annotation	336732L_R31
+acrF	Multidrug export protein AcrF	ALNCFDLF_01972
+agaC_3	N-acetylgalactosamine permease IIC component 1	ALNCFDLF_02371
+aglB_2	6-phospho-alpha-glucosidase	ALNCFDLF_01562
+araJ_1	Putative transporter AraJ	ALNCFDLF_00391
+asrA	Anaerobic sulfite reductase subunit A	ALNCFDLF_02303
+asrB	Anaerobic sulfite reductase subunit B	ALNCFDLF_02302
+cbeA_2~~~cbeA~~~cbeA_1	Cytoskeleton bundling-enhancing antitoxin CbeA	ALNCFDLF_02277
+cbtA~~~cbtA_2~~~cbtA_1	Cytoskeleton-binding toxin CbtA	ALNCFDLF_02276
+cdiA_1~~~cdiA_2	tRNA nuclease CdiA	ALNCFDLF_02317
+cfaB	CFA/I fimbrial subunit B	ALNCFDLF_02136
+clpP_1	ATP-dependent Clp protease proteolytic subunit	ALNCFDLF_03783
+clpV1_3~~~clpV1	Protein ClpV1	ALNCFDLF_00619
+crt~~~crt_1	Short-chain-enoyl-CoA hydratase	ALNCFDLF_01018
+cscB	Sucrose permease	ALNCFDLF_02934
+cycB	Cyclodextrin-binding protein	ALNCFDLF_03418
+cynS	Cyanate hydratase	ALNCFDLF_00439
+cynT	Carbonic anhydrase 1	ALNCFDLF_00440
+cysH_1~~~cysH_3~~~cysH_2	Phosphoadenosine phosphosulfate reductase	ALNCFDLF_02329
+dam_2	DNA adenine methylase	ALNCFDLF_03513
+dam_3~~~dam_2	DNA adenine methylase	ALNCFDLF_04555
+dbpA_2	ATP-dependent RNA helicase DbpA	ALNCFDLF_02332
+degA	HTH-type transcriptional regulator DegA	ALNCFDLF_02931
+dgaE	D-glucosaminate-6-phosphate ammonia lyase	ALNCFDLF_02373
+dgaF	2-dehydro-3-deoxy-phosphogluconate aldolase	ALNCFDLF_02374
+dgaR	Transcriptional regulatory protein DagR	ALNCFDLF_02368
+ecpA	Common pilus major fimbrillin subunit EcpA	ALNCFDLF_00487
+ecpB	putative fimbrial chaperone EcpB	ALNCFDLF_00488
+ecpC	putative outer membrane usher protein EcpC	ALNCFDLF_00489
+ecpD	Fimbria adhesin EcpD	ALNCFDLF_00490
+ecpE	putative fimbrial chaperone EcpE	ALNCFDLF_00491
+ecpR	HTH-type transcriptional regulator EcpR	ALNCFDLF_00486
+elaD	Protease ElaD	ALNCFDLF_03009
+epsE_1	Type II secretion system protein E	ALNCFDLF_02262
+epsF_2~~~epsF_1	Type II secretion system protein F	ALNCFDLF_02263
+epsG	Type II secretion system protein G	ALNCFDLF_02264
+epsH	Type II secretion system protein H	ALNCFDLF_02265
+epsM	Type II secretion system protein M	ALNCFDLF_02270
+era_4	GTPase Era	ALNCFDLF_02287
+eutM	Ethanolamine utilization protein EutM	ALNCFDLF_02852
+exuT_2~~~exuT_1	Hexuronate transporter	ALNCFDLF_01021
+fabG_2	3-oxoacyl-[acyl-carrier-protein] reductase FabG	ALNCFDLF_01016
+fljB	Phase 2 flagellin	ALNCFDLF_03344
+flu_2~~~flu	Antigen 43	ALNCFDLF_02286
+gntK_1	Thermoresistant gluconokinase	ALNCFDLF_00956
+gnu	N-acetyl-alpha-D-glucosaminyl-diphospho-ditransoctacis-undecaprenol 4-epimerase	ALNCFDLF_03223
+gpFI_1~~~gpFI	Putative prophage major tail sheath protein	ALNCFDLF_04526
+group_101	hypothetical protein	ALNCFDLF_03516
+group_1011	hypothetical protein	ALNCFDLF_04563
+group_1024	putative transporter	ALNCFDLF_02656
+group_1026	Fructokinase	ALNCFDLF_02933
+group_1037	hypothetical protein	ALNCFDLF_04533
+group_105	hypothetical protein	ALNCFDLF_03752
+group_1103	hypothetical protein	ALNCFDLF_01363
+group_1112	hypothetical protein	ALNCFDLF_03540
+group_112	hypothetical protein	ALNCFDLF_03533
+group_1142	putative protein YfcO	ALNCFDLF_02950
+group_1158	hypothetical protein	ALNCFDLF_03522
+group_1196	hypothetical protein	ALNCFDLF_02326
+group_1212	IS3 family transposase ISSd1	ALNCFDLF_02296
+group_1222	hypothetical protein	ALNCFDLF_03524
+group_1224	hypothetical protein	ALNCFDLF_03413
+group_1230	hypothetical protein	ALNCFDLF_03226
+group_1246	hypothetical protein	ALNCFDLF_03422
+group_1264	hypothetical protein	ALNCFDLF_04173
+group_1267	HTH-type transcriptional repressor CsqR	ALNCFDLF_01357
+group_1268	hypothetical protein	ALNCFDLF_04225
+group_1285	hypothetical protein	ALNCFDLF_03518
+group_129	hypothetical protein	ALNCFDLF_02334
+group_1293	hypothetical protein	ALNCFDLF_00603
+group_1346	hypothetical protein	ALNCFDLF_03788
+group_1414	hypothetical protein	ALNCFDLF_00499
+group_1437	hypothetical protein	ALNCFDLF_02552
+group_1449	ISAs1 family transposase ISEc1	ALNCFDLF_03894
+group_1474	hypothetical protein	ALNCFDLF_04170
+group_1486	hypothetical protein	ALNCFDLF_02300
+group_151	putative autotransporter	ALNCFDLF_00513
+group_1522	hypothetical protein	ALNCFDLF_00509
+group_1537	hypothetical protein	ALNCFDLF_00556
+group_1548	hypothetical protein	ALNCFDLF_00820
+group_1553	hypothetical protein	ALNCFDLF_02212
+group_1565	hypothetical protein	ALNCFDLF_04544
+group_1593	hypothetical protein	ALNCFDLF_03899
+group_1600	hypothetical protein	ALNCFDLF_03541
+group_1605	hypothetical protein	ALNCFDLF_00560
+group_1606	hypothetical protein	ALNCFDLF_02310
+group_1611	hypothetical protein	ALNCFDLF_03825
+group_1612	hypothetical protein	ALNCFDLF_04171
+group_163	hypothetical protein	ALNCFDLF_04381
+group_1676	hypothetical protein	ALNCFDLF_04532
+group_1681	hypothetical protein	ALNCFDLF_02289
+group_1687	hypothetical protein	ALNCFDLF_03538
+group_169	hypothetical protein	ALNCFDLF_03537
+group_17	hypothetical protein	ALNCFDLF_02308
+group_1735	hypothetical protein	ALNCFDLF_03511
+group_1766	hypothetical protein	ALNCFDLF_03786
+group_1782	hypothetical protein	ALNCFDLF_04550
+group_1807	hypothetical protein	ALNCFDLF_00111
+group_1898	hypothetical protein	ALNCFDLF_02319
+group_1928	hypothetical protein	ALNCFDLF_03536
+group_1967	hypothetical protein	ALNCFDLF_03759
+group_1973	hypothetical protein	ALNCFDLF_00242
+group_1979	hypothetical protein	ALNCFDLF_02312
+group_1980	hypothetical protein	ALNCFDLF_03426
+group_2038	hypothetical protein	ALNCFDLF_02460
+group_2043	IS3 family transposase ISEc31	ALNCFDLF_02306
+group_2069	hypothetical protein	ALNCFDLF_00602
+group_2088	hypothetical protein	ALNCFDLF_03415
+group_2097	DNA-invertase hin	ALNCFDLF_00514
+group_2098	hypothetical protein	ALNCFDLF_03539
+group_2116	hypothetical protein	ALNCFDLF_02313
+group_2148	hypothetical protein	ALNCFDLF_03526
+group_215	Actin cross-linking toxin VgrG1	ALNCFDLF_00239
+group_2211	hypothetical protein	ALNCFDLF_04543
+group_2217	hypothetical protein	ALNCFDLF_00240
+group_2221	hypothetical protein	ALNCFDLF_00543
+group_2222	hypothetical protein	ALNCFDLF_03529
+group_2223	hypothetical protein	ALNCFDLF_04220
+group_2238	hypothetical protein	ALNCFDLF_03757
+group_224	hypothetical protein	ALNCFDLF_03412
+group_2261	hypothetical protein	ALNCFDLF_03525
+group_2269	hypothetical protein	ALNCFDLF_03895
+group_227	hypothetical protein	ALNCFDLF_00613
+group_2270	hypothetical protein	ALNCFDLF_04628
+group_2275	hypothetical protein	ALNCFDLF_03506
+group_2318	hypothetical protein	ALNCFDLF_00516
+group_2319	hypothetical protein	ALNCFDLF_04529
+group_2340	hypothetical protein	ALNCFDLF_03527
+group_2348	hypothetical protein	ALNCFDLF_03505
+group_235	hypothetical protein	ALNCFDLF_00500
+group_2377	hypothetical protein	ALNCFDLF_02369
+group_2427	hypothetical protein	ALNCFDLF_03508
+group_2429	hypothetical protein	ALNCFDLF_02683
+group_2461	hypothetical protein	ALNCFDLF_00506
+group_2484	hypothetical protein	ALNCFDLF_03515
+group_2495	hypothetical protein	ALNCFDLF_03787
+group_250	hypothetical protein	ALNCFDLF_03762
+group_2519	hypothetical protein	ALNCFDLF_00109
+group_2520	hypothetical protein	ALNCFDLF_00515
+group_2521	hypothetical protein	ALNCFDLF_00949
+group_2537	hypothetical protein	ALNCFDLF_04075
+group_255	hypothetical protein	ALNCFDLF_03521
+group_2559	hypothetical protein	ALNCFDLF_00819
+group_2560	hypothetical protein	ALNCFDLF_04528
+group_2571	hypothetical protein	ALNCFDLF_03903
+group_2598	hypothetical protein	ALNCFDLF_03596
+group_2607	hypothetical protein	ALNCFDLF_00110
+group_2608	hypothetical protein	ALNCFDLF_03182
+group_2609	hypothetical protein	ALNCFDLF_04211
+group_261	hypothetical protein	ALNCFDLF_04547
+group_2617	hypothetical protein	ALNCFDLF_04627
+group_2642	hypothetical protein	ALNCFDLF_03595
+group_2647	hypothetical protein	ALNCFDLF_02298
+group_2687	hypothetical protein	ALNCFDLF_00503
+group_2688	hypothetical protein	ALNCFDLF_00559
+group_270	hypothetical protein	ALNCFDLF_02682
+group_2708	hypothetical protein	ALNCFDLF_00527
+group_2710	hypothetical protein	ALNCFDLF_01215
+group_273	hypothetical protein	ALNCFDLF_00539
+group_274	hypothetical protein	ALNCFDLF_03902
+group_275	hypothetical protein	ALNCFDLF_02681
+group_2770	hypothetical protein	ALNCFDLF_04558
+group_2787	hypothetical protein	ALNCFDLF_00505
+group_2788	hypothetical protein	ALNCFDLF_03531
+group_2805	hypothetical protein	ALNCFDLF_03534
+group_2806	hypothetical protein	ALNCFDLF_04551
+group_2832	hypothetical protein	ALNCFDLF_03792
+group_2833	hypothetical protein	ALNCFDLF_03790
+group_2836	hypothetical protein	ALNCFDLF_00601
+group_2839	hypothetical protein	ALNCFDLF_04714
+group_2857	hypothetical protein	ALNCFDLF_02331
+group_287	hypothetical protein	ALNCFDLF_02299
+group_2887	hypothetical protein	ALNCFDLF_00545
+group_2888	hypothetical protein	ALNCFDLF_03519
+group_2907	hypothetical protein	ALNCFDLF_00245
+group_2964	hypothetical protein	ALNCFDLF_03530
+group_3025	hypothetical protein	ALNCFDLF_01350
+group_3077	hypothetical protein	ALNCFDLF_03425
+group_309	hypothetical protein	ALNCFDLF_03542
+group_3101	hypothetical protein	ALNCFDLF_00577
+group_3102	hypothetical protein	ALNCFDLF_03517
+group_3115	hypothetical protein	ALNCFDLF_01296
+group_3131	hypothetical protein	ALNCFDLF_00508
+group_3132	hypothetical protein	ALNCFDLF_02395
+group_3133	hypothetical protein	ALNCFDLF_03504
+group_3157	hypothetical protein	ALNCFDLF_03785
+group_3181	hypothetical protein	ALNCFDLF_00526
+group_3185	hypothetical protein	ALNCFDLF_02273
+group_3194	Protein RhsD	ALNCFDLF_00286
+group_3195	hypothetical protein	ALNCFDLF_03507
+group_320	hypothetical protein	ALNCFDLF_03292
+group_3247	hypothetical protein	ALNCFDLF_03532
+group_3254	hypothetical protein	ALNCFDLF_00605
+group_3363	hypothetical protein	ALNCFDLF_03751
+group_3368	hypothetical protein	ALNCFDLF_04232
+group_3376	hypothetical protein	ALNCFDLF_02318
+group_3377	hypothetical protein	ALNCFDLF_03509
+group_3378	hypothetical protein	ALNCFDLF_03543
+group_3399	hypothetical protein	ALNCFDLF_04552
+group_3423	hypothetical protein	ALNCFDLF_03510
+group_3439	hypothetical protein	ALNCFDLF_04218
+group_3456	hypothetical protein	ALNCFDLF_00542
+group_3457	tRNA nuclease CdiA	ALNCFDLF_02322
+group_3466	hypothetical protein	ALNCFDLF_00244
+group_3478	hypothetical protein	ALNCFDLF_03512
+group_3489	D-serine transporter DsdX	ALNCFDLF_02930
+group_349	hypothetical protein	ALNCFDLF_00951
+group_3527	hypothetical protein	ALNCFDLF_04541
+group_3535	IS3 family transposase ISCfr6	ALNCFDLF_02307
+group_3558	hypothetical protein	ALNCFDLF_03781
+group_3561	hypothetical protein	ALNCFDLF_00504
+group_3562	hypothetical protein	ALNCFDLF_03763
+group_3610	P fimbrial regulatory protein KS71A	ALNCFDLF_02295
+group_3611	IS3 family transposase ISCfr6	ALNCFDLF_02304
+group_3620	Putative selenoprotein YdfZ	ALNCFDLF_03804
+group_3631	hypothetical protein	ALNCFDLF_04542
+group_3647	hypothetical protein	ALNCFDLF_00534
+group_3654	hypothetical protein	ALNCFDLF_04559
+group_3658	hypothetical protein	ALNCFDLF_00501
+group_3676	hypothetical protein	ALNCFDLF_03514
+group_3690	hypothetical protein	ALNCFDLF_00910
+group_372	hypothetical protein	ALNCFDLF_04564
+group_3721	hypothetical protein	ALNCFDLF_03754
+group_3728	hypothetical protein	ALNCFDLF_04553
+group_3733	hypothetical protein	ALNCFDLF_00511
+group_3745	hypothetical protein	ALNCFDLF_02401
+group_3746	hypothetical protein	ALNCFDLF_01381
+group_3756	hypothetical protein	ALNCFDLF_00947
+group_377	hypothetical protein	ALNCFDLF_03782
+group_3798	hypothetical protein	ALNCFDLF_01373
+group_3807	hypothetical protein	ALNCFDLF_03629
+group_3846	hypothetical protein	ALNCFDLF_00510
+group_3862	hypothetical protein	ALNCFDLF_03778
+group_3876	hypothetical protein	ALNCFDLF_02463
+group_3877	hypothetical protein	ALNCFDLF_04222
+group_3891	hypothetical protein	ALNCFDLF_01984
+group_3906	hypothetical protein	ALNCFDLF_00512
+group_3966	Putative transporter AraJ	ALNCFDLF_00392
+group_397	hypothetical protein	ALNCFDLF_00611
+group_3980	hypothetical protein	ALNCFDLF_03424
+group_4024	hypothetical protein	ALNCFDLF_02328
+group_4055	hypothetical protein	ALNCFDLF_00507
+group_4120	hypothetical protein	ALNCFDLF_03844
+group_4121	hypothetical protein	ALNCFDLF_01349
+group_4633	hypothetical protein	ALNCFDLF_02285
+group_4639	hypothetical protein	ALNCFDLF_04192
+group_4641	hypothetical protein	ALNCFDLF_04193
+group_4643	hypothetical protein	ALNCFDLF_04194
+group_4645	hypothetical protein	ALNCFDLF_04195
+group_4652	ISAs1 family transposase ISEc1	ALNCFDLF_00604
+group_4656	hypothetical protein	ALNCFDLF_03897
+group_4658	hypothetical protein	ALNCFDLF_03898
+group_4681	Multidrug transporter EmrE	ALNCFDLF_04213
+group_4750	Leukotoxin-activating lysine-acyltransferase LtxC	ALNCFDLF_02316
+group_4751	Hemolysin transporter protein ShlB	ALNCFDLF_02315
+group_48	hypothetical protein	ALNCFDLF_02272
+group_4866	hypothetical protein	ALNCFDLF_00557
+group_4883	hypothetical protein	ALNCFDLF_03753
+group_4887	hypothetical protein	ALNCFDLF_03784
+group_4902	hypothetical protein	ALNCFDLF_00529
+group_4906	hypothetical protein	ALNCFDLF_02892
+group_4909	Glucarate dehydratase-related protein	ALNCFDLF_02542
+group_4912	Protein YnfP	ALNCFDLF_03749
+group_4923	hypothetical protein	ALNCFDLF_00521
+group_4937	hypothetical protein	ALNCFDLF_03950
+group_4940	hypothetical protein	ALNCFDLF_02452
+group_4941	hypothetical protein	ALNCFDLF_04223
+group_4944	hypothetical protein	ALNCFDLF_04186
+group_4948	hypothetical protein	ALNCFDLF_04216
+group_4968	hypothetical protein	ALNCFDLF_00528
+group_4969	hypothetical protein	ALNCFDLF_00554
+group_4973	hypothetical protein	ALNCFDLF_01297
+group_4975	hypothetical protein	ALNCFDLF_04231
+group_4978	hypothetical protein	ALNCFDLF_04228
+group_4981	hypothetical protein	ALNCFDLF_03755
+group_4982	hypothetical protein	ALNCFDLF_03488
+group_4984	hypothetical protein	ALNCFDLF_02284
+group_4986	hypothetical protein	ALNCFDLF_04191
+group_4996	hypothetical protein	ALNCFDLF_03152
+group_5	hypothetical protein	ALNCFDLF_02311
+group_5005	hypothetical protein	ALNCFDLF_00552
+group_5018	hypothetical protein	ALNCFDLF_02271
+group_5031	hypothetical protein	ALNCFDLF_02603
+group_5039	Enterobactin synthase component D	ALNCFDLF_00224
+group_5042	hypothetical protein	ALNCFDLF_03779
+group_5054	hypothetical protein	ALNCFDLF_03606
+group_5057	hypothetical protein	ALNCFDLF_00612
+group_5061	hypothetical protein	ALNCFDLF_04546
+group_5066	hypothetical protein	ALNCFDLF_00540
+group_5078	hypothetical protein	ALNCFDLF_01475
+group_5083	hypothetical protein	ALNCFDLF_03843
+group_5127	hypothetical protein	ALNCFDLF_02058
+group_5150	Transcription antiterminator LicT	ALNCFDLF_02509
+group_5153	hypothetical protein	ALNCFDLF_00538
+group_517	hypothetical protein	ALNCFDLF_02333
+group_5170	hypothetical protein	ALNCFDLF_00827
+group_5182	hypothetical protein	ALNCFDLF_03151
+group_5185	hypothetical protein	ALNCFDLF_00524
+group_5186	hypothetical protein	ALNCFDLF_00522
+group_5221	hypothetical protein	ALNCFDLF_00549
+group_5224	hypothetical protein	ALNCFDLF_02678
+group_5234	hypothetical protein	ALNCFDLF_03997
+group_5244	hypothetical protein	ALNCFDLF_04534
+group_5280	hypothetical protein	ALNCFDLF_01017
+group_5282	hypothetical protein	ALNCFDLF_04224
+group_5289	hypothetical protein	ALNCFDLF_00617
+group_5296	hypothetical protein	ALNCFDLF_03789
+group_53	hypothetical protein	ALNCFDLF_03411
+group_5304	hypothetical protein	ALNCFDLF_00942
+group_5316	hypothetical protein	ALNCFDLF_04227
+group_5325	hypothetical protein	ALNCFDLF_00535
+group_5335	hypothetical protein	ALNCFDLF_04531
+group_5356	hypothetical protein	ALNCFDLF_03758
+group_5383	putative transporter YycB	ALNCFDLF_00438
+group_5388	hypothetical protein	ALNCFDLF_04206
+group_5391	hypothetical protein	ALNCFDLF_01022
+group_5392	hypothetical protein	ALNCFDLF_04537
+group_5393	hypothetical protein	ALNCFDLF_04535
+group_5397	hypothetical protein	ALNCFDLF_03760
+group_54	hypothetical protein	ALNCFDLF_04523
+group_540	hypothetical protein	ALNCFDLF_03419
+group_5400	Type II secretion system protein C 2	ALNCFDLF_02260
+group_5402	hypothetical protein	ALNCFDLF_03756
+group_5408	hypothetical protein	ALNCFDLF_04188
+group_5425	hypothetical protein	ALNCFDLF_04557
+group_5430	hypothetical protein	ALNCFDLF_04182
+group_5433	hypothetical protein	ALNCFDLF_01294
+group_544	hypothetical protein	ALNCFDLF_00615
+group_5451	hypothetical protein	ALNCFDLF_00525
+group_5459	hypothetical protein	ALNCFDLF_03440
+group_5462	hypothetical protein	ALNCFDLF_02280
+group_5467	hypothetical protein	ALNCFDLF_04229
+group_5469	hypothetical protein	ALNCFDLF_04540
+group_5471	hypothetical protein	ALNCFDLF_02290
+group_5473	hypothetical protein	ALNCFDLF_03780
+group_5478	hypothetical protein	ALNCFDLF_00533
+group_5481	hypothetical protein	ALNCFDLF_04554
+group_5496	hypothetical protein	ALNCFDLF_04184
+group_5500	Autotransporter adhesin EhaG	ALNCFDLF_01640
+group_5511	hypothetical protein	ALNCFDLF_04212
+group_5512	hypothetical protein	ALNCFDLF_04214
+group_5516	hypothetical protein	ALNCFDLF_02314
+group_5532	hypothetical protein;putative HTH-type transcriptional regulator	ALNCFDLF_00558
+group_5534	hypothetical protein	ALNCFDLF_00497
+group_5535	hypothetical protein	ALNCFDLF_00946
+group_5539	hypothetical protein	ALNCFDLF_00520
+group_5544	hypothetical protein	ALNCFDLF_04185
+group_5545	hypothetical protein	ALNCFDLF_04187
+group_5548	hypothetical protein	ALNCFDLF_04217
+group_5556	hypothetical protein	ALNCFDLF_04230
+group_5559	hypothetical protein	ALNCFDLF_04190
+group_5565	hypothetical protein	ALNCFDLF_00553
+group_5575	hypothetical protein	ALNCFDLF_04179
+group_5578	hypothetical protein	ALNCFDLF_01768
+group_5579	putative fimbrial-like protein YfcR	ALNCFDLF_02947
+group_5592	hypothetical protein	ALNCFDLF_00541
+group_56	hypothetical protein	ALNCFDLF_03791
+group_5606	hypothetical protein	ALNCFDLF_00474
+group_5635	N-acetylgalactosamine-6-O-sulfatase	ALNCFDLF_00828
+group_569	hypothetical protein	ALNCFDLF_02323
+group_5705	hypothetical protein	ALNCFDLF_02266
+group_5706	hypothetical protein	ALNCFDLF_04207
+group_5707	hypothetical protein	ALNCFDLF_04538
+group_5708	hypothetical protein	ALNCFDLF_04536
+group_571	hypothetical protein	ALNCFDLF_00537
+group_5710	hypothetical protein	ALNCFDLF_03761
+group_5711	hypothetical protein	ALNCFDLF_02256
+group_5714	hypothetical protein	ALNCFDLF_04189
+group_5728	hypothetical protein	ALNCFDLF_02325
+group_5735	hypothetical protein	ALNCFDLF_02279
+group_5739	hypothetical protein	ALNCFDLF_04539
+group_5744	hypothetical protein	ALNCFDLF_04183
+group_5748	hypothetical protein	ALNCFDLF_04215
+group_5752	hypothetical protein	ALNCFDLF_00519
+group_5761	hypothetical protein	ALNCFDLF_04178
+group_5764	RNA 3'-terminal phosphate cyclase	ALNCFDLF_01837
+group_5787	hypothetical protein	ALNCFDLF_00829
+group_5794	hypothetical protein	ALNCFDLF_00547
+group_5832	hypothetical protein	ALNCFDLF_02278
+group_5833	hypothetical protein	ALNCFDLF_02282
+group_5834	hypothetical protein	ALNCFDLF_02294
+group_5836	hypothetical protein	ALNCFDLF_03798
+group_5841	hypothetical protein	ALNCFDLF_00518
+group_5843	hypothetical protein	ALNCFDLF_00555
+group_5845	hypothetical protein	ALNCFDLF_04177
+group_585	hypothetical protein	ALNCFDLF_00952
+group_5865	hypothetical protein	ALNCFDLF_01020
+group_5877	Ion-translocating oxidoreductase complex subunit C	ALNCFDLF_03258
+group_5878	hypothetical protein	ALNCFDLF_00578
+group_589	Prophage integrase IntA	ALNCFDLF_02684
+group_5901	hypothetical protein	ALNCFDLF_02269
+group_5908	hypothetical protein	ALNCFDLF_03149
+group_5912	hypothetical protein	ALNCFDLF_02275
+group_5915	hypothetical protein	ALNCFDLF_02274
+group_5921	hypothetical protein	ALNCFDLF_04548
+group_5933	putative fimbrial-like protein YfcP	ALNCFDLF_02949
+group_5938	hypothetical protein	ALNCFDLF_04560
+group_5950	hypothetical protein	ALNCFDLF_00548
+group_5952	hypothetical protein	ALNCFDLF_02283
+group_5959	hypothetical protein	ALNCFDLF_03153
+group_5967	hypothetical protein	ALNCFDLF_02292
+group_5968	hypothetical protein	ALNCFDLF_02288
+group_5984	hypothetical protein	ALNCFDLF_03796
+group_5987	hypothetical protein	ALNCFDLF_03154
+group_5995	putative fimbrial-like protein YfcQ	ALNCFDLF_02948
+group_6000	hypothetical protein	ALNCFDLF_03794
+group_6006	hypothetical protein	ALNCFDLF_02293
+group_602	hypothetical protein	ALNCFDLF_01214
+group_6029	hypothetical protein	ALNCFDLF_03795
+group_6039	hypothetical protein	ALNCFDLF_00622
+group_6043	hypothetical protein	ALNCFDLF_03793
+group_6046	hypothetical protein	ALNCFDLF_00544
+group_6064	hypothetical protein	ALNCFDLF_00621
+group_6065	hypothetical protein	ALNCFDLF_00620
+group_6070	hypothetical protein	ALNCFDLF_04524
+group_6078	hypothetical protein	ALNCFDLF_04525
+group_6088	hypothetical protein	ALNCFDLF_00618
+group_6089	hypothetical protein	ALNCFDLF_00616
+group_6095	hypothetical protein	ALNCFDLF_04181
+group_6096	hypothetical protein	ALNCFDLF_04180
+group_62	hypothetical protein	ALNCFDLF_04175
+group_621	hypothetical protein	ALNCFDLF_00546
+group_630	hypothetical protein	ALNCFDLF_04172
+group_6370	Prophage tail fiber assembly protein TfaE	ALNCFDLF_00010
+group_6371	hypothetical protein	ALNCFDLF_00078
+group_6372	hypothetical protein	ALNCFDLF_00084
+group_6373	Single-stranded DNA-binding protein	ALNCFDLF_00022
+group_6374	hypothetical protein	ALNCFDLF_00026
+group_6375	hypothetical protein	ALNCFDLF_00037
+group_6376	hypothetical protein	ALNCFDLF_00016
+group_6377	hypothetical protein	ALNCFDLF_00071
+group_6378	Toxic protein HokC	ALNCFDLF_00102
+group_6379	hypothetical protein	ALNCFDLF_00061
+group_6380	hypothetical protein	ALNCFDLF_00050
+group_6381	hypothetical protein	ALNCFDLF_00001
+group_6382	hypothetical protein	ALNCFDLF_00053
+group_6383	hypothetical protein	ALNCFDLF_00068
+group_6384	hypothetical protein	ALNCFDLF_00090
+group_6385	hypothetical protein	ALNCFDLF_00015
+group_6386	hypothetical protein	ALNCFDLF_00006
+group_6387	hypothetical protein	ALNCFDLF_00098
+group_6388	hypothetical protein	ALNCFDLF_00077
+group_6389	hypothetical protein	ALNCFDLF_00014
+group_6390	hypothetical protein	ALNCFDLF_00007
+group_6391	hypothetical protein	ALNCFDLF_00049
+group_6392	Virulence regulon transcriptional activator VirB	ALNCFDLF_00096
+group_6393	hypothetical protein	ALNCFDLF_00020
+group_6394	hypothetical protein	ALNCFDLF_00080
+group_6395	hypothetical protein	ALNCFDLF_00058
+group_6396	hypothetical protein	ALNCFDLF_00064
+group_6397	hypothetical protein	ALNCFDLF_00051
+group_6398	hypothetical protein	ALNCFDLF_00012
+group_6399	hypothetical protein	ALNCFDLF_00013
+group_6400	hypothetical protein	ALNCFDLF_00027
+group_6401	hypothetical protein	ALNCFDLF_00075
+group_6402	hypothetical protein	ALNCFDLF_00023
+group_6403	hypothetical protein	ALNCFDLF_00017
+group_6404	hypothetical protein	ALNCFDLF_00087
+group_6405	RepFIB replication protein A	ALNCFDLF_00093
+group_6406	hypothetical protein	ALNCFDLF_00062
+group_6407	hypothetical protein	ALNCFDLF_00083
+group_6408	hypothetical protein	ALNCFDLF_00063
+group_6409	hypothetical protein	ALNCFDLF_00074
+group_6410	hypothetical protein	ALNCFDLF_00004
+group_6411	hypothetical protein	ALNCFDLF_00003
+group_6412	hypothetical protein	ALNCFDLF_00057
+group_6413	hypothetical protein	ALNCFDLF_00031
+group_6414	hypothetical protein	ALNCFDLF_00035
+group_6415	hypothetical protein	ALNCFDLF_00044
+group_6416	hypothetical protein	ALNCFDLF_00107
+group_6417	hypothetical protein	ALNCFDLF_00008
+group_6418	hypothetical protein	ALNCFDLF_00032
+group_6419	hypothetical protein	ALNCFDLF_00009
+group_642	hypothetical protein	ALNCFDLF_03535
+group_6420	hypothetical protein	ALNCFDLF_00101
+group_6421	hypothetical protein	ALNCFDLF_00052
+group_6422	hypothetical protein	ALNCFDLF_00076
+group_6423	hypothetical protein	ALNCFDLF_00018
+group_6424	hypothetical protein	ALNCFDLF_00065
+group_6425	hypothetical protein	ALNCFDLF_00054
+group_6426	Plasmid partition protein A	ALNCFDLF_00095
+group_6427	hypothetical protein	ALNCFDLF_00067
+group_6428	hypothetical protein	ALNCFDLF_00041
+group_6429	hypothetical protein	ALNCFDLF_00106
+group_6430	hypothetical protein	ALNCFDLF_00079
+group_6431	hypothetical protein	ALNCFDLF_00025
+group_6432	hypothetical protein	ALNCFDLF_00039
+group_6433	hypothetical protein	ALNCFDLF_00048
+group_6434	hypothetical protein	ALNCFDLF_00089
+group_6435	hypothetical protein	ALNCFDLF_00092
+group_6436	hypothetical protein	ALNCFDLF_00097
+group_6437	hypothetical protein	ALNCFDLF_00108
+group_6438	hypothetical protein	ALNCFDLF_00005
+group_6439	hypothetical protein	ALNCFDLF_00056
+group_6440	hypothetical protein	ALNCFDLF_00042
+group_6441	hypothetical protein	ALNCFDLF_00100
+group_6442	hypothetical protein	ALNCFDLF_00030
+group_6443	hypothetical protein	ALNCFDLF_00099
+group_6444	Protein UmuD	ALNCFDLF_00045
+group_6445	hypothetical protein	ALNCFDLF_00059
+group_6446	hypothetical protein	ALNCFDLF_00028
+group_6447	hypothetical protein	ALNCFDLF_00070
+group_6448	hypothetical protein	ALNCFDLF_00029
+group_6449	hypothetical protein	ALNCFDLF_00033
+group_6450	hypothetical protein	ALNCFDLF_00047
+group_6451	hypothetical protein	ALNCFDLF_00034
+group_6452	hypothetical protein	ALNCFDLF_00073
+group_6453	hypothetical protein	ALNCFDLF_00103
+group_6454	hypothetical protein	ALNCFDLF_00094
+group_6455	hypothetical protein	ALNCFDLF_00066
+group_6456	hypothetical protein	ALNCFDLF_00104
+group_6457	hypothetical protein	ALNCFDLF_00072
+group_6458	hypothetical protein	ALNCFDLF_00038
+group_6459	Replicative DNA helicase	ALNCFDLF_00081
+group_6460	hypothetical protein	ALNCFDLF_00019
+group_6461	hypothetical protein	ALNCFDLF_00091
+group_6462	Deoxyguanosinetriphosphate triphosphohydrolase-like protein	ALNCFDLF_00021
+group_6463	hypothetical protein	ALNCFDLF_00036
+group_6464	hypothetical protein	ALNCFDLF_00055
+group_6465	hypothetical protein	ALNCFDLF_00105
+group_6466	hypothetical protein	ALNCFDLF_00060
+group_6467	hypothetical protein	ALNCFDLF_00043
+group_6468	DNA-invertase hin	ALNCFDLF_00011
+group_6469	hypothetical protein	ALNCFDLF_00040
+group_6470	hypothetical protein	ALNCFDLF_00024
+group_6471	hypothetical protein	ALNCFDLF_00002
+group_676	IS30 family transposase IS30H	ALNCFDLF_02297
+group_682	hypothetical protein	ALNCFDLF_04233
+group_693	hypothetical protein	ALNCFDLF_03528
+group_748	D-inositol-3-phosphate glycosyltransferase	ALNCFDLF_03229
+group_755	hypothetical protein	ALNCFDLF_00614
+group_759	hypothetical protein	ALNCFDLF_00523
+group_764	D-arabitol-phosphate dehydrogenase	ALNCFDLF_03549
+group_767	IS110 family transposase ISEc21	ALNCFDLF_02305
+group_772	hypothetical protein	ALNCFDLF_03227
+group_79	hypothetical protein	ALNCFDLF_02137
+group_797	hypothetical protein	ALNCFDLF_04545
+group_823	Serine/threonine-protein kinase PknD	ALNCFDLF_04221
+group_836	hypothetical protein	ALNCFDLF_03417
+group_837	hypothetical protein	ALNCFDLF_03225
+group_843	hypothetical protein	ALNCFDLF_00502
+group_844	hypothetical protein	ALNCFDLF_03520
+group_871	Anaerobic sulfite reductase subunit C	ALNCFDLF_02301
+group_872	UDP-glucose 4-epimerase	ALNCFDLF_03231
+group_893	HTH-type transcriptional regulator GntR	ALNCFDLF_00960
+group_9	hypothetical protein	ALNCFDLF_03291
+group_910	Tyrosine recombinase XerC	ALNCFDLF_03503
+group_911	hypothetical protein	ALNCFDLF_03523
+group_955	hypothetical protein	ALNCFDLF_04549
+group_977	hypothetical protein	ALNCFDLF_00948
+group_978	Hydroxypyruvate reductase	ALNCFDLF_02513
+gspD2	Secretin GspD 2	ALNCFDLF_02261
+gspK	Putative type II secretion system protein K	ALNCFDLF_02268
+gudP	putative glucarate transporter	ALNCFDLF_02541
+hcpA_2	Major exported protein	ALNCFDLF_00608
+hdfR_2	HTH-type transcriptional regulator HdfR	ALNCFDLF_02394
+hha_2	Hemolysin expression-modulating protein Hha	ALNCFDLF_02291
+higB2	Toxin HigB-2	ALNCFDLF_01351
+hin_3	DNA-invertase hin	ALNCFDLF_04527
+hokC_2	Toxic protein HokC	ALNCFDLF_00830
+holE_1	DNA polymerase III subunit theta	ALNCFDLF_00046
+hsdR	Type I restriction enzyme EcoR124II R protein	ALNCFDLF_00953
+hycG_1	Formate hydrogenlyase subunit 7	ALNCFDLF_02816
+hyfB	Hydrogenase-4 component B	ALNCFDLF_02823
+icd_1	Isocitrate dehydrogenase [NADP]	ALNCFDLF_04169
+idnD	L-idonate 5-dehydrogenase (NAD(P)(+))	ALNCFDLF_00957
+idnO	5-keto-D-gluconate 5-reductase	ALNCFDLF_00958
+idnT	Gnt-II system L-idonate transporter	ALNCFDLF_00959
+kbaY	D-tagatose-16-bisphosphate aldolase subunit KbaY	ALNCFDLF_02094
+kdsD_2	Arabinose 5-phosphate isomerase KdsD	ALNCFDLF_02512
+klcA_3~~~klcA_1	Antirestriction protein KlcA	ALNCFDLF_02281
+levE_2	PTS system fructose-specific EIIB component	ALNCFDLF_02370
+lexA_1~~~lexA_3	LexA repressor	ALNCFDLF_00551
+lexA_3	LexA repressor	ALNCFDLF_04219
+lpxD_1	UDP-3-O-(3-hydroxymyristoyl)glucosamine N-acyltransferase	ALNCFDLF_03416
+malX_1	PTS system maltose-specific EIICB component	ALNCFDLF_02510
+malY_1	Protein MalY	ALNCFDLF_02511
+manZ_3	PTS system mannose-specific EIID component	ALNCFDLF_02372
+mcbA_2~~~bhsA_1	putative protein McbA;Multiple stress resistance protein BhsA	ALNCFDLF_04611
+msmX_2	Oligosaccharides import ATP-binding protein MsmX	ALNCFDLF_03414
+ndhB_2	NAD(P)H-quinone oxidoreductase subunit 2 chloroplastic	ALNCFDLF_02819
+ndhB_4~~~nuoL_2	NAD(P)H-quinone oxidoreductase subunit 2 chloroplastic;NADH-quinone oxidoreductase subunit L	ALNCFDLF_02821
+ngcG	Diacetylchitobiose uptake system permease protein NgcG	ALNCFDLF_03420
+nicS	HTH-type transcriptional repressor NicS	ALNCFDLF_01015
+nlhH	Carboxylesterase NlhH	ALNCFDLF_01352
+nohA_1~~~nohA	Prophage DNA-packing protein NohA	ALNCFDLF_04196
+nplT	Neopullulanase	ALNCFDLF_03421
+ompL	Porin OmpL	ALNCFDLF_01367
+ompX_1~~~ompX_2	Outer membrane protein X	ALNCFDLF_04176
+ompX_1~~~ompX_2~~~ompX_3	Outer membrane protein X	ALNCFDLF_03797
+opgE_1	Phosphoethanolamine transferase OpgE	ALNCFDLF_02336
+pagN_1~~~pagN	Outer membrane protein PagN	ALNCFDLF_02335
+paoA	Aldehyde oxidoreductase iron-sulfur-binding subunit PaoA	ALNCFDLF_00493
+paoB	Aldehyde oxidoreductase FAD-binding subunit PaoB	ALNCFDLF_00494
+paoC	Aldehyde oxidoreductase molybdenum-binding subunit PaoC	ALNCFDLF_00495
+paoD	Molybdenum cofactor insertion chaperone PaoD	ALNCFDLF_00496
+pdeL_2	Cyclic di-GMP phosphodiesterase PdeL	ALNCFDLF_02309
+pglH	GalNAc-alpha-(1->4)-GalNAc-alpha-(1->3)-diNAcBac-PP-undecaprenol alpha-14-N-acetyl-D-galactosaminyltransferase	ALNCFDLF_03228
+pphA_1	Serine/threonine-protein phosphatase 1	ALNCFDLF_00069
+pppA	Prepilin peptidase PppA	ALNCFDLF_02258
+rcnA_1	Nickel/cobalt efflux system RcnA	ALNCFDLF_03163
+rcnA_2	Nickel/cobalt efflux system RcnA	ALNCFDLF_03164
+rdgC_1	Recombination-associated protein RdgC	ALNCFDLF_00088
+recD_1	RecBCD enzyme subunit RecD	ALNCFDLF_02327
+rep_2	ATP-dependent DNA helicase Rep	ALNCFDLF_02324
+rhaS_6	HTH-type transcriptional activator RhaS	ALNCFDLF_04208
+rhsA	putative deoxyribonuclease RhsA	ALNCFDLF_00243
+rhsB~~~rhsA	putative deoxyribonuclease RhsB;hypothetical protein;putative deoxyribonuclease RhsA	ALNCFDLF_00241
+rhsC_2~~~rhsC_4	Protein RhsC	ALNCFDLF_01298
+rhsD	Protein RhsD;hypothetical protein	ALNCFDLF_04713
+rhsD_2~~~rhsD_7	Protein RhsD	ALNCFDLF_00606
+rhsD_3~~~rhsD_2~~~rhsD_4	Protein RhsD	ALNCFDLF_00288
+rhsD_3~~~rhsD_7	Protein RhsD	ALNCFDLF_03901
+rhsD_4~~~rhsD_7~~~rhsD_6	Protein RhsD	ALNCFDLF_00600
+rhsD_5	Protein RhsD	ALNCFDLF_00599
+rhsD_6	Protein RhsD	ALNCFDLF_03896
+rusA_3~~~rusA	Crossover junction endodeoxyribonuclease RusA	ALNCFDLF_00550
+rusA~~~rusA_2	Crossover junction endodeoxyribonuclease RusA	ALNCFDLF_04204
+sacA	Sucrose-6-phosphate hydrolase	ALNCFDLF_02932
+safA	Two-component-system connector protein SafA	ALNCFDLF_03854
+spaS_1	Surface presentation of antigens protein SpaS	ALNCFDLF_02457
+spaS_2	Surface presentation of antigens protein SpaS	ALNCFDLF_02458
+tfaE_1~~~tfaE_2	Prophage tail fiber assembly protein TfaE	ALNCFDLF_03799
+tfaE_2	Prophage tail fiber assembly protein TfaE	ALNCFDLF_00517
+tfaE_5	Prophage tail fiber assembly protein TfaE	ALNCFDLF_04530
+vapB	Antitoxin VapB	ALNCFDLF_02831
+vgrG1_1	Actin cross-linking toxin VgrG1	ALNCFDLF_00607
+wbnH	O-antigen biosynthesis glycosyltransferase WbnH	ALNCFDLF_03230
+xcpW	Type II secretion system protein J	ALNCFDLF_02267
+xerC_1	Tyrosine recombinase XerC	ALNCFDLF_00498
+yagU_2	Inner membrane protein YagU	ALNCFDLF_00492
+ybbA	putative protein YbbA	ALNCFDLF_03423
+ybbC	putative protein YbbC	ALNCFDLF_00287
+ybcO_2~~~ybcO	Putative nuclease YbcO	ALNCFDLF_04205
+ybdM_2~~~ybdM_1	putative protein YbdM	ALNCFDLF_02330
+ybhA	Pyridoxal phosphate phosphatase YbhA	ALNCFDLF_04649
+ybhN	Inner membrane protein YbhN	ALNCFDLF_04625
+ybiI_1	putative protein YbiI	ALNCFDLF_04556
+ycjY_1	putative protein YcjY	ALNCFDLF_03996
+ydgA_1~~~ydgA_2	Protein YdgA	ALNCFDLF_01383
+ydiF_2~~~ydiF_1	Acetate CoA-transferase YdiF	ALNCFDLF_01019
+ydjE_1	Inner membrane metabolite transport protein YdjE	ALNCFDLF_03550
+ydjE_2	Inner membrane metabolite transport protein YdjE	ALNCFDLF_03556
+ydjF_2	putative HTH-type transcriptional regulator YdjF	ALNCFDLF_03555
+ydjG	NADH-specific methylglyoxal reductase	ALNCFDLF_03554
+ydjH	putative sugar kinase YdjH	ALNCFDLF_03553
+ydjI	putative protein YdjI	ALNCFDLF_03552
+ydjJ	putative zinc-type alcohol dehydrogenase-like protein YdjJ	ALNCFDLF_03551
+yedR	Inner membrane protein YedR	ALNCFDLF_03306
+yeeA	Inner membrane protein YeeA	ALNCFDLF_03253
+yehB_3	Outer membrane usher protein YehB	ALNCFDLF_00821
+yehL	putative protein YehL	ALNCFDLF_03150
+yghG	Lipoprotein YghG	ALNCFDLF_02259
+yhdJ	DNA adenine methyltransferase YhdJ	ALNCFDLF_01976
+yiaW_1	Inner membrane protein YiaW	ALNCFDLF_01660
+yihP_1	Putative 23-dihydroxypropane-1-sulfonate exporter	ALNCFDLF_01365
+yihP_2	Putative 23-dihydroxypropane-1-sulfonate exporter	ALNCFDLF_01366
+yihQ~~~yihQ_1	Sulfoquinovosidase	ALNCFDLF_01364
+yihR	putative protein YihR	ALNCFDLF_01362
+yihS	Sulfoquinovose isomerase	ALNCFDLF_01361
+yihT	Sulfofructosephosphate aldolase	ALNCFDLF_01360
+yihU	3-sulfolactaldehyde reductase	ALNCFDLF_01359
+yihV	Sulfofructose kinase	ALNCFDLF_01358
+ykgO	50S ribosomal protein L36 2	ALNCFDLF_00485
+ymiC	Protein YmiC	ALNCFDLF_04050
+ynaL	Protein YnaL	ALNCFDLF_03980
+ynjI	Inner membrane protein YnjI	ALNCFDLF_03563
+ytiC	Protein YtiC	ALNCFDLF_00926
+zitB	Zinc transporter ZitB	ALNCFDLF_04663

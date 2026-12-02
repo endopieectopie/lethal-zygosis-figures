@@ -1,0 +1,12 @@
+mod_code	motif	offset	frac_mod	high_count	low_count	mid_count	status	closest_known_motif
+m	RGGNCCY	4	1	1079	0	23	equal	RGGN[m]CY
+a	GATC	1	0.9995929	39284	16	27	equal	G[a]TC
+m	CCWGG	1	0.99586266	24311	101	529	superset	C[m]AGG
+m	SNNGGNCCTC	6	0.92156863	94	8	58	intersect	RGGN[m]CY
+m	GGTCCT	3	0.9102167	294	29	176	intersect	RGGN[m]CY
+m	GGACCCNNNNNNNNT	3	0.8915663	74	9	26	intersect	RGGN[m]CY
+m	GGACCCNNNNK	3	0.87974685	139	19	51	intersect	RGGN[m]CY
+m	RNNNGGACCC	7	0.8717949	136	20	52	intersect	RGGN[m]CY
+m	GNNNNNNNGGACCC	11	0.87096775	81	12	37	intersect	RGGN[m]CY
+m	GGNCCTCR	3	0.86440676	102	16	53	intersect	RGGN[m]CY
+m	TGNGGNCCT	6	0.8613861	87	14	56	intersect	RGGN[m]CY

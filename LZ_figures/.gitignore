@@ -10,5 +10,11 @@ _book/
 
 /.quarto/
 **/*.quarto_ipynb
-
 _freeze/
+
+scratch/
+%SystemDrive%
+probe_*
+_*.R
+_*.py
+.Rhistory

@@ -1,0 +1,5 @@
+mod_code	motif	offset	frac_mod	high_count	low_count	mid_count	status	closest_known_motif
+a	CAGNNNNNGTC	1	1	1927	0	16	intersect	G[a]TC
+a	GACNNNNNCTG	1	1	1910	0	33	intersect	G[a]TC
+a	GATC	1	0.99926025	40523	30	20	equal	G[a]TC
+m	CCWGG	1	0.99231464	25307	196	459	superset	C[m]AGG

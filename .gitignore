@@ -1,2 +1,6 @@
 output/
 _book/
+extract*/
+~$*
+._*
+*.Rhistory

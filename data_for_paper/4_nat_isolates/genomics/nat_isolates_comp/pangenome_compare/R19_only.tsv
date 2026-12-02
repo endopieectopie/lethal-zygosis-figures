@@ -1,0 +1,675 @@
+Gene	Annotation	336731L_R19
+abaF_1~~~abaF_2	Fosfomycin resistance protein AbaF	DFADBDKP_03179
+acrF_1	Multidrug export protein AcrF	DFADBDKP_03818
+acrF_2	Multidrug export protein AcrF	DFADBDKP_03819
+aidA	Quorum-quenching protein AidA	DFADBDKP_04621
+ais_1	Lipopolysaccharide core heptose(II)-phosphate phosphatase	DFADBDKP_00060
+araJ	Putative transporter AraJ	DFADBDKP_02284
+arcA_2	Arginine deiminase	DFADBDKP_04150
+arcC1_2	Carbamate kinase 1	DFADBDKP_04149
+argF	Ornithine carbamoyltransferase	DFADBDKP_04148
+argR_2	Arginine repressor	DFADBDKP_04146
+caeB	Carboxylesterase B	DFADBDKP_02125
+ccdA	Antitoxin CcdA	DFADBDKP_00009
+ccdB_2	Toxin CcdB	DFADBDKP_00008
+cdiA_3	tRNA nuclease CdiA	DFADBDKP_04141
+cdiI	Immunity protein CdiI	DFADBDKP_04142
+cfaE_2	CFA/I fimbrial subunit E	DFADBDKP_04607
+csqR	HTH-type transcriptional repressor CsqR	DFADBDKP_03185
+cynR_1~~~cynR_2	HTH-type transcriptional regulator CynR	DFADBDKP_04214
+dinB_2	DNA polymerase IV	DFADBDKP_04588
+dinI_2	DNA damage-inducible protein I	DFADBDKP_02691
+dpnA	Modification methylase DpnIIB	DFADBDKP_04582
+dsdC	HTH-type transcriptional regulator DsdC	DFADBDKP_00321
+dsdX	D-serine transporter DsdX	DFADBDKP_00320
+ehaG_1	Autotransporter adhesin EhaG	DFADBDKP_03473
+ehaG_2	Autotransporter adhesin EhaG	DFADBDKP_03474
+elaD_1	Protease ElaD	DFADBDKP_00398
+elaD_2	Protease ElaD	DFADBDKP_00399
+entD	Enterobactin synthase component D	DFADBDKP_02098
+faeE	Chaperone protein FaeE	DFADBDKP_00087
+faeG	K88 fimbrial protein AB	DFADBDKP_00089
+finO_1	Fertility inhibition protein	DFADBDKP_00075
+finO~~~finO_1	Fertility inhibition protein	DFADBDKP_04620
+flxA	Protein FlxA	DFADBDKP_01096
+frlA	putative fructoselysine/psicoselysine transporter FrlA	DFADBDKP_03726
+frlB	Fructoselysine 6-phosphate deglycase	DFADBDKP_03725
+frlC	Fructoselysine 3-epimerase	DFADBDKP_03724
+frlD	Fructoselysine 6-kinase	DFADBDKP_03723
+frlR	putative fructoselysine utilization operon transcriptional repressor	DFADBDKP_03722
+fucP_2	L-fucose-proton symporter	DFADBDKP_04127
+glf	UDP-galactopyranose mutase	DFADBDKP_00622
+gntR_1	HTH-type transcriptional regulator GntR	DFADBDKP_04134
+group_1004	Outer membrane protein IcsA autotransporter	DFADBDKP_00017
+group_1030	hypothetical protein	DFADBDKP_04334
+group_1044	hypothetical protein	DFADBDKP_00623
+group_1055	hypothetical protein	DFADBDKP_04515
+group_1056	Nucleoid occlusion protein	DFADBDKP_04516
+group_107	hypothetical protein	DFADBDKP_01895
+group_1070	hypothetical protein	DFADBDKP_01791
+group_1075	hypothetical protein	DFADBDKP_00507
+group_1080	Hca operon transcriptional activator HcaR	DFADBDKP_00282
+group_1083	hypothetical protein	DFADBDKP_00082
+group_1108	hypothetical protein	DFADBDKP_00090
+group_1116	hypothetical protein	DFADBDKP_04137
+group_1131	ISAs1 family transposase ISEc1	DFADBDKP_01210
+group_1174	Right origin-binding protein	DFADBDKP_00012
+group_1175	hypothetical protein	DFADBDKP_00621
+group_1202	hypothetical protein	DFADBDKP_04595
+group_1211	hypothetical protein	DFADBDKP_02783
+group_1221	hypothetical protein	DFADBDKP_04144
+group_1229	hypothetical protein	DFADBDKP_02385
+group_1247	IS21 family transposase IS21	DFADBDKP_00094
+group_1277	Deoxyribose operon repressor	DFADBDKP_04125
+group_1283	hypothetical protein	DFADBDKP_00023
+group_1284	hypothetical protein	DFADBDKP_04519
+group_1287	hypothetical protein	DFADBDKP_00073
+group_1299	putative protein YfcO	DFADBDKP_00337
+group_1305	hypothetical protein	DFADBDKP_00091
+group_1328	hypothetical protein	DFADBDKP_04155
+group_1343	hypothetical protein	DFADBDKP_04633
+group_1347	hypothetical protein	DFADBDKP_02697
+group_1358	Tyrosine recombinase XerC	DFADBDKP_00027
+group_1371	Surface presentation of antigens protein SpaS	DFADBDKP_04280
+group_1382	hypothetical protein	DFADBDKP_04610
+group_139	hypothetical protein	DFADBDKP_01160
+group_1409	hypothetical protein	DFADBDKP_04577
+group_1413	hypothetical protein	DFADBDKP_01915
+group_1421	hypothetical protein	DFADBDKP_04574
+group_1432	hypothetical protein	DFADBDKP_01884
+group_1472	hypothetical protein	DFADBDKP_01911
+group_1473	hypothetical protein	DFADBDKP_04274
+group_1479	Tyrosine recombinase XerD	DFADBDKP_00007
+group_1487	hypothetical protein	DFADBDKP_00936
+group_1512	Hydrogenase-4 component B	DFADBDKP_00210
+group_1514	Actin cross-linking toxin VgrG1	DFADBDKP_01216
+group_1527	hypothetical protein	DFADBDKP_02127
+group_1531	hypothetical protein	DFADBDKP_01403
+group_1547	hypothetical protein	DFADBDKP_02380
+group_1577	Outer membrane protease OmpP	DFADBDKP_00029
+group_1584	hypothetical protein	DFADBDKP_01893
+group_1592	putative protein YbdM	DFADBDKP_00019
+group_161	hypothetical protein	DFADBDKP_00957
+group_1657	hypothetical protein	DFADBDKP_04605
+group_166	hypothetical protein	DFADBDKP_04601
+group_1678	hypothetical protein	DFADBDKP_04534
+group_1699	hypothetical protein	DFADBDKP_01887
+group_1700	Outer membrane usher protein YehB	DFADBDKP_02640
+group_1733	hypothetical protein	DFADBDKP_00948
+group_1734	Prophage tail fiber assembly protein TfaE	DFADBDKP_02694
+group_1750	hypothetical protein	DFADBDKP_00024
+group_1751	NAD(P)H-quinone oxidoreductase subunit 2 chloroplastic	DFADBDKP_00205
+group_1752	hypothetical protein	DFADBDKP_01907
+group_1754	hypothetical protein	DFADBDKP_02698
+group_1779	hypothetical protein	DFADBDKP_04158
+group_1780	putative glucarate transporter	DFADBDKP_04364
+group_1781	hypothetical protein	DFADBDKP_04606
+group_180	hypothetical protein	DFADBDKP_02777
+group_1800	IS256 family transposase IS1414	DFADBDKP_00020
+group_1806	hypothetical protein	DFADBDKP_04121
+group_1814	hypothetical protein	DFADBDKP_04667
+group_1827	hypothetical protein	DFADBDKP_00947
+group_1832	hypothetical protein	DFADBDKP_03254
+group_1835	hypothetical protein	DFADBDKP_01894
+group_1836	IS91 family transposase IS91	DFADBDKP_04611
+group_1866	hypothetical protein	DFADBDKP_04521
+group_1897	hypothetical protein	DFADBDKP_01905
+group_1927	hypothetical protein	DFADBDKP_02400
+group_1951	hypothetical protein	DFADBDKP_01647
+group_196	hypothetical protein	DFADBDKP_00544
+group_1986	hypothetical protein	DFADBDKP_02117
+group_1993	hypothetical protein	DFADBDKP_01297
+group_1996	hypothetical protein	DFADBDKP_03545
+group_1997	hypothetical protein	DFADBDKP_00951
+group_2013	IS3 family transposase IS1351	DFADBDKP_00015
+group_203	hypothetical protein	DFADBDKP_01903
+group_2032	hypothetical protein	DFADBDKP_01294
+group_2037	hypothetical protein	DFADBDKP_04336
+group_2042	hypothetical protein	DFADBDKP_04609
+group_2057	hypothetical protein	DFADBDKP_00021
+group_2081	hypothetical protein	DFADBDKP_00088
+group_2082	hypothetical protein	DFADBDKP_01917
+group_2083	hypothetical protein	DFADBDKP_04597
+group_2090	hypothetical protein	DFADBDKP_00954
+group_2113	Major exported protein	DFADBDKP_01912
+group_2114	hypothetical protein	DFADBDKP_01916
+group_2115	hypothetical protein	DFADBDKP_04691
+group_2137	hypothetical protein	DFADBDKP_00079
+group_2138	hypothetical protein	DFADBDKP_04143
+group_2146	hypothetical protein	DFADBDKP_00095
+group_2147	hypothetical protein	DFADBDKP_03608
+group_2167	hypothetical protein	DFADBDKP_04576
+group_2176	putative fimbrial-like protein YfcQ	DFADBDKP_00335
+group_2177	hypothetical protein	DFADBDKP_04507
+group_2183	hypothetical protein	DFADBDKP_01898
+group_223	hypothetical protein	DFADBDKP_03417
+group_2246	hypothetical protein	DFADBDKP_04579
+group_2260	hypothetical protein	DFADBDKP_01889
+group_2274	hypothetical protein	DFADBDKP_03118
+group_2287	hypothetical protein	DFADBDKP_01914
+group_2288	hypothetical protein	DFADBDKP_04673
+group_2316	hypothetical protein	DFADBDKP_01793
+group_2317	hypothetical protein	DFADBDKP_01794
+group_2338	hypothetical protein	DFADBDKP_00065
+group_2339	hypothetical protein	DFADBDKP_01901
+group_2347	hypothetical protein	DFADBDKP_00072
+group_2354	hypothetical protein	DFADBDKP_04283
+group_2362	CFA/I fimbrial subunit B	DFADBDKP_03992
+group_2376	hypothetical protein	DFADBDKP_01888
+group_238	hypothetical protein	DFADBDKP_01919
+group_2395	hypothetical protein	DFADBDKP_00821
+group_24	hypothetical protein	DFADBDKP_02702
+group_2411	hypothetical protein	DFADBDKP_03416
+group_2426	hypothetical protein	DFADBDKP_02441
+group_243	hypothetical protein	DFADBDKP_01906
+group_2441	hypothetical protein	DFADBDKP_02114
+group_2442	putative autotransporter	DFADBDKP_04510
+group_2458	Cyclic di-GMP phosphodiesterase PdeL	DFADBDKP_00093
+group_2459	hypothetical protein	DFADBDKP_01795
+group_2460	putative protein YdfO	DFADBDKP_02132
+group_247	hypothetical protein	DFADBDKP_04571
+group_2505	IS66 family transposase ISEc43	DFADBDKP_04160
+group_2518	hypothetical protein	DFADBDKP_01892
+group_252	hypothetical protein	DFADBDKP_04154
+group_254	hypothetical protein	DFADBDKP_00687
+group_2556	hypothetical protein	DFADBDKP_00509
+group_2557	hypothetical protein	DFADBDKP_04563
+group_2558	IS91 family transposase ISEc37	DFADBDKP_04612
+group_2569	hypothetical protein	DFADBDKP_01398
+group_2570	hypothetical protein	DFADBDKP_03994
+group_2586	hypothetical protein	DFADBDKP_01400
+group_2622	hypothetical protein	DFADBDKP_02700
+group_2623	hypothetical protein	DFADBDKP_04116
+group_263	hypothetical protein	DFADBDKP_02115
+group_2635	hypothetical protein	DFADBDKP_04335
+group_2643	hypothetical protein	DFADBDKP_00206
+group_2662	hypothetical protein	DFADBDKP_00085
+group_2677	hypothetical protein	DFADBDKP_02287
+group_2699	hypothetical protein	DFADBDKP_02116
+group_2700	IS4 family transposase IS4	DFADBDKP_04162
+group_271	hypothetical protein	DFADBDKP_02438
+group_2724	hypothetical protein	DFADBDKP_04580
+group_2736	hypothetical protein	DFADBDKP_04596
+group_2753	tRNA nuclease CdiA	DFADBDKP_04140
+group_2834	hypothetical protein	DFADBDKP_01896
+group_2835	Protein UmuC	DFADBDKP_04686
+group_2849	hypothetical protein	DFADBDKP_04551
+group_285	hypothetical protein	DFADBDKP_04523
+group_2861	hypothetical protein	DFADBDKP_01396
+group_2862	hypothetical protein	DFADBDKP_02384
+group_2875	hypothetical protein	DFADBDKP_01886
+group_2876	hypothetical protein	DFADBDKP_02368
+group_2885	putative deoxyribonuclease RhsA	DFADBDKP_02118
+group_289	Protein RhsD	DFADBDKP_01215
+group_2894	hypothetical protein	DFADBDKP_04566
+group_2899	hypothetical protein	DFADBDKP_03121
+group_29	hypothetical protein	DFADBDKP_01891
+group_293	hypothetical protein	DFADBDKP_01900
+group_2934	hypothetical protein	DFADBDKP_02126
+group_2943	Carbonic anhydrase 1	DFADBDKP_02333
+group_2944	hypothetical protein	DFADBDKP_02784
+group_2945	hypothetical protein	DFADBDKP_04161
+group_2963	hypothetical protein	DFADBDKP_04550
+group_3002	hypothetical protein	DFADBDKP_02389
+group_3019	hypothetical protein	DFADBDKP_01885
+group_3020	hypothetical protein	DFADBDKP_01902
+group_3038	hypothetical protein	DFADBDKP_01897
+group_3051	hypothetical protein	DFADBDKP_04286
+group_3054	hypothetical protein	DFADBDKP_02762
+group_3056	hypothetical protein	DFADBDKP_00730
+group_3059	hypothetical protein	DFADBDKP_04567
+group_308	hypothetical protein	DFADBDKP_04503
+group_3100	hypothetical protein	DFADBDKP_01890
+group_315	hypothetical protein	DFADBDKP_01648
+group_3158	hypothetical protein	DFADBDKP_01293
+group_3174	hypothetical protein	DFADBDKP_00959
+group_3180	hypothetical protein	DFADBDKP_04281
+group_3193	IS3 family transposase IS3F	DFADBDKP_00011
+group_3228	hypothetical protein	DFADBDKP_01913
+group_3229	hypothetical protein	DFADBDKP_04556
+group_3243	Outer membrane usher protein YehB	DFADBDKP_02641
+group_3244	hypothetical protein	DFADBDKP_02844
+group_3245	hypothetical protein	DFADBDKP_04520
+group_3246	hypothetical protein	DFADBDKP_04616
+group_3255	hypothetical protein	DFADBDKP_04569
+group_3287	hypothetical protein	DFADBDKP_04645
+group_3296	IS66 family transposase IS679	DFADBDKP_00022
+group_3297	hypothetical protein	DFADBDKP_02332
+group_3298	hypothetical protein	DFADBDKP_04614
+group_330	hypothetical protein	DFADBDKP_04513
+group_3310	hypothetical protein	DFADBDKP_02701
+group_3322	hypothetical protein	DFADBDKP_04139
+group_3340	hypothetical protein	DFADBDKP_03198
+group_3351	Antitoxin RelB	DFADBDKP_01097
+group_3375	hypothetical protein	DFADBDKP_02130
+group_339	hypothetical protein	DFADBDKP_03038
+group_3403	hypothetical protein	DFADBDKP_04136
+group_3404	hypothetical protein	DFADBDKP_04522
+group_3428	Antitoxin VapB	DFADBDKP_00218
+group_3476	hypothetical protein	DFADBDKP_00071
+group_3477	hypothetical protein	DFADBDKP_00083
+group_350	hypothetical protein	DFADBDKP_02695
+group_3507	hypothetical protein	DFADBDKP_00074
+group_3508	hypothetical protein	DFADBDKP_01296
+group_3509	hypothetical protein	DFADBDKP_02141
+group_351	hypothetical protein	DFADBDKP_04517
+group_3511	hypothetical protein	DFADBDKP_04145
+group_352	hypothetical protein	DFADBDKP_04604
+group_353	hypothetical protein	DFADBDKP_02692
+group_3533	hypothetical protein	DFADBDKP_04123
+group_3534	hypothetical protein	DFADBDKP_04659
+group_3559	IS110 family transposase ISSaen1	DFADBDKP_00014
+group_3560	Prophage integrase IntA	DFADBDKP_04514
+group_3579	hypothetical protein	DFADBDKP_02647
+group_358	hypothetical protein	DFADBDKP_00016
+group_3603	hypothetical protein	DFADBDKP_00077
+group_3635	hypothetical protein	DFADBDKP_02699
+group_368	hypothetical protein	DFADBDKP_01904
+group_3708	Protein YehF	DFADBDKP_00545
+group_3709	hypothetical protein	DFADBDKP_01798
+group_3731	hypothetical protein	DFADBDKP_00076
+group_3732	hypothetical protein	DFADBDKP_01910
+group_3773	hypothetical protein	DFADBDKP_01314
+group_3779	hypothetical protein	DFADBDKP_01455
+group_3781	ISAs1 family transposase ISEc5	DFADBDKP_01211
+group_3797	hypothetical protein	DFADBDKP_03119
+group_382	Carboxylesterase A	DFADBDKP_00028
+group_384	Flagellin	DFADBDKP_00740
+group_3860	hypothetical protein	DFADBDKP_00010
+group_3874	hypothetical protein	DFADBDKP_00345
+group_3875	D-tagatose-16-bisphosphate aldolase subunit KbaY	DFADBDKP_03946
+group_3905	hypothetical protein	DFADBDKP_04619
+group_3913	hypothetical protein	DFADBDKP_01414
+group_392	hypothetical protein	DFADBDKP_00092
+group_3938	hypothetical protein	DFADBDKP_00081
+group_3941	hypothetical protein	DFADBDKP_01918
+group_3942	hypothetical protein	DFADBDKP_03200
+group_3953	hypothetical protein	DFADBDKP_00086
+group_3954	hypothetical protein	DFADBDKP_03494
+group_3979	hypothetical protein	DFADBDKP_01909
+group_3984	hypothetical protein	DFADBDKP_04581
+group_4022	hypothetical protein	DFADBDKP_01298
+group_4023	hypothetical protein	DFADBDKP_02143
+group_4042	hypothetical protein	DFADBDKP_03989
+group_4054	hypothetical protein	DFADBDKP_00026
+group_4070	hypothetical protein	DFADBDKP_04643
+group_4085	hypothetical protein	DFADBDKP_03173
+group_4096	hypothetical protein	DFADBDKP_00013
+group_4101	Protein RhsC	DFADBDKP_01985
+group_4106	hypothetical protein	DFADBDKP_01397
+group_4112	hypothetical protein	DFADBDKP_02812
+group_4123	hypothetical protein	DFADBDKP_04130
+group_421	hypothetical protein	DFADBDKP_01214
+group_4290	hypothetical protein	DFADBDKP_00066
+group_4291	hypothetical protein	DFADBDKP_00067
+group_4292	Tyrosine recombinase XerC	DFADBDKP_00068
+group_4293	Tyrosine recombinase XerC	DFADBDKP_00069
+group_4294	Tyrosine recombinase XerD	DFADBDKP_00070
+group_4295	IS110 family transposase IS621	DFADBDKP_00434
+group_4296	IS110 family transposase IS621	DFADBDKP_01706
+group_4297	IS110 family transposase IS621	DFADBDKP_02212
+group_4298	IS110 family transposase IS621	DFADBDKP_02320
+group_4299	IS110 family transposase IS621	DFADBDKP_02355
+group_4300	IS110 family transposase IS621	DFADBDKP_02540
+group_4301	hypothetical protein	DFADBDKP_03824
+group_4302	Tyrosine recombinase XerC	DFADBDKP_03825
+group_4303	Tyrosine recombinase XerC	DFADBDKP_03826
+group_4304	Tyrosine recombinase XerD	DFADBDKP_03827
+group_4305	Protein UmuC	DFADBDKP_04589
+group_4306	hypothetical protein	DFADBDKP_04590
+group_4307	Plasmid segregation protein ParM	DFADBDKP_04591
+group_4308	hypothetical protein	DFADBDKP_04592
+group_4309	hypothetical protein	DFADBDKP_04599
+group_4310	hypothetical protein	DFADBDKP_04600
+group_4311	Tyrosine recombinase XerD	DFADBDKP_04677
+group_4312	Tyrosine recombinase XerC	DFADBDKP_04678
+group_4313	Tyrosine recombinase XerC	DFADBDKP_04679
+group_4314	hypothetical protein	DFADBDKP_04680
+group_4315	hypothetical protein	DFADBDKP_04681
+group_4316	hypothetical protein	DFADBDKP_04683
+group_4317	Protein UmuC	DFADBDKP_04687
+group_450	hypothetical protein	DFADBDKP_04147
+group_4601	IS110 family transposase IS621	DFADBDKP_00111
+group_4602	IS110 family transposase IS621	DFADBDKP_00346
+group_4603	IS110 family transposase IS621	DFADBDKP_00647
+group_4607	IS110 family transposase IS621	DFADBDKP_02470
+group_4610	IS110 family transposase IS621	DFADBDKP_02907
+group_4612	IS110 family transposase IS621	DFADBDKP_03962
+group_4614	IS110 family transposase IS621	DFADBDKP_04182
+group_4615	IS3 family transposase ISEc17	DFADBDKP_04511
+group_4619	IS3 family transposase ISEc17	DFADBDKP_04512
+group_4629	hypothetical protein	DFADBDKP_04509
+group_4630	hypothetical protein	DFADBDKP_03991
+group_4631	IS3 family transposase ISCfr6	DFADBDKP_04508
+group_4632	IS3 family transposase ISCfr6	DFADBDKP_03990
+group_4647	Prophage DNA-packing protein NohA	DFADBDKP_01113
+group_465	hypothetical protein	DFADBDKP_00616
+group_4706	IS200/IS605 family transposase IS200C	DFADBDKP_04122
+group_4744	Lipoprotein YlpA	DFADBDKP_04625
+group_4746	Protein TraS	DFADBDKP_04626
+group_4748	hypothetical protein	DFADBDKP_04637
+group_4752	hypothetical protein	DFADBDKP_02398
+group_4753	hypothetical protein	DFADBDKP_02397
+group_4754	hypothetical protein	DFADBDKP_03414
+group_4755	hypothetical protein	DFADBDKP_02395
+group_4756	hypothetical protein	DFADBDKP_03412
+group_4757	hypothetical protein	DFADBDKP_02391
+group_4758	hypothetical protein	DFADBDKP_03408
+group_4759	hypothetical protein	DFADBDKP_02390
+group_4760	hypothetical protein	DFADBDKP_03407
+group_4800	hypothetical protein	DFADBDKP_04684
+group_4863	hypothetical protein	DFADBDKP_04688
+group_4864	Plasmid segregation protein ParM	DFADBDKP_04689
+group_4865	hypothetical protein	DFADBDKP_04593
+group_4904	hypothetical protein	DFADBDKP_00809
+group_4911	hypothetical protein	DFADBDKP_04375
+group_4913	hypothetical protein	DFADBDKP_04333
+group_4916	hypothetical protein	DFADBDKP_01141
+group_4927	hypothetical protein	DFADBDKP_04129
+group_4928	hypothetical protein	DFADBDKP_04638
+group_4931	hypothetical protein	DFADBDKP_00207
+group_4942	hypothetical protein	DFADBDKP_04632
+group_4950	Relaxosome protein TraY	DFADBDKP_04653
+group_4979	hypothetical protein	DFADBDKP_01395
+group_4988	hypothetical protein	DFADBDKP_04669
+group_4989	hypothetical protein	DFADBDKP_02396
+group_4990	hypothetical protein	DFADBDKP_03415
+group_4991	hypothetical protein	DFADBDKP_03413
+group_4992	hypothetical protein	DFADBDKP_03409
+group_4999	hypothetical protein	DFADBDKP_01114
+group_5000	hypothetical protein	DFADBDKP_03410
+group_5003	hypothetical protein	DFADBDKP_04505
+group_5006	hypothetical protein	DFADBDKP_03122
+group_5009	hypothetical protein	DFADBDKP_02393
+group_5011	hypothetical protein	DFADBDKP_00945
+group_5012	hypothetical protein	DFADBDKP_04118
+group_5030	hypothetical protein	DFADBDKP_04426
+group_5038	Two-component-system connector protein SafA	DFADBDKP_01170
+group_5044	hypothetical protein	DFADBDKP_03425
+group_505	hypothetical protein	DFADBDKP_04159
+group_5060	hypothetical protein	DFADBDKP_04572
+group_5070	putative fimbrial subunit LpfE	DFADBDKP_03542
+group_51	tRNA nuclease CdiA	DFADBDKP_04138
+group_5108	hypothetical protein	DFADBDKP_02740
+group_5113	hypothetical protein	DFADBDKP_00926
+group_512	Membrane sensor protein UhpC	DFADBDKP_00506
+group_52	hypothetical protein	DFADBDKP_01159
+group_5204	hypothetical protein	DFADBDKP_04135
+group_5210	Sulfofructosephosphate aldolase	DFADBDKP_03182
+group_5218	putative transporter	DFADBDKP_04481
+group_5219	hypothetical protein	DFADBDKP_04640
+group_522	hypothetical protein	DFADBDKP_02776
+group_5228	hypothetical protein	DFADBDKP_04564
+group_5247	hypothetical protein	DFADBDKP_00572
+group_5248	hypothetical protein	DFADBDKP_00958
+group_5251	hypothetical protein	DFADBDKP_04220
+group_5281	Sulfofructose kinase	DFADBDKP_03184
+group_5295	hypothetical protein	DFADBDKP_04634
+group_5305	hypothetical protein	DFADBDKP_04578
+group_5307	hypothetical protein	DFADBDKP_04573
+group_5308	hypothetical protein	DFADBDKP_04575
+group_5318	hypothetical protein	DFADBDKP_02386
+group_5328	IS200/IS605 family transposase IS609	DFADBDKP_02843
+group_5343	hypothetical protein	DFADBDKP_04651
+group_5344	hypothetical protein	DFADBDKP_04120
+group_5346	hypothetical protein	DFADBDKP_04668
+group_5360	Putative prophage major tail sheath protein	DFADBDKP_00950
+group_5361	hypothetical protein	DFADBDKP_00952
+group_537	hypothetical protein	DFADBDKP_01295
+group_5375	hypothetical protein	DFADBDKP_00953
+group_5382	hypothetical protein	DFADBDKP_04443
+group_5390	hypothetical protein	DFADBDKP_02845
+group_5412	hypothetical protein	DFADBDKP_04656
+group_5438	hypothetical protein	DFADBDKP_03243
+group_5443	Ethanolamine utilization protein EutM	DFADBDKP_00239
+group_5447	hypothetical protein	DFADBDKP_04554
+group_5453	hypothetical protein	DFADBDKP_04615
+group_5454	hypothetical protein	DFADBDKP_04646
+group_5485	hypothetical protein	DFADBDKP_04289
+group_5487	hypothetical protein	DFADBDKP_00080
+group_5515	hypothetical protein	DFADBDKP_04636
+group_5517	hypothetical protein	DFADBDKP_02394
+group_5518	hypothetical protein	DFADBDKP_03411
+group_5519	hypothetical protein	DFADBDKP_02392
+group_5531	hypothetical protein	DFADBDKP_04690
+group_5536	hypothetical protein	DFADBDKP_02775
+group_5540	hypothetical protein	DFADBDKP_02639
+group_5543	Protein TraQ	DFADBDKP_04631
+group_5560	hypothetical protein	DFADBDKP_04670
+group_5564	hypothetical protein	DFADBDKP_04506
+group_5566	hypothetical protein	DFADBDKP_00946
+group_5567	hypothetical protein	DFADBDKP_04117
+group_5568	hypothetical protein	DFADBDKP_04119
+group_5586	hypothetical protein	DFADBDKP_04070
+group_5607	Inner membrane protein YedR	DFADBDKP_00701
+group_5627	hypothetical protein	DFADBDKP_00279
+group_563	hypothetical protein	DFADBDKP_04151
+group_5648	3-sulfolactaldehyde reductase	DFADBDKP_03183
+group_5652	hypothetical protein	DFADBDKP_04641
+group_5697	hypothetical protein	DFADBDKP_04650
+group_5713	hypothetical protein	DFADBDKP_01391
+group_5717	hypothetical protein	DFADBDKP_04657
+group_5726	hypothetical protein	DFADBDKP_03256
+group_5731	hypothetical protein	DFADBDKP_04555
+group_5737	hypothetical protein	DFADBDKP_04674
+group_5740	hypothetical protein	DFADBDKP_04553
+group_5755	hypothetical protein	DFADBDKP_04630
+group_5757	hypothetical protein	DFADBDKP_04671
+group_5786	hypothetical protein	DFADBDKP_03540
+group_5795	hypothetical protein	DFADBDKP_04562
+group_58	Tn3 family transposase ISEc63	DFADBDKP_04603
+group_5813	hypothetical protein	DFADBDKP_04649
+group_5820	hypothetical protein	DFADBDKP_01392
+group_5821	hypothetical protein	DFADBDKP_04658
+group_5825	hypothetical protein	DFADBDKP_03255
+group_5835	hypothetical protein	DFADBDKP_04557
+group_5842	hypothetical protein	DFADBDKP_04629
+group_5862	hypothetical protein	DFADBDKP_04561
+group_5870	hypothetical protein	DFADBDKP_04648
+group_5874	hypothetical protein	DFADBDKP_01393
+group_5879	hypothetical protein	DFADBDKP_04558
+group_5898	hypothetical protein	DFADBDKP_04560
+group_5899	hypothetical protein	DFADBDKP_04647
+group_5902	hypothetical protein	DFADBDKP_01394
+group_5906	hypothetical protein	DFADBDKP_04559
+group_5943	hypothetical protein	DFADBDKP_01399
+group_5946	hypothetical protein	DFADBDKP_04124
+group_5948	hypothetical protein	DFADBDKP_04682
+group_5960	hypothetical protein	DFADBDKP_04675
+group_5964	hypothetical protein	DFADBDKP_00949
+group_5969	hypothetical protein	DFADBDKP_00078
+group_5971	hypothetical protein	DFADBDKP_04552
+group_5976	hypothetical protein	DFADBDKP_04676
+group_5977	hypothetical protein	DFADBDKP_04622
+group_5985	hypothetical protein	DFADBDKP_04628
+group_5994	hypothetical protein	DFADBDKP_04666
+group_6010	hypothetical protein	DFADBDKP_04627
+group_6019	hypothetical protein	DFADBDKP_04660
+group_6020	hypothetical protein	DFADBDKP_04617
+group_6026	hypothetical protein	DFADBDKP_01401
+group_6031	hypothetical protein	DFADBDKP_04664
+group_6060	hypothetical protein	DFADBDKP_04661
+group_620	hypothetical protein	DFADBDKP_00619
+group_6314	hypothetical protein	DFADBDKP_00001
+group_6315	hypothetical protein	DFADBDKP_00003
+group_6316	hypothetical protein	DFADBDKP_00002
+group_6317	ISL3 family transposase ISEc38	DFADBDKP_00030
+group_6318	hypothetical protein	DFADBDKP_00038
+group_6319	hypothetical protein	DFADBDKP_00052
+group_6320	hypothetical protein	DFADBDKP_00033
+group_6321	hypothetical protein	DFADBDKP_00040
+group_6322	hypothetical protein	DFADBDKP_00059
+group_6323	hypothetical protein	DFADBDKP_00061
+group_6324	hypothetical protein	DFADBDKP_00041
+group_6325	hypothetical protein	DFADBDKP_00049
+group_6326	hypothetical protein	DFADBDKP_00053
+group_6327	hypothetical protein	DFADBDKP_00062
+group_6328	hypothetical protein	DFADBDKP_00050
+group_6329	Tyrosine recombinase XerC	DFADBDKP_00057
+group_6330	hypothetical protein	DFADBDKP_00031
+group_6331	hypothetical protein	DFADBDKP_00036
+group_6332	hypothetical protein	DFADBDKP_00032
+group_6333	hypothetical protein	DFADBDKP_00056
+group_6334	hypothetical protein	DFADBDKP_00045
+group_6335	hypothetical protein	DFADBDKP_00064
+group_6336	hypothetical protein	DFADBDKP_00054
+group_6337	hypothetical protein	DFADBDKP_00042
+group_6338	hypothetical protein	DFADBDKP_00048
+group_6339	hypothetical protein	DFADBDKP_00051
+group_6340	hypothetical protein	DFADBDKP_00055
+group_6341	hypothetical protein	DFADBDKP_00058
+group_6342	hypothetical protein	DFADBDKP_00047
+group_6343	hypothetical protein	DFADBDKP_00044
+group_6344	hypothetical protein	DFADBDKP_00034
+group_6345	hypothetical protein	DFADBDKP_00046
+group_6346	hypothetical protein	DFADBDKP_00043
+group_6347	Tyrosine recombinase XerD	DFADBDKP_04695
+group_6348	Tyrosine recombinase XerC	DFADBDKP_04696
+group_6349	Tyrosine recombinase XerC	DFADBDKP_04697
+group_6350	hypothetical protein	DFADBDKP_04698
+group_6351	hypothetical protein	DFADBDKP_04699
+group_6352	hypothetical protein	DFADBDKP_04701
+group_6353	hypothetical protein	DFADBDKP_04702
+group_6354	hypothetical protein	DFADBDKP_04705
+group_6355	Plasmid segregation protein ParM	DFADBDKP_04706
+group_6356	hypothetical protein	DFADBDKP_04707
+group_6357	hypothetical protein	DFADBDKP_04708
+group_6358	hypothetical protein	DFADBDKP_04716
+group_6359	hypothetical protein	DFADBDKP_04717
+group_6360	hypothetical protein	DFADBDKP_04710
+group_6361	hypothetical protein	DFADBDKP_04712
+group_6362	hypothetical protein	DFADBDKP_04692
+group_6363	hypothetical protein	DFADBDKP_04713
+group_6364	hypothetical protein	DFADBDKP_04714
+group_6365	hypothetical protein	DFADBDKP_04715
+group_6366	hypothetical protein	DFADBDKP_04711
+group_6367	hypothetical protein	DFADBDKP_04694
+group_6368	hypothetical protein	DFADBDKP_04700
+group_6369	hypothetical protein	DFADBDKP_04693
+group_640	IS91 family transposase ISEc37	DFADBDKP_00084
+group_645	hypothetical protein	DFADBDKP_00955
+group_649	hypothetical protein	DFADBDKP_02129
+group_659	hypothetical protein	DFADBDKP_00005
+group_660	D-inositol-3-phosphate glycosyltransferase	DFADBDKP_00620
+group_665	Tyrosine recombinase XerD	DFADBDKP_02144
+group_68	hypothetical protein	DFADBDKP_01899
+group_711	hypothetical protein	DFADBDKP_01908
+group_712	hypothetical protein	DFADBDKP_04598
+group_714	hypothetical protein	DFADBDKP_03993
+group_719	hypothetical protein	DFADBDKP_00937
+group_721	hypothetical protein	DFADBDKP_04115
+group_743	hypothetical protein	DFADBDKP_00018
+group_751	hypothetical protein	DFADBDKP_02113
+group_762	hypothetical protein	DFADBDKP_02399
+group_808	hypothetical protein	DFADBDKP_00618
+group_838	hypothetical protein	DFADBDKP_04570
+group_841	Inner membrane protein YnjI	DFADBDKP_00894
+group_85	hypothetical protein	DFADBDKP_04608
+group_86	Protein RhsD	DFADBDKP_01213
+group_866	hypothetical protein	DFADBDKP_04128
+group_870	hypothetical protein	DFADBDKP_02781
+group_905	hypothetical protein	DFADBDKP_04639
+group_914	Tyrosine recombinase XerC	DFADBDKP_04549
+group_962	hypothetical protein	DFADBDKP_04271
+group_969	hypothetical protein	DFADBDKP_02401
+group_970	hypothetical protein	DFADBDKP_03609
+gudX	Glucarate dehydratase-related protein	DFADBDKP_04365
+haeIIIM	Modification methylase HaeIII	DFADBDKP_02782
+hicA	putative mRNA interferase toxin HicA	DFADBDKP_01236
+higA_1	Antitoxin HigA	DFADBDKP_04444
+hokC_1	Toxic protein HokC	DFADBDKP_01099
+hyfB_1~~~ndhB_2	Hydrogenase-4 component B;NAD(P)H-quinone oxidoreductase subunit 2 chloroplastic	DFADBDKP_00203
+hyfB_2	Hydrogenase-4 component B	DFADBDKP_00209
+intA_1	Prophage integrase IntA	DFADBDKP_02402
+intA_2~~~intA_6	Prophage integrase IntA	DFADBDKP_02703
+intA_3~~~intA_2	Prophage integrase IntA	DFADBDKP_02785
+intA_6	Prophage integrase IntA	DFADBDKP_04518
+intA_7~~~intA_3	Prophage integrase IntA	DFADBDKP_04524
+intS_2~~~intS	Prophage integrase IntS	DFADBDKP_03418
+iscR_1	HTH-type transcriptional regulator IscR	DFADBDKP_04568
+kbaY_1	D-tagatose-16-bisphosphate aldolase subunit KbaY	DFADBDKP_03945
+klcA_1~~~klcA	Antirestriction protein KlcA	DFADBDKP_04672
+lexA_2	LexA repressor	DFADBDKP_02387
+lpfA~~~lpfA_2~~~lpfA_1	putative major fimbrial subunit LpfA	DFADBDKP_03538
+lpfB	putative fimbrial chaperone LpfB	DFADBDKP_03539
+lpfD	putative minor fimbrial subunit LpfD	DFADBDKP_03541
+mcbA_2	putative protein McbA	DFADBDKP_01845
+ndhK	NAD(P)H-quinone oxidoreductase subunit K chloroplastic	DFADBDKP_00200
+noc~~~noc_2	Nucleoid occlusion protein	DFADBDKP_04663
+oatA	O-acetyltransferase OatA	DFADBDKP_01792
+ompT	Protease 7	DFADBDKP_02124
+parM	Plasmid segregation protein ParM	DFADBDKP_04565
+perB	GDP-perosamine N-acetyltransferase	DFADBDKP_02693
+pinR	Serine recombinase PinR	DFADBDKP_01402
+psiB~~~psiB_1	Protein PsiB	DFADBDKP_04662
+queC_2	7-cyano-7-deazaguanine synthase	DFADBDKP_04156
+rbsK_1	Ribokinase	DFADBDKP_04126
+rcnA	Nickel/cobalt efflux system RcnA	DFADBDKP_00554
+relE	mRNA interferase toxin RelE	DFADBDKP_01098
+relE2	Toxin RelE2	DFADBDKP_00035
+relE_2	mRNA interferase toxin RelE	DFADBDKP_04613
+repA	Replication initiation protein	DFADBDKP_00037
+repB	RepFIB replication protein A	DFADBDKP_00025
+repE	Replication initiation protein	DFADBDKP_00006
+rfaH_1	Transcription antitermination protein RfaH	DFADBDKP_00039
+rfbB	dTDP-glucose 46-dehydratase	DFADBDKP_00614
+rffH_1	Glucose-1-phosphate thymidylyltransferase 2	DFADBDKP_00615
+rhsC_2	Protein RhsC	DFADBDKP_03123
+rhsD_3	Protein RhsD	DFADBDKP_02180
+rnfC	Na(+)-translocating ferredoxin:NAD(+) oxidoreductase complex subunit C	DFADBDKP_00654
+rsxC_1	Ion-translocating oxidoreductase complex subunit C	DFADBDKP_00653
+rtcA	RNA 3'-terminal phosphate cyclase	DFADBDKP_03678
+rusA	Crossover junction endodeoxyribonuclease RusA	DFADBDKP_02140
+sopB	Protein SopB	DFADBDKP_00004
+spaQ	Surface presentation of antigens protein SpaQ	DFADBDKP_04278
+ssb_4~~~ssb_2~~~ssb_1	Plasmid-derived single-stranded DNA-binding protein	DFADBDKP_04665
+tdcG_1	L-serine dehydratase TdcG	DFADBDKP_00508
+tfaE_1~~~tfaE_3	Prophage tail fiber assembly protein TfaE	DFADBDKP_02128
+tfaE_1~~~tfaE_4	Prophage tail fiber assembly protein TfaE	DFADBDKP_00956
+tnpR	Transposon gamma-delta resolvase	DFADBDKP_04602
+traA	Pilin	DFADBDKP_04652
+traC_1~~~traC	Protein TraC	DFADBDKP_04642
+traD~~~traD_1	Coupling protein TraD	DFADBDKP_04624
+traI~~~traI_1	Multifunctional conjugation protein TraI	DFADBDKP_04623
+traJ	Protein TraJ	DFADBDKP_04654
+traM_1	Relaxosome protein TraM	DFADBDKP_04655
+traN_1~~~traN	Mating pair stabilization protein TraN	DFADBDKP_04635
+traV~~~traV_1	Protein TraV	DFADBDKP_04644
+ulaA_1	Ascorbate-specific PTS system EIIC component	DFADBDKP_04131
+ulaB_2~~~ulaB_1	Ascorbate-specific PTS system EIIB component	DFADBDKP_04132
+ulaC_1	Ascorbate-specific PTS system EIIA component	DFADBDKP_04133
+umuC_5	Protein UmuC	DFADBDKP_04704
+umuD_1	Protein UmuD	DFADBDKP_04703
+umuD_2~~~umuD_1	Protein UmuD	DFADBDKP_04685
+vioA	dTDP-4-amino-46-dideoxy-D-glucose transaminase	DFADBDKP_00617
+vioB	dTDP-4-amino-46-dideoxy-D-glucose acyltransferase	DFADBDKP_00627
+xapA	Purine nucleoside phosphorylase 2	DFADBDKP_00280
+xapB	Xanthosine permease	DFADBDKP_00281
+xerC_10~~~xerC_4~~~xerC_7~~~xerC_2	Tyrosine recombinase XerC	DFADBDKP_04594
+xerC_15	Tyrosine recombinase XerC	DFADBDKP_04709
+ybhA_1	Pyridoxal phosphate phosphatase YbhA	DFADBDKP_01882
+ybhA_2	Pyridoxal phosphate phosphatase YbhA	DFADBDKP_01883
+ybhA_3	Pyridoxal phosphate phosphatase YbhA	DFADBDKP_01920
+ybhN_1	Inner membrane protein YbhN	DFADBDKP_01859
+ybhN_2	Inner membrane protein YbhN	DFADBDKP_01860
+ycfH_2	putative metal-dependent hydrolase YcfH	DFADBDKP_04157
+yciI	Protein YciI	DFADBDKP_01404
+ydfZ	Putative selenoprotein YdfZ	DFADBDKP_01120
+ydgA_2	Protein YdgA	DFADBDKP_03201
+yeeA_1	Inner membrane protein YeeA	DFADBDKP_00646
+yeeA_2	Inner membrane protein YeeA	DFADBDKP_00648
+yfcP	putative fimbrial-like protein YfcP	DFADBDKP_00336
+yfcR	putative fimbrial-like protein YfcR	DFADBDKP_00334
+ygcS_1	Inner membrane metabolite transport protein YgcS	DFADBDKP_03180
+yggR_1	putative protein YggR	DFADBDKP_00063
+ygiZ	Inner membrane protein YgiZ	DFADBDKP_04059
+yhbX~~~yhbX_1	Putative transferase YhbX	DFADBDKP_03909
+yhcR	hypothetical protein;Endonuclease YhcR	DFADBDKP_04618
+yhdJ_1	DNA adenine methyltransferase YhdJ	DFADBDKP_03823
+yhdJ_2	DNA adenine methyltransferase YhdJ	DFADBDKP_03828
+yjmD	putative zinc-type alcohol dehydrogenase-like protein YjmD	DFADBDKP_03181
+ynfP	Protein YnfP	DFADBDKP_01094
+yphB_1~~~yphB_2	putative protein YphB	DFADBDKP_03178
+ytbE	putative oxidoreductase YtbE	DFADBDKP_02375
+zitB_1	Zinc transporter ZitB	DFADBDKP_01934
+zitB_2	Zinc transporter ZitB	DFADBDKP_01935
