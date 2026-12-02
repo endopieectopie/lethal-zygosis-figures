@@ -1,5 +1,13 @@
 # Figure 2 — Defence-associated death happens across plasmid types but requires high transfer and defence efficiency {#sec-fig2}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "fig2.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from manuscript v7.1):
 > Defence-associated death happens across plasmid types but requires
 > high transfer and defence efficiency. A shows the change in
@@ -30,7 +38,7 @@ source(here::here("R", "_setup.R"))
 counts <- read.csv(lz_data("2_wt_plm", "counts_fig2_wIncF.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -91,7 +99,7 @@ lm_RMb <- lm(change_rec ~ freq_white_trans, data = counts_eco)
 summary(lm_RMb)
 ```
 
-## Panels
+## Plots
 
 ### A — change in Rtest proportion by plasmid × treatment
 

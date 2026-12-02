@@ -1,5 +1,13 @@
 # Figure 3 — Defence-associated lethal zygosis depends on specific RM-plasmid pairs but affects all types of RM systems {#sec-fig3}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "fig3.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from manuscript v7.1):
 > Defence-associated lethal zygosis depends on specific RM-plasmid
 > pairs but affects all types of RM systems. The effect of conjugative
@@ -29,7 +37,7 @@ library(ggh4x)
 df <- read.csv(lz_data("3_screenRM", "counts_clean2.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -88,7 +96,7 @@ dunnett_df <- emmeans(lm1, ~ recipient | plasmid) |>
 dunnett_df
 ```
 
-## Panel — plasmid effect by recipient RM carriage
+## Plot — plasmid effect by recipient RM carriage
 
 ```{r}
 #| label: fig3A

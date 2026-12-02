@@ -1,5 +1,13 @@
 # Figure S9 — Pangenome neighbourhood of the defence hotspot {#sec-figS9}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS9.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
 > compared. Nodes represent panaroo gene clusters, edges represent
@@ -27,7 +35,7 @@ nodes <- read.csv(here("assets", "s9_nodes.csv"))
 edges <- read.csv(here("assets", "s9_edges.csv"))
 ```
 
-## Panel
+## Plot
 
 ```{r}
 #| label: figS9-assembly

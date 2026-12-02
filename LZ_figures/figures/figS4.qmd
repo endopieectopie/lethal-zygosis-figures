@@ -1,5 +1,13 @@
 # Figure S4 — Effect of RP4 carriage in recipients on lethal zygosis {#sec-figS4}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS4.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > Effect of RP4 carriage in recipients on lethal zygosis. The change
 > of frequency of Rtest recipients against Rref recipients is shown
@@ -25,7 +33,7 @@ source(here::here("R", "_setup.R"))
 counts <- read.csv(lz_data("1_RP4_controls", "1_S2B_data_dtime.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -68,7 +76,7 @@ posthoc_A <- posthoc_A |>
          y_bottom = y - 0.04 * y_range)
 ```
 
-## Panel
+## Plot
 
 ### A — change in Rtest proportion by recipient and donor plasmid
 

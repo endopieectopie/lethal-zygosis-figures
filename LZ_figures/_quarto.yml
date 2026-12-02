@@ -41,10 +41,13 @@ format:
   html:
     theme: cosmo
     toc: true
+    toc-location: left
+    toc-collapse: true
     toc-depth: 3
     code-fold: show
     code-tools: true
     fig-dpi: 150
+    css: assets/book.css
 
 execute:
   echo: true

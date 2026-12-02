@@ -1,5 +1,13 @@
 # Figure S2 — Details of EcoRV carriage effect in the presence of RP4 {#sec-figS2}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS2.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > Details of EcoRV carriage effect in the presence of RP4. A: shows
 > confocal microscopy images of GFP-marked recipients after PI
@@ -31,7 +39,7 @@ source(here::here("R", "_setup.R"))
 counts <- read.csv(lz_data("1_RP4_controls", "1_S2B_data_dtime.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -102,7 +110,7 @@ lm_D <- lm(log10(value) ~ plasmid * strain,
 summary(aov(lm_D))
 ```
 
-## Panels
+## Plots
 
 ### A — schematic + microscopy
 

@@ -1,5 +1,13 @@
 # Figure S6 — RP4 plasmid does not cause lethal zygosis in liquid conditions {#sec-figS6}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS6.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > RP4 plasmid does not cause lethal zygosis in liquid conditions. A
 > shows the change in proportion of Rtest (with or without EcoRV)
@@ -32,7 +40,7 @@ pairings.
 df <- read.csv(lz_data("1_RP4_controls", "S5_liquid", "20260806_RP4.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -60,7 +68,7 @@ lm1 <- lm(change_rec ~ recipient_RM * plasmid, data = df)
 summary(aov(lm1))
 ```
 
-## Panels
+## Plots
 
 ```{r}
 #| label: figS6-assembly

@@ -36,7 +36,7 @@ In RStudio: open `LZ_figures` as a project, use the Build/Render pane.
   defence-diversity `model.py`). `steady_state_profile()`,
   `run_sweep()`, `row_cost_matrix()`. Exploratory only — figures read
   the published CSVs.
-- Per chapter: data → wrangle → stats → one chunk per panel → cowplot
+- Per chapter: data → configure → stats → one chunk per plot → cowplot
   assembly. Knit panel figures land in `output/figures/knitr/`.
 - Stats reported in prose must be inline-computed (`r ` expressions),
   never hand-typed.

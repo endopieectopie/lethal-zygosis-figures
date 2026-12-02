@@ -1,5 +1,13 @@
 # Figure S10 — Comparing lethal zygosis and opportunity costs {#sec-figS10}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS10.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > Comparing lethal zygosis and opportunity costs. In A, the change in
 > restricting Rtest proportion is shown from lethal zygosis
@@ -34,7 +42,7 @@ counts  <- read.csv(lz_data("5_opp_costs", "all_cpet_dtime_wo_control.csv"))
 counts2 <- read.csv(lz_data("5_opp_costs", "pop_dyn_RM_t1.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -75,7 +83,7 @@ counts2$RM <- factor(counts2$RM,
 counts2$plasmid <- factor(counts2$plasmid, levels = c("R1", "pRK100"))
 ```
 
-## Panels
+## Plots
 
 ```{r}
 #| label: figS10-assembly

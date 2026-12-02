@@ -1,0 +1,16 @@
+/* Move prev/next page navigation from the foot to the top of the page */
+#quarto-content {
+  position: relative;
+}
+nav.page-navigation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+#quarto-document-content {
+  padding-top: 3.5rem;
+}

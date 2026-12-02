@@ -1,5 +1,13 @@
 # Figure 5 — Costly defense systems are lost, variability in defense costs across communities sustains genotypic diversity {#sec-fig5}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "fig5.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from manuscript v7.1):
 > Costly defense systems are lost, variability in defense costs
 > across communities sustains genotypic diversity. (A) Schematic of
@@ -40,14 +48,14 @@ sweep <- read.csv(lz_data("5_model", "continuous_sweep.csv"),
                   colClasses = c(genotypes_present = "character"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
 sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 ```
 
-## Panels
+## Plots
 
 ```{r}
 #| label: fig5A

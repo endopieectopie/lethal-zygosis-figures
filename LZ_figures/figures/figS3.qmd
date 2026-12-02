@@ -1,5 +1,13 @@
 # Figure S3 — Effect of RP4 knockout mutants on lethal zygosis {#sec-figS3}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "figS3.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from SI draft):
 > Effect of RP4 knockout mutants on lethal zygosis. A shows the
 > change of frequency of Rtest recipients against Rref recipients
@@ -25,7 +33,7 @@ source(here::here("R", "_setup.R"))
 counts <- read.csv(lz_data("1_RP4_controls", "S2", "1_S2A_dtime.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -78,7 +86,7 @@ lm_Bb <- lm(log10(dens_trans_lim) ~ plasmid * strain,
 summary(aov(lm_B)); summary(aov(lm_Bb))
 ```
 
-## Panels
+## Plots
 
 ### A — change in Rtest proportion by RP4 variant
 

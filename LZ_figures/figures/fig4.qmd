@@ -1,5 +1,13 @@
 # Figure 4 — Lethal zygosis leads to competitive exclusion of natural isolates carrying RM {#sec-fig4}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "fig4.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from manuscript v7.1):
 > Lethal zygosis leads to competitive exclusion of natural isolates
 > carrying RM. A: natural isolates studied. R1.9 and R3.1 were
@@ -37,7 +45,7 @@ counts_met <- read.csv(lz_data("4_nat_isolates", "comp_EcoO109M.csv"))
 counts_tra <- read.csv(lz_data("4_nat_isolates", "tra_mutant.csv"))
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -159,7 +167,7 @@ lm_tra <- lm(log10(dens_trans_lim / dens_rec) ~ plasmid * recipient,
 summary(aov(lm_tra))
 ```
 
-## Panels
+## Plots
 
 ### A — isolates schematic
 

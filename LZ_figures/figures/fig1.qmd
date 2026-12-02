@@ -1,5 +1,13 @@
 # Figure 1 — EcoRV carriage leads to death in the presence of conjugative plasmid RP4 by preventing plasmid establishment {#sec-fig1}
 
+```{r}
+#| label: topfig
+#| echo: false
+#| out.width: "95%"
+p <- here::here("output", "figures", "fig1.png")
+if (file.exists(p)) knitr::include_graphics(p)
+```
+
 > **Caption** (verbatim from manuscript v7.1):
 > EcoRV carriage leads to death in the presence of conjugative
 > plasmid RP4 by preventing plasmid establishment. A: experimental
@@ -31,7 +39,7 @@ fluo   <- read.csv(lz_data("1_RP4_controls", "all_roi_intensities.csv"))
 glimpse(counts)
 ```
 
-## Wrangle
+## Configure
 
 ```{r}
 #| label: wrangle
@@ -99,7 +107,7 @@ summary(aov(lm_C))
 TukeyHSD(aov(lm_C))
 ```
 
-## Panels
+## Plots
 
 ### A — experimental design
 
