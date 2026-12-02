@@ -2,7 +2,7 @@
 setwd(here::here())
 # Build assets/s8_grid.png — composite for Fig S8A microscopy.
 # Layout follows data_for_paper/figs_assembly/FigS8.pptx:
-#   rows GFP / PI / merge; cols -RP4 R1.9 | -RP4 R1.3 | +RP4 R1.9 | +RP4 R1.3
+#   rows GFP / PI / merge; cols -RP4 R1.9 | -RP4 R3.1 | +RP4 R1.9 | +RP4 R3.1
 # Column x-positions match the facet panels of the PI-intensity plot in
 # panel B (measured from a probe render at 7in width):
 #   panels at fractions 0.0976-0.2886 | 0.2986-0.4890 | 0.4995-0.6900 |

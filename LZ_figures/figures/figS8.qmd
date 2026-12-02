@@ -48,7 +48,7 @@ The 12 frames (2048×2048) were taken from the supplied figure assembly
 (`figs_assembly/FigS8.pptx`), downscaled into `assets/s8_cells/` and
 composited (label-free) into `assets/s8_grid.png` by
 `R/make_s8_grid.R` — rows GFP / PI / merge; columns −RP4 R1.9,
-−RP4 R1.3, +RP4 R1.9, +RP4 R1.3. Labels are drawn as editable text.
+−RP4 R3.1, +RP4 R1.9, +RP4 R3.1. Labels are drawn as editable text.
 
 ```{r}
 #| label: figS8A-images
@@ -65,7 +65,7 @@ pA <- ggdraw() +
   draw_image(here("assets", "s8_grid.png")) +
   draw_text(c("GFP", "PI", "merge"), x = 0.068, y = row_y,
             size = 8, fontface = "bold", hjust = 1) +
-  draw_text(c("-RP4 R1.9", "-RP4 R1.3", "+RP4 R1.9", "+RP4 R1.3"),
+  draw_text(c("-RP4 R1.9", "-RP4 R3.1", "+RP4 R1.9", "+RP4 R3.1"),
             x = col_x, y = 0.028, size = 8, fontface = "bold")
 pA
 ```

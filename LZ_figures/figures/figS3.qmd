@@ -4,7 +4,7 @@
 > Effect of RP4 knockout mutants on lethal zygosis. A shows the
 > change of frequency of Rtest recipients against Rref recipients
 > after 3h mixing with a donor with either no plasmid or RP4 variants.
-> C shows the cell density of transconjugants, and D shows cell
+> B shows the cell density of transconjugants, and C shows cell
 > density of both recipient strains for Rref (dark red) and Rtest
 > (orange). The centre value of the boxplots shows the median, boxes
 > the first and third quartile, and whiskers represent 1.5 times the
@@ -146,7 +146,7 @@ as in the manuscript figure.
 #|   Effect of RP4 knockout mutants on lethal zygosis. A shows the
 #|   change of frequency of Rtest recipients against Rref recipients
 #|   after 3h mixing with a donor with either no plasmid or RP4 variants.
-#|   C shows the cell density of transconjugants, and D shows cell
+#|   B shows the cell density of transconjugants, and C shows cell
 #|   density of both recipient strains for Rref (dark red) and Rtest
 #|   (orange). The centre value of the boxplots shows the median, boxes
 #|   the first and third quartile, and whiskers represent 1.5 times the

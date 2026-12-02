@@ -11,7 +11,7 @@
 > showed no transconjugants in this experiment. The centre value of
 > the boxplots shows the median, boxes the first and third quartile,
 > and whiskers represent 1.5 times the interquartile range. Individual
-> replicates are shown as dots (n6). RP4 had no significant effect on
+> replicates are shown as dots (n≥6). RP4 had no significant effect on
 > Rtest proportion (change in proportion ~ plasmid * recipient,
 > recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
 > p=0.086).
@@ -77,7 +77,7 @@ summary(aov(lm1))
 #|   showed no transconjugants in this experiment. The centre value of
 #|   the boxplots shows the median, boxes the first and third quartile,
 #|   and whiskers represent 1.5 times the interquartile range. Individual
-#|   replicates are shown as dots (n6). RP4 had no significant effect on
+#|   replicates are shown as dots (n≥6). RP4 had no significant effect on
 #|   Rtest proportion (change in proportion ~ plasmid * recipient,
 #|   recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
 #|   p=0.086).

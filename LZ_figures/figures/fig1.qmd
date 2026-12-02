@@ -1,4 +1,4 @@
-# Figure 1 — EcoRV carriage leads to death in the presence of conjugative plasmid RP4 by preventing plasmid establishment # Figure 1 — EcoRV carriage leads to death in the presence of RP4
+# Figure 1 — EcoRV carriage leads to death in the presence of conjugative plasmid RP4 by preventing plasmid establishment {#sec-fig1}
 
 > **Caption** (verbatim from manuscript v7.1):
 > EcoRV carriage leads to death in the presence of conjugative

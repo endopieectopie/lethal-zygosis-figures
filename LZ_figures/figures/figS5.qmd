@@ -6,7 +6,7 @@
 > initial proportion of RP4 donors. The centre value of the boxplots
 > shows the median, boxes the first and third quartile, and whiskers
 > represent 1.5 times the interquartile range. Individual replicates
-> are shown as dots (n6).
+> are shown as dots (n≥6).
 
 ```{r}
 #| label: setup
@@ -50,7 +50,7 @@ counts_fd <- counts_all |> filter(treatment != "")
 #|   initial proportion of RP4 donors. The centre value of the boxplots
 #|   shows the median, boxes the first and third quartile, and whiskers
 #|   represent 1.5 times the interquartile range. Individual replicates
-#|   are shown as dots (n6).
+#|   are shown as dots (n≥6).
 figS5 <- ggplot(counts_fd,
                 aes(prop_don, prop_rec_w - prop_rec_w_t0)) +
   geom_boxplot(outlier.shape = NA) +

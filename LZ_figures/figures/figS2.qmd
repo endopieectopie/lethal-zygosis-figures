@@ -28,173 +28,227 @@ source(here::here("R", "_setup.R"))
 
 ```{r}
 #| label: data
-fluo <- read.csv(lz_data("1_RP4_controls", "S1_fluo",
-                         "all_roi_intensities.csv"))
+counts <- read.csv(lz_data("1_RP4_controls", "1_S2B_data_dtime.csv"))
 ```
 
 ## Wrangle
 
 ```{r}
 #| label: wrangle
-fluo <- fluo |>
+counts <- counts |>
   mutate(
-    # metadata typo in the original: Dlacg = RM+ gfp, PEcoRVDlacg = RM- gfp
-    Recipient = recode(Recipient,
-                       Dlacg = "RM+ gfp",
-                       PEcoRVDlacg = "RM- gfp"),
-    Donor = recode(Donor,
-                   `Donor less` = "no donor",
-                   `no plasmid` = "- RP4",
-                   RP4 = "+ RP4"),
-    across(c(timepoint, treatment, replicate, pair, Donor, Recipient),
-           factor)
+    recipient = recode(recipient, K2 = "A6.1"),
+    across(c(expt, treatment, donor, plasmid, recipient), factor),
+    change_rec      = freq_white - freq_white_t0,
+    dens_trans_red  = dens_trans * (1 - freq_white_trans),
+    dens_trans_white = dens_trans * freq_white_trans,
+    dens_rec_white  = dens_rec * freq_white,
+    dens_rec_red    = dens_rec * (1 - freq_white)
   )
-fluo$Recipient <- factor(fluo$Recipient, levels = c("RM+ gfp", "RM- gfp"))
-fluo$Donor <- factor(fluo$Donor, levels = c("no donor", "- RP4", "+ RP4"))
-fluo$timepoint <- factor(as.numeric(sub("T", "", fluo$timepoint)))
 
-fluo_reps <- fluo |>
-  summarise(mean = mean(ratio.red.green.fluorescence, na.rm = TRUE),
-            sd   = sd(ratio.red.green.fluorescence, na.rm = TRUE),
-            se   = sd / sqrt(n()),
-            .by  = c(timepoint, treatment, Donor, Recipient))
+counts_1 <- counts |>
+  filter(recipient %in% c("MGdlac ", "MGdlac pEcoRVc"),
+         plasmid   %in% c("none", "RP4", "RP4 pEcoRV")) |>
+  droplevels()
+
+# RP4+pEcoRV proportion panel (the group removed from Fig 1B)
+counts_S1 <- counts_1 |> filter(plasmid == "RP4 pEcoRV") |> droplevels()
+
+counts_long <- counts_1 |>
+  pivot_longer(c(dens_trans_white, dens_trans_red,
+                 dens_rec_white, dens_rec_red),
+               names_to = c("measure", "strain"),
+               names_pattern = "dens_(trans|rec)_(white|red)",
+               values_to = "value") |>
+  mutate(
+    recipient = recode(recipient, "MGdlac " = "none", "MGdlac pEcoRVc" = "EcoRV"),
+    strain    = recode(strain, white = "test", red = "ref"),
+    strain    = factor(strain, levels = c("ref", "test"))
+  )
+
+trans <- counts_long |> filter(measure == "trans") |>
+  mutate(dens_trans_lim = pmax(value, 500))  # detection limit floor
+recip <- counts_long |> filter(measure == "rec")
+```
+
+## Statistics
+
+```{r}
+#| label: stats
+lm_B <- lm(change_rec ~ recipient, data = counts_S1)
+summary(lm_B)
+
+posthoc_B <- emmeans_pairs(lm_B, ~ recipient) |>
+  separate(contrast, c("rec1", "rec2"), sep = " - ") |>
+  mutate(x1 = 1, x2 = 1,
+         by = "RP4 pEcoRV")
+
+ylim_B <- counts_S1 |>
+  summarise(y_max = max(change_rec), y_min = min(change_rec),
+            by = "RP4 pEcoRV") |>
+  mutate(y_range = pmax(y_max - y_min, 0.01), y_start = y_max - 0.22 * y_range)
+posthoc_B <- posthoc_B |> left_join(ylim_B, by = "by") |>
+  mutate(y = y_start, y_text = y + 0.025 * y_range,
+         y_bottom = y - 0.035 * y_range,
+         x_left = x1 - 0.15, x_right = x2 + 0.15)
+
+lm_C  <- lm(log10(dens_trans_lim) ~ plasmid * recipient, data = trans)
+lm_Cb <- lm(log10(dens_trans_lim) ~ plasmid * strain,
+            data = filter(trans, recipient == "EcoRV"))
+summary(aov(lm_C)); summary(aov(lm_Cb))
+
+lm_D <- lm(log10(value) ~ plasmid * strain,
+           data = filter(recip, recipient == "EcoRV"))
+summary(aov(lm_D))
 ```
 
 ## Panels
 
-### A — confocal microscopy, 3 h and 5 h
+### A — schematic + microscopy
 
-Panel A is rebuilt natively from the objects inside
-`figs_assembly/FigS2.pptx`: cell icons are PowerPoint `roundRect`
-shapes (magenta/green fills), donor cells are outline rects, the RP4
-plasmid is an ellipse + line glyph, the marking enzyme is a scissors
-image, and every label is a positioned text box — so the artwork and
-the text were never rasterised together. Frames are placed at their
-slide coordinates (EMU units); all text is editable `geom_text`.
+The 12 cells were sliced from the supplied composite
+(`assets/image for fig S1 A.png`; columns −RP4, −RP4, +RP4, +RP4;
+rows GFP, PI, merge) into `assets/s1_cells/` and are re-assembled here
+as 4 condition rows × 3 channel columns. The grid is drawn with blank
+label strips (`R/make_s1_grid.R`) and labels overlaid as editable text;
+the `donor / Rtest-gfp` schematic is rebuilt natively from primitives.
 
 ```{r}
 #| label: figS2A-images
-#| fig-width: 6.5
-#| fig-height: 4.55
+#| fig-width: 3.5
+#| fig-height: 4.8
 library(grid)
-srcdir <- "C:/Users/dracm/Desktop/LZ_paper/extract/pptx/FigS2"
 
-# ---- microscopy frames -----------------------------------------------------
-# frame column centres drive all schematic alignment below
-colx  <- c(1488239, 2673883, 4050334, 5215568)  # mean top-left x per column
-cc    <- colx + 1080000/2                       # column centres
-rowcy <- c(1851842, 3131948) + 1080000/2        # row centres
-SC    <- 1.05                                   # microscopy upscale
-FW    <- 1080000 * SC
-
-frames <- expand.grid(col = 1:4, row = 1:2)   # col varies fastest = row-major
-frames$file <- file.path(srcdir,
-  c("image3.tif", "image2.tif", "image5.tif", "image4.tif",
-    "image7.tif", "image6.tif", "image9.tif", "image8.tif"))
-frames$cx <- cc[frames$col]; frames$cy <- rowcy[frames$row]
-fr_grobs <- lapply(seq_len(nrow(frames)), function(i)
-  img_grob_c(image_read(frames$file[i]), frames$cx[i], frames$cy[i],
-             FW, FW, size = "500x500"))
-
-# ---- schematic -------------------------------------------------------------
-# layout described as data: cells aligned in one row, even spacing,
-# donor cells centred on their microscopy columns
-cw <- 430000; ch <- 280000; cg <- 130000        # top (recipient) cells
-dw <- 400000; dh <- 255000                      # donor cells
-y_cells <- 300000; y_rule <- 1120000; y_don <- 1320000
-
-pairA <- mean(cc[1:2]); pairB <- mean(cc[3:4])
-cell <- data.frame(
-  cx = c(pairA - (cw + cg)/2, pairA + (cw + cg)/2,
-         pairB - (cw + cg)/2, pairB + (cw + cg)/2),
-  cy = y_cells + ch/2, w = cw, h = ch,
-  fill = c("#E699E6", "#37F001", "#E699E6", "#37F001"),
-  lab = c("rfp", "gfp\nEcoRV", "rfp\nEcoRV", "gfp"))
-
-cell_grobs <- c(
-  mapply(rr_c, cell$cx, cell$cy, cell$w, cell$h, cell$fill,
-         SIMPLIFY = FALSE),
-  lapply(cc, function(cx)
-    rr_c(cx, y_don + dh/2, dw, dh, fill = NA)))
-
-# scissors icon on the EcoRV-marked cells (green L, magenta R)
-sci <- image_read(file.path(srcdir, "image1.png")) |> image_rotate(90)
-sci_grobs <- lapply(cell$cx[c(2, 3)], function(cx)
-  img_grob(sci, cx - cw/2 + 90000, y_cells - 20000, 194747, 182940))
-
-# plasmid glyph on the +RP4 donor cells (cols 2 and 4)
-plas <- rbind(
-  transform(ell(cc[2], y_don + dh/2, 64600, 58400), g = 1),
-  transform(ell(cc[4], y_don + dh/2, 64600, 58400), g = 2))
-tails <- data.frame(x = cc[c(2, 4)] + 70000, y = y_don + dh/2 + 30000,
-                    xend = cc[c(2, 4)] + 115000,
-                    yend = y_don + dh/2 + 56000)
-
-# ---- labels ---------------------------------------------------------------
-lab_top <- geom_text(
-  data = data.frame(t = cell$lab, x = cell$cx,
-                    y = y_cells + ch + 140000),
-  aes(x, y, label = t), size = 2.8, fontface = "italic",
-  lineheight = 0.9, vjust = 0.5)
-
-lab_don <- geom_text(
-  data = data.frame(t = c("donor\n- RP4", "donor\n+ RP4",
-                          "donor\n- RP4", "donor\n+ RP4"),
-                    x = cc, y = y_don + dh + 110000),
-  aes(x, y, label = t), size = 2.8, lineheight = 0.9, vjust = 0.5)
-
-lab_time <- geom_text(
-  data = data.frame(t = c("3h", "5h"), x = 6900000, y = rowcy),
-  aes(x, y, label = t), size = 2.8)
-
-pA <- ggplot() +
-  cell_grobs + fr_grobs + sci_grobs +
-  geom_segment(aes(x = x, y = y, xend = xend, yend = yend),
-               data = data.frame(x = c(cc[1], cc[3]) - 200000,
-                                 xend = c(cc[2], cc[4]) + 200000,
-                                 y = y_rule, yend = y_rule),
-               linewidth = 1) +
-  geom_polygon(data = plas, aes(x, y, group = g),
-               fill = NA, colour = "grey35", linewidth = 0.6) +
-  geom_segment(data = tails, aes(x = x, y = y, xend = xend, yend = yend),
-               colour = "grey35", linewidth = 0.6) +
-  lab_top + lab_don + lab_time +
+# ---- schematic (native rebuild of s1_schematic.png) ------------------------
+navy <- "#0b1e31"
+schem <- ggplot() +
+  # header
+  geom_text(data = data.frame(t = "PI staining of single recipient strains",
+                              x = 657, y = 12),
+            aes(x, y, label = t), size = 2.8, fontface = "bold",
+            vjust = 0) +
+  # donor cell (outline) with plasmid glyph inside
+  rr(30, 55, 290, 165, fill = "white", col = navy, lw = 1.8) +
+  geom_polygon(data = ell(175, 140, 55, 52), aes(x, y), fill = NA,
+               colour = "#595959", linewidth = 1.6) +
+  geom_segment(aes(x = 205, y = 105, xend = 252, yend = 62),
+               colour = "#595959", linewidth = 3, lineend = "round") +
+  # recipient cell (green)
+  rr(850, 55, 290, 165, fill = "#37f001", col = navy, lw = 2.2) +
+  # mix fractions
+  geom_text(data = data.frame(t = "50%", x = c(585, 1227), y = 140),
+            aes(x, y, label = t), size = 2.8) +
+  # labels under cells
+  geom_text(data = data.frame(t = "donor", x = 175, y = 275),
+            aes(x, y, label = t), size = 2.8) +
+  geom_text(data = data.frame(t = "± RP4", x = 175, y = 340),
+            aes(x, y, label = t), size = 2.8) +
+  geom_text(data = data.frame(t = 'italic(R)["test"]*"-"*italic(gfp)',
+                              x = 995, y = 275),
+            aes(x, y, label = t), size = 2.8, parse = TRUE) +
+  geom_text(data = data.frame(t = "± EcoRV", x = 995, y = 340),
+            aes(x, y, label = t), size = 2.8) +
   scale_y_reverse() +
-  coord_fixed(xlim = c(1450000, 7120000),
-              ylim = c(4350000, 250000), clip = "off") +
+  coord_fixed(xlim = c(0, 1315), ylim = c(380, 0), clip = "off") +
   theme_void()
+
+# ---- microscopy grid --------------------------------------------------------
+# label-free composite (1152 x 960 incl. white strips); editable labels at
+# pixel coords so positions are exact
+micro_grid <- ggplot() +
+  annotation_custom(
+    rasterGrob(image_read(here("assets", "s1_grid.png")),
+               interpolate = TRUE),
+    xmin = 0, xmax = 1152, ymin = 0, ymax = 960) +
+  # column headers (GFP / PI / merge)
+  geom_text(data = data.frame(t = c("GFP", "PI", "merge"),
+                              x = 120 + (c(0.5, 1.5, 2.5) * 1032/3),
+                              y = 30),
+            aes(x, y, label = t), size = 2.8, fontface = "bold") +
+  # row labels (donor plasmid / EcoRV status), right-aligned
+  geom_text(data = data.frame(
+              t = c("-RP4\n-EcoRV", "-RP4\n+EcoRV",
+                    "+RP4\n-EcoRV", "+RP4\n+EcoRV"),
+              x = 112,
+              y = 56 + (c(0.5, 1.5, 2.5, 3.5) * 904/4)),
+            aes(x, y, label = t), size = 2.8, hjust = 1,
+            lineheight = 0.9) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(0, 1152), ylim = c(960, 0)) +
+  theme_void()
+
+# schematic + grid drawn at fixed positions so the inter-component gap
+# is explicit (and small) rather than slot-driven
+pA <- ggdraw() +
+  draw_plot(schem, x = 0, y = 0.705, width = 1, height = 0.235) +
+  draw_plot(micro_grid, x = 0, y = 0, width = 1, height = 0.735)
 pA
 ```
 
-### B — red : green fluorescence ratio over time
+### B — change in Rtest proportion, RP4+pEcoRV donor
 
 ```{r}
 #| label: figS2B
-#| fig-width: 6.5
-#| fig-height: 2.45
-donor_cols <- c("no donor" = "black", "- RP4" = "darkred",
-                "+ RP4" = "orange")
-pB <- ggplot() +
-  geom_point(data = fluo_reps,
-             aes(timepoint, mean, col = Donor), size = 0.5) +
-  geom_segment(data = fluo_reps,
-               aes(x = timepoint, xend = timepoint,
-                   y = mean - se, yend = mean + se, col = Donor)) +
-  geom_line(data = fluo_reps,
-            aes(timepoint, mean, col = Donor,
-                group = interaction(Donor, Recipient))) +
-  facet_grid(~ Recipient) +
-  scale_color_manual(values = donor_cols, name = "Donor") +
-  theme_lz_nature() +
-  theme(strip.background = element_blank(),
-        legend.position = "inside",
-        legend.position.inside = c(0.72, 0.68),
-        legend.background = element_rect(fill = "white",
-                                         colour = "grey70",
-                                         linewidth = 0.3),
-        legend.margin = margin(2, 4, 2, 4)) +
-  labs(x = "time (h)", y = "ratio RFP vs GFP")
+pB <- ggplot(counts_S1, aes(plasmid, change_rec, fill = recipient)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_point(position = position_dodge(0.75), size = 1) +
+  sig_bracket_geoms(posthoc_B) +
+  scale_fill_manual(values = rm_fills()) +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.02))) +
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = NULL, y = "change in Rtest proportion",
+       fill = "RM in recipient")
 pB
+```
+
+### C — transconjugant density
+
+```{r}
+#| label: figS2C
+pC <- ggplot(trans, aes(plasmid, value, fill = recipient, col = strain)) +
+  geom_boxplot(outlier.shape = NA, show.legend = c(colour = FALSE)) +
+  geom_jitter(position = position_jitterdodge(jitter.height = 0,
+                                              jitter.width = 0.16,
+                                              dodge.width = 0.75),
+              size = 1, seed = SEED) +
+  scale_fill_manual(values = rm_fills(), name = "RM in test\nrecipient",
+                    labels = c("none", "EcoRV")) +
+  scale_y_log10() +
+  scale_color_manual(values = recipient_cols, name = "Recipient",
+                     labels = c("ref", "test")) +
+  theme_lz_nature() +
+  theme(legend.position = "inside",
+        legend.position.inside = c(0.035, 0.07),
+        legend.justification = c(0, 0),
+        legend.box = "horizontal",
+        legend.background = element_blank(),
+        legend.box.background = element_rect(colour = "black",
+                                             linewidth = 0.3, fill = "white"),
+        legend.box.margin = margin(3, 6, 3, 6),
+        legend.title = element_text(size = 8, hjust = 0),
+        legend.text = element_text(size = 8),
+        legend.key.size = unit(0.9, "lines"),
+        legend.margin = margin(4, 8, 4, 8)) +
+  labs(x = "plasmids in donor strain", y = "transconjugants (cells/µL)")
+pC
+```
+
+### D — recipient density
+
+```{r}
+#| label: figS2D
+pD <- ggplot(recip, aes(plasmid, value, fill = recipient, col = strain)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(position = position_jitterdodge(jitter.height = 0,
+                                              jitter.width = 0.16,
+                                              dodge.width = 0.75),
+              size = 1, seed = SEED) +
+  scale_fill_manual(values = rm_fills()) +
+  scale_y_log10() +
+  scale_color_manual(values = recipient_cols) +
+  theme_lz_nature() + theme(legend.position = "none") +
+  labs(x = "plasmids in donor strain", y = "recipients (cells/µL)")
+pD
 ```
 
 ## Assembly
@@ -202,7 +256,7 @@ pB
 ```{r}
 #| label: figS2-assembly
 #| fig-width: 7
-#| fig-height: 7.3
+#| fig-height: 9
 #| fig-cap: >
 #|   Details of EcoRV carriage effect in the presence of RP4. A: shows
 #|   confocal microscopy images of GFP-marked recipients after PI
@@ -220,17 +274,29 @@ pB
 #|   centre value of the boxplots shows the median, boxes the first and
 #|   third quartile, and whiskers represent 1.5 times the interquartile
 #|   range. Individual replicates are shown as dots (n=6).
-# pA has a fixed EMU aspect (1.43 w/h) so needs ~4.9in at 7in wide;
-# pB ~2.4in -> rel_heights ~2:1
-figS2 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(2.04, 1))
-figS2 <- ggdraw(figS2) +
-  draw_label("A", x = 0.004, y = 0.995, hjust = 0, vjust = 1,
-             fontface = "bold", size = 9) +
-  draw_label("B", x = 0.004, y = 0.335, hjust = 0, vjust = 1,
+# A + B portrait side by side on top; C, D stacked below
+figS2 <- plot_grid(
+  plot_grid(pA, pB, nrow = 1, rel_widths = c(1.35, 1)),
+  pC,
+  pD,
+  ncol = 1,
+  rel_heights = c(2.1, 1, 1)
+) + theme(plot.margin = margin(6, 6, 6, 16))
+# row boundaries (top-down): top 1→0.512 | C 0.512→0.756 | D 0.756→0
+# panel letters all drawn here for consistent vertical alignment
+letter <- function(lbl, x, y)
+  draw_label(lbl, x = x, y = y, hjust = 0, vjust = 1,
              fontface = "bold", size = 9)
+figS2 <- ggdraw(figS2) +
+  letter("A", 0.004, 0.995) +
+  letter("B", 0.574, 0.995) +
+  letter("C", 0.004, 0.505) +
+  letter("D", 0.004, 0.25)
 figS2
-save_fig(figS2, "figS2", width_in = 7, height_in = 7.3)
+save_fig(figS2, "figS2", width_in = 7, height_in = 9)
 # per-panel exports (NatRev: each panel as a separate file)
-save_fig(pA, "figS2_A", width_in = 6.5, height_in = 4.55)
-save_fig(pB, "figS2_B", width_in = 6.5, height_in = 2.45)
+save_fig(pA, "figS2_A", width_in = 3.5, height_in = 4.8)
+save_fig(pB, "figS2_B", width_in = 2.5, height_in = 3.5)
+save_fig(pC, "figS2_C", width_in = 6.5, height_in = 2)
+save_fig(pD, "figS2_D", width_in = 6.5, height_in = 2)
 ```

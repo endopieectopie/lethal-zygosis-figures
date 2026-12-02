@@ -12,7 +12,7 @@
 > interquartile range. Individual replicates are shown as dots (n=6).
 > Asterisks indicate plasmids for which RM carriage has a significant
 > effect on cell density (Dunnett tests on log10(plasmid effect)
-> against the no RM control, * 0.05 < p < 0.01; **, 0.001 < p < 0.01;
+> against the no RM control, *, p < 0.05; **, p < 0.01;
 > *** p < 0.0001).
 
 ```{r}
@@ -145,7 +145,7 @@ p3
 #|   interquartile range. Individual replicates are shown as dots (n=6).
 #|   Asterisks indicate plasmids for which RM carriage has a significant
 #|   effect on cell density (Dunnett tests on log10(plasmid effect)
-#|   against the no RM control, * 0.05 < p < 0.01; **, 0.001 < p < 0.01;
+#|   against the no RM control, *, p < 0.05; **, p < 0.01;
 #|   *** p < 0.0001).
 fig3 <- p3 + theme(plot.margin = margin(6, 6, 6, 6))
 fig3
