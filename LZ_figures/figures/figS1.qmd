@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS1.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > Outcome of competition between RM- and RM+ strains visualised by
 > confocal microscopy. EcoRV-carrying and RM-negative strains
 > reciprocally marked with RFP and GFP were competed in the presence

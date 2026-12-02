@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS8.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > RP4 effect on cell death in natural isolates. Confocal microscopy
 > images are shown of GFP-marked recipients (green fluorescence) after
 > propidium iodide (PI) staining (red fluorescence) depending on RP4

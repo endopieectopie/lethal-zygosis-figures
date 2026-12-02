@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS9.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
 > compared. Nodes represent panaroo gene clusters, edges represent
 > adjacency in each genome. Annotations in bold are systems detected

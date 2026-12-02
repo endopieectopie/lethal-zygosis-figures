@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS11.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > In the binary-cost model, greater variability of defense costs
 > among communities supports more coexisting genotypes. Each point is
 > one simulated configuration (n=6435); points are jittered and drawn

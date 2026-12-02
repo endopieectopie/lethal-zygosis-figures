@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "fig5.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from manuscript v7.1):
+> **Caption**:
 > Costly defense systems are lost, variability in defense costs
 > across communities sustains genotypic diversity. (A) Schematic of
 > the model. Each community carries a distinct cost for a given

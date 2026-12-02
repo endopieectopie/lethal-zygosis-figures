@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "fig3.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from manuscript v7.1):
+> **Caption**:
 > Defence-associated lethal zygosis depends on specific RM-plasmid
 > pairs but affects all types of RM systems. The effect of conjugative
 > plasmid presence on the density of recipient strains carrying no

@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS6.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > RP4 plasmid does not cause lethal zygosis in liquid conditions. A
 > shows the change in proportion of Rtest (with or without EcoRV)
 > against Rref in the presence of donors with or without RP4. In B,

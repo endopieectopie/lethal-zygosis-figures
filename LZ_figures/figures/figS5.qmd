@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS5.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > Lethal zygosis is frequency dependent. The change in proportion of
 > Rtest carrying EcoRV against Rref is shown as a function of the
 > initial proportion of RP4 donors. The centre value of the boxplots

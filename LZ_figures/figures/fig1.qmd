@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "fig1.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from manuscript v7.1):
+> **Caption**:
 > EcoRV carriage leads to death in the presence of conjugative
 > plasmid RP4 by preventing plasmid establishment. A: experimental
 > design of competitive lethal zygosis experiments. The change of

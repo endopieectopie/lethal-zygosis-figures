@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS3.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > Effect of RP4 knockout mutants on lethal zygosis. A shows the
 > change of frequency of Rtest recipients against Rref recipients
 > after 3h mixing with a donor with either no plasmid or RP4 variants.

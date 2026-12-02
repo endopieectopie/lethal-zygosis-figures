@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "figS2.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from SI draft):
+> **Caption**:
 > Details of EcoRV carriage effect in the presence of RP4. A: shows
 > confocal microscopy images of GFP-marked recipients after PI
 > staining at 3h, and quantification of PI fluorescence intensity over

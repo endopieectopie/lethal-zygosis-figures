@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "fig2.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from manuscript v7.1):
+> **Caption**:
 > Defence-associated death happens across plasmid types but requires
 > high transfer and defence efficiency. A shows the change in
 > proportion of test recipients against standard recipients depending

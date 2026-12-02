@@ -8,7 +8,7 @@ p <- here::here("output", "figures", "fig4.png")
 if (file.exists(p)) knitr::include_graphics(p)
 ```
 
-> **Caption** (verbatim from manuscript v7.1):
+> **Caption**:
 > Lethal zygosis leads to competitive exclusion of natural isolates
 > carrying RM. A: natural isolates studied. R1.9 and R3.1 were
 > isolated from the same population. B shows the change in proportion
@@ -189,6 +189,11 @@ pA <- ggplot() +
   geom_text(data = data.frame(t = c("R1.9", "R3.1"), x = c(170, 372),
                               y = 642),
             aes(x, y, label = t), size = 2.8) +
+  # cow cluster re-painted over the labels (transparent top layer)
+  annotation_custom(
+    rasterGrob(image_read(here("assets", "fig4A_cows.png")),
+               interpolate = TRUE),
+    xmin = 0, xmax = 1763, ymin = 0, ymax = 668) +
   scale_y_reverse() +
   coord_fixed(xlim = c(0, 1763), ylim = c(668, 0), clip = "off") +
   theme_void()
