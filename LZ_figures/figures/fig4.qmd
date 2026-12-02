@@ -207,25 +207,17 @@ pA
 #| fig-height: 3.4
 # schematic: native rebuild of fig4B_schematic.png (1737x355 px space)
 navy  <- "#0b1e31"
-ring  <- \(cx, cy) list(
-  geom_polygon(data = ell(cx, cy, 33, 30), aes(x, y), fill = "black"),
-  geom_polygon(data = ell(cx, cy, 15, 13), aes(x, y), fill = "white")
-)
 schemB <- ggplot() +
   # left group: donor + R3.1 rfp (top) / R1.9 gfp (bottom)
   rr(5,   24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
   rr(245,  7, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
   rr(243, 226, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
-  ring(115, 100) +
-  geom_segment(aes(x = 140, y = 112, xend = 203, yend = 156),
-               colour = "#595959", linewidth = 1.8, lineend = "round") +
+  plasmid_pilus(116, 100, r_out = 38, len = 100, width = 18) +
   # right group: donor + R3.1 gfp (top) / R1.9 rfp (bottom)
   rr(985,  24, 185, 160, fill = "#e2e2e2", col = navy, lw = 2) +
   rr(1242,  8, 180, 116, fill = "#6bfc01", col = navy, lw = 2) +
   rr(1240, 228, 180, 116, fill = "#e699e6", col = navy, lw = 2) +
-  ring(1095, 100) +
-  geom_segment(aes(x = 1120, y = 112, xend = 1183, yend = 156),
-               colour = "#595959", linewidth = 1.8, lineend = "round") +
+  plasmid_pilus(1096, 100, r_out = 38, len = 100, width = 18) +
   # strain labels, centred on their cells
   geom_text(data = data.frame(
               t = c("R3.1 rfp", "R1.9 gfp", "R3.1 gfp", "R1.9 rfp"),
@@ -409,9 +401,7 @@ pD
 schemE <- ggplot() +
   # donor cell + plasmid glyph
   rr(11, 4, 256, 170, fill = "#e2e2e2", col = navy, lw = 2) +
-  ring(162, 85) +
-  geom_segment(aes(x = 196, y = 62, xend = 268, yend = 14),
-               colour = "#595959", linewidth = 2, lineend = "round") +
+  plasmid_pilus(162, 85, r_out = 44, len = 140, width = 20) +
   # recipients: R1.9 (grey outline) and R3.1 rfp (magenta)
   rr(648, 4, 258, 170, fill = "white", col = navy, lw = 2) +
   rr(1180, 4, 256, 170, fill = "#e699e6", col = navy, lw = 2) +

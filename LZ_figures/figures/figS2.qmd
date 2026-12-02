@@ -137,10 +137,7 @@ schem <- ggplot() +
             vjust = 0) +
   # donor cell (outline) with plasmid glyph inside
   rr(30, 55, 290, 165, fill = "white", col = navy, lw = 1.8) +
-  geom_polygon(data = ell(175, 140, 55, 52), aes(x, y), fill = NA,
-               colour = "#595959", linewidth = 1.6) +
-  geom_segment(aes(x = 205, y = 105, xend = 252, yend = 62),
-               colour = "#595959", linewidth = 3, lineend = "round") +
+  plasmid_pilus(213, 137, r_out = 46, len = 135, width = 22) +
   # recipient cell (green)
   rr(850, 55, 290, 165, fill = "#37f001", col = navy, lw = 2.2) +
   # mix fractions
