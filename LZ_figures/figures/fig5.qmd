@@ -109,10 +109,10 @@ pd <- pd +
                fill = NA, colour = "#dbc0db", linewidth = 0.8)
 
 # ---- left block: D1/D2/D3 -> phages ----
-bx <- c(6.5, 15, 23.5)         # square x centres
+bx <- c(5.6, 15, 24.4)         # square x centres
 sq <- data.frame(
-  xmin = bx - 1.9, xmax = bx + 1.9,
-  ymin = 38.2, ymax = 41.8,
+  xmin = bx - 2.3, xmax = bx + 2.3,
+  ymin = 37.9, ymax = 42.1,
   fill = names(def_cols)
 )
 pd <- pd +
@@ -126,19 +126,19 @@ pd <- pd +
            colour = lbl_col, size = 2.8, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defense blocks its own
   # phage, drawn in the defense's line colour
-  geom_segment(data = data.frame(x = bx, y = 38.2, yend = 34.8),
+  geom_segment(data = data.frame(x = bx, y = 37.9, yend = 34.4),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
-  geom_segment(data = data.frame(x = bx - 1.0, xend = bx + 1.0,
-                                 y = 34.8, yend = 34.8),
+  geom_segment(data = data.frame(x = bx - 1.2, xend = bx + 1.2,
+                                 y = 34.4, yend = 34.4),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
 # tinted phage images below each defense square (rect keeps the
 # 1202x1471 image aspect: w/h = 0.817)
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
-                               xmin = bx[i] - 3.68, xmax = bx[i] + 3.68,
-                               ymin = 23.6, ymax = 32.6,
+                               xmin = bx[i] - 4.3, xmax = bx[i] + 4.3,
+                               ymin = 23.0, ymax = 32.9,
                                interpolate = TRUE)
 # ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
@@ -146,7 +146,7 @@ gy <- seq(41.3, 20.3, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
   bits <- as.integer(strsplit(geno_rows[i], "")[[1]])
   data.frame(
-    xmin = 47.7 + c(0, 4.4, 8.8), xmax = 47.7 + c(3.4, 7.8, 12.2),
+    xmin = 47.2 + c(0, 5.0, 10.0), xmax = 47.2 + c(3.9, 8.9, 13.9),
     ymin = gy[i] - 1.35, ymax = gy[i] + 1.35,
     fill = ifelse(bits == 1, names(def_cols), NA),
     stringsAsFactors = FALSE
@@ -157,7 +157,7 @@ pd <- pd +
            label = "8 possible genotypes per\ncommunity",
            colour = lbl_col, size = 2.8, lineheight = 1.15,
            fontface = "bold") +
-  annotate("text", x = 47.7 + c(1.7, 6.1, 10.5), y = 44.6,
+  annotate("text", x = 47.2 + c(1.95, 6.95, 11.95), y = 44.6,
            label = names(def_cols), colour = lbl_col, size = 2.8,
            fontface = "bold") +
   annotate("text", x = 45.6, y = gy, label = geno_rows,
@@ -191,11 +191,11 @@ bar_h <- matrix(c(0.6, 1.0, 0.75,   0.5, 0.8, 1.0,
                 ncol = 3, byrow = TRUE)
 
 nodes <- do.call(rbind, lapply(seq_along(nx), \(i)
-                               cbind(circle_df(nx[i], ny[i], 4.6), node = i)))
+                               cbind(circle_df(nx[i], ny[i], 5.1), node = i)))
 bars <- do.call(rbind, lapply(seq_along(nx), \(i) {
   data.frame(
-    xmin = nx[i] + c(-2.8, -0.9, 0.9), xmax = nx[i] + c(-1.1, 0.7, 2.7),
-    ymin = ny[i] - 2.2, ymax = ny[i] - 2.2 + 4.4 * bar_h[i, ],
+    xmin = nx[i] + c(-3.1, -1.0, 1.1), xmax = nx[i] + c(-1.3, 0.8, 2.9),
+    ymin = ny[i] - 2.4, ymax = ny[i] - 2.4 + 4.8 * bar_h[i, ],
     fill = names(def_cols)
   )
 }))
@@ -220,30 +220,30 @@ pd <- pd +
 # D1 D2 D3 labels
 top <- which.max(ny)
 top_bars <- data.frame(
-  xmin = nx[top] + c(-4.2, -1.6, 1.2), xmax = nx[top] + c(-1.8, 0.4, 3.8),
-  ymin = ny[top] - 4.4, ymax = ny[top] - 4.4 + 6.8 * bar_h[top, ],
+  xmin = nx[top] + c(-5.0, -1.2, 2.6), xmax = nx[top] + c(-2.6, 1.2, 5.0),
+  ymin = ny[top] - 4.7, ymax = ny[top] - 4.7 + 7.4 * bar_h[top, ],
   fill = names(def_cols)
 )
 pd <- pd +
-  geom_polygon(data = circle_df(nx[top], ny[top], 8),
+  geom_polygon(data = circle_df(nx[top], ny[top], 8.8),
                aes(x, y), fill = node_fill, colour = node_col,
                linewidth = 1.0) +
   geom_rect(data = top_bars, aes(xmin = xmin, xmax = xmax, ymin = ymin,
                                  ymax = ymax, fill = fill),
             colour = "grey50", linewidth = 0.25) +
-  geom_segment(data = data.frame(x = nx[top] - 5.2, y = ny[top] - 4.4,
-                                 xend = nx[top] + 5.8, yend = ny[top] - 4.4),
+  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 4.7,
+                                 xend = nx[top] + 6.4, yend = ny[top] - 4.7),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
-  geom_segment(data = data.frame(x = nx[top] - 5.2, y = ny[top] - 4.4,
-                                 xend = nx[top] - 5.2, yend = ny[top] + 3.2),
+  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 4.7,
+                                 xend = nx[top] - 6.0, yend = ny[top] + 3.6),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
-  annotate("text", x = nx[top] - 6.4, y = ny[top] - 0.4, label = "cost",
+  annotate("text", x = nx[top] - 7.3, y = ny[top] - 0.4, label = "cost",
            colour = "black", size = 2.8, angle = 90) +
-  annotate("text", x = nx[top] + c(-3.0, -0.6, 2.0), y = ny[top] - 5.9,
+  annotate("text", x = nx[top] + c(-3.8, 0, 3.8), y = ny[top] - 6.3,
            label = names(def_cols), colour = "black", size = 2.8)
 
 pd <- pd + expand_limits(x = c(0, 118), y = c(14, 66))
