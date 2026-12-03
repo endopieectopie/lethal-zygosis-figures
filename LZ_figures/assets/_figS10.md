@@ -17,8 +17,8 @@ under selection (panel B).
 
 
 ``` r
-counts  <- read.csv(lz_data("5_opp_costs", "all_cpet_dtime_wo_control.csv"))
-counts2 <- read.csv(lz_data("5_opp_costs", "pop_dyn_RM_t1.csv"))
+counts  <- read.csv(lz_data("figS10", "figS10_cpet_dtime_wo_control.csv"))
+counts2 <- read.csv(lz_data("figS10", "figS10_pop_dyn_RM_t1.csv"))
 ```
 
 ## Wrangle

@@ -24,12 +24,12 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`wt_strains_screened.csv.xlsx` — conjugation assay counts across the
+`figS7/figS7_strains_screened.xlsx` — conjugation assay counts across the
 natural isolate collection (3 h matings, plasmids RP4 / pB10 / RIP113).
 
 ```{r}
 #| label: data
-counts <- readxl::read_excel(lz_data("4_nat_isolates", "wt_strains_screened.csv.xlsx"))
+counts <- readxl::read_excel(lz_data("figS7", "figS7_strains_screened.xlsx"))
 ```
 
 ## Configure

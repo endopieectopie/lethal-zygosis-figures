@@ -13,7 +13,7 @@
 
 
 ``` r
-df <- read.csv(lz_data("3_screenRM", "counts_clean2.csv"))
+df <- read.csv(lz_data("fig3", "fig3_counts.csv"))
 ```
 
 ## Wrangle

@@ -1,5 +1,5 @@
 # model_metrics.R — derived per-run metrics for the metacommunity
-# model sweep CSVs (continuous_sweep.csv, binary_sweep.csv).
+# model sweep CSVs (fig5_continuous_sweep.csv, fig5_binary_sweep.csv).
 # Ports metrics.py: euc, c1..c3, prop_d1..prop_d3.
 
 add_model_metrics <- function(sweep) {

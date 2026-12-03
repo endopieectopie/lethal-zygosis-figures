@@ -11,7 +11,7 @@ suppressPackageStartupMessages({
 # ---- paths ---------------------------------------------------------------
 # here() anchors at LZ_figures/ (contains .here / LZ_figures.Rproj)
 DATA_ROOT <- file.path(here(), "..", "data_for_paper")
-IMG_ROOT  <- file.path(DATA_ROOT, "microscopy_used")
+IMG_ROOT  <- file.path(DATA_ROOT, "microscopy_raw")
 PROJ_OUT  <- file.path(here(), "output")
 
 lz_data <- function(...) file.path(DATA_ROOT, ...)

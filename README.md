@@ -46,8 +46,8 @@ LZ_figures/            the Quarto book (source of truth)
 
 data_for_paper/        raw input data + original standalone analysis
                        scripts, grouped by experiment:
-                       1_RP4_controls, 2_wt_plm, 3_screenRM,
-                       4_nat_isolates, 5_model, 5_opp_costs
+                       fig1, fig2, fig3, fig4, fig5,
+                       figS1–figS8, figS10
 ```
 
 ## Build it
@@ -70,6 +70,6 @@ data changed are re-rendered.
 
 `data_for_paper/` is the read-only raw input (plate-reader, microscopy
 ROI, conjugation counts, genomic and model-sweep outputs). Figure 5 and
-figS11 consume the published model sweep CSVs in `5_model/`; `R/model.R`
+figS11 consume the published model sweep CSVs in `fig5/`; `R/model.R`
 is a validated native-R port of the reference `model.py` for new sweeps.
 Detection-limit floor: 500 cells/uL on transconjugant densities.

@@ -39,10 +39,10 @@ source(here::here("R", "_setup.R"))
 
 ```{r}
 #| label: data
-df         <- read.csv(lz_data("4_nat_isolates", "all_cpet_data.csv"))
-fluo       <- read.csv(lz_data("4_nat_isolates", "cpet_roi_intensities.csv"))
-counts_met <- read.csv(lz_data("4_nat_isolates", "comp_EcoO109M.csv"))
-counts_tra <- read.csv(lz_data("4_nat_isolates", "tra_mutant.csv"))
+df         <- read.csv(lz_data("fig4", "fig4_cpet_data.csv"))
+fluo       <- read.csv(lz_data("fig4", "fig4_cpet_roi_intensities.csv"))
+counts_met <- read.csv(lz_data("fig4", "fig4_comp_EcoO109M.csv"))
+counts_tra <- read.csv(lz_data("fig4", "fig4_tra_mutant.csv"))
 ```
 
 ## Configure

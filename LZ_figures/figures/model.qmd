@@ -7,8 +7,8 @@ source(here::here("R", "model.R"))
 
 The metacommunity model behind Figure 5 and Figure S11 was published
 with its own repository — [`EvoEpiLab/defense-diversity`](https://github.com/EvoEpiLab/defense-diversity)
-(Python / scipy). A copy of its `model.py` and the resulting sweep
-CSVs live in `data_for_paper/5_model/`.
+(Python / scipy). A copy of its model script (`fig5_model.py`) and the resulting
+sweep CSVs live in `data_for_paper/fig5/`.
 
 `R/model.R` is a faithful R port of that simulation. The figure
 chapters **still read the published CSVs** — nothing in this chapter
@@ -45,7 +45,7 @@ cost of each defense) and returns the steady state:
 
 ```{r worked-example}
 # a configuration pulled from the published continuous sweep
-sweep <- read.csv(lz_data("5_model", "continuous_sweep.csv"),
+sweep <- read.csv(lz_data("fig5", "fig5_continuous_sweep.csv"),
                   check.names = FALSE)
 
 cost_matrix <- row_cost_matrix(sweep[5000, ])
@@ -79,7 +79,7 @@ tibble(mode = c("continuous", "binary"),
        configs_checked = 150,
        exact_genotype_matches = c(
          sum(check(sweep)),
-         sum(check(read.csv(lz_data("5_model", "binary_sweep.csv"),
+         sum(check(read.csv(lz_data("fig5", "fig5_binary_sweep.csv"),
                             check.names = FALSE)))))
 ```
 

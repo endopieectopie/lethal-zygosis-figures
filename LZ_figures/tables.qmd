@@ -6,7 +6,7 @@ library(readxl)
 library(DT)
 
 # the workbook the manuscript/SI reference; tracked in data_for_paper/
-TABLES_XLSX <- lz_data("Tables_1.xlsx")
+TABLES_XLSX <- lz_data("tables_1.xlsx")
 ```
 
 ```{r tables-read, include=FALSE}

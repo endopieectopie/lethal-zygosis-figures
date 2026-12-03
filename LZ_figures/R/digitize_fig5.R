@@ -81,8 +81,8 @@ digitize <- function(path, xticks, yticks, out_csv) {
   invisible(d)
 }
 
-dir.create('data_derived/5_model', showWarnings = FALSE, recursive = TRUE)
+dir.create('data_derived/fig5', showWarnings = FALSE, recursive = TRUE)
 dB <- digitize('assets/fig5B_src.jpg', seq(0, .4, .1), seq(0, 1, .2),
-               'data_derived/5_model/digitized_B.csv')
+               'data_derived/fig5/digitized_B.csv')
 dC <- digitize('assets/fig5C_src.jpg', seq(0, .5, .1), 1:8,
-               'data_derived/5_model/digitized_C.csv')
+               'data_derived/fig5/digitized_C.csv')

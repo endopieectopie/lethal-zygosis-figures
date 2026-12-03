@@ -1,4 +1,4 @@
-d <- read.csv("data_for_paper/4_nat_isolates/PIstain_roi_intensities.csv")
+d <- read.csv("data_for_paper/figS8/figS8_roi_intensities.csv")
 cat(colnames(d), "\n")
 print(table(d$Recipient, d$replicate))
 print(table(d$Time.point, d$replicate))

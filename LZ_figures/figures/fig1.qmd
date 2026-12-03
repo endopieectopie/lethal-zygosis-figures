@@ -29,13 +29,13 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`1_S2B_data_dtime.csv` — competition counts (panel B).
-`all_roi_intensities.csv` — PI fluorescence quantification (panel C).
+`fig1/figS2B_dtime.csv` — competition counts (panel B).
+`fig1/fig1_roi_intensities.csv` — PI fluorescence quantification (panel C).
 
 ```{r}
 #| label: data
-counts <- read.csv(lz_data("1_RP4_controls", "1_S2B_data_dtime.csv"))
-fluo   <- read.csv(lz_data("1_RP4_controls", "all_roi_intensities.csv"))
+counts <- read.csv(lz_data("fig1", "figS2B_dtime.csv"))
+fluo   <- read.csv(lz_data("fig1", "fig1_roi_intensities.csv"))
 glimpse(counts)
 ```
 

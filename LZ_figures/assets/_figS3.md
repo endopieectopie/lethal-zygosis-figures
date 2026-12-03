@@ -15,7 +15,7 @@
 
 
 ``` r
-counts <- read.csv(lz_data("1_RP4_controls", "S2", "1_S2A_dtime.csv"))
+counts <- read.csv(lz_data("figS3", "figS3_dtime.csv"))
 ```
 
 ## Wrangle

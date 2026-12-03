@@ -16,7 +16,7 @@ natural isolate collection.
 
 
 ``` r
-counts <- read.csv(lz_data("4_nat_isolates", "all_Frances_screened.csv"))
+counts <- read.csv(lz_data("figS7", "figS7_strains_screened.xlsx"))
 ```
 
 ## Wrangle

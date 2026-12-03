@@ -16,8 +16,7 @@
 
 
 ``` r
-fluo <- read.csv(lz_data("1_RP4_controls", "S1_fluo",
-                         "all_roi_intensities.csv"))
+fluo <- read.csv(lz_data("figS1", "figS1_roi_intensities.csv"))
 ```
 
 ## Wrangle

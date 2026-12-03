@@ -18,7 +18,7 @@ model with binary defence costs.
 
 
 ``` r
-sweep <- read.csv(lz_data("5_model", "binary_sweep.csv"),
+sweep <- read.csv(lz_data("fig5", "fig5_binary_sweep.csv"),
                   colClasses = c(genotypes_present = "character"))
 ```
 

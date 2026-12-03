@@ -15,7 +15,7 @@ pairings.
 
 
 ``` r
-df <- read.csv(lz_data("1_RP4_controls", "S5_liquid", "20260806_RP4.csv"))
+df <- read.csv(lz_data("figS6", "figS6_RP4.csv"))
 ```
 
 ## Wrangle

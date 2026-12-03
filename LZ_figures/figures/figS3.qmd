@@ -26,11 +26,11 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`S2/1_S2A_dtime.csv` — competition counts for the RP4 knockout mutants.
+`figS3/figS3_dtime.csv` — competition counts for the RP4 knockout mutants.
 
 ```{r}
 #| label: data
-counts <- read.csv(lz_data("1_RP4_controls", "S2", "1_S2A_dtime.csv"))
+counts <- read.csv(lz_data("figS3", "figS3_dtime.csv"))
 ```
 
 ## Configure

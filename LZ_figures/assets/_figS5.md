@@ -14,8 +14,7 @@ initial donor proportions.
 
 
 ``` r
-counts_all <- read.csv(lz_data("1_RP4_controls", "S4_fdpdce",
-                               "counts_time.csv"))
+counts_all <- read.csv(lz_data("figS5", "figS5_counts.csv"))
 ```
 
 ## Wrangle

@@ -15,7 +15,7 @@ LZW) to `output/figures/`.
   `emmeans` (Tukey unless stated), Dunnett tests where a single control
   group is referenced. Reported statistics in captions/results text are
   computed inline — never hand-typed.
-- **Microscopy panels**: `.tif` frames from `microscopy_used/` are embedded
+- **Microscopy panels**: `.tif` frames from `microscopy_raw/` are embedded
   programmatically via `magick` + `cowplot::draw_image()` (see
   `R/image_panels.R`), replacing the previous PowerPoint step.
 
@@ -33,9 +33,9 @@ environment. Package restoration script: `R/install_deps.R`.
 
 | Chapter | Manuscript item | Source data | Status |
 |---|---|---|---|
-| fig1 | Fig 1 — RP4/EcoRV lethal zygosis | `1_RP4_controls/` | stub |
-| fig2 | Fig 2 — plasmid panel transfer/defence | `2_wt_plm/` | stub |
-| fig3 | Fig 3 — RM × plasmid screen | `3_screenRM/` | stub |
-| fig4 | Fig 4 — natural isolates | `4_nat_isolates/` | stub |
-| fig5 | Fig 5 — metacommunity model | *reimplemented in R* | stub |
+| fig1 | Fig 1 — RP4/EcoRV lethal zygosis | `fig1/` | stub |
+| fig2 | Fig 2 — plasmid panel transfer/defence | `fig2/` | stub |
+| fig3 | Fig 3 — RM × plasmid screen | `fig3/` | stub |
+| fig4 | Fig 4 — natural isolates | `fig4/` | stub |
+| fig5 | Fig 5 — metacommunity model | `fig5/` | stub |
 | figS1–S11 | SI figures | various | stub |

@@ -29,8 +29,7 @@ source(here::here("R", "_setup.R"))
 
 ```{r}
 #| label: data
-fluo <- read.csv(lz_data("1_RP4_controls", "S1_fluo",
-                         "all_roi_intensities.csv"))
+fluo <- read.csv(lz_data("figS1", "figS1_roi_intensities.csv"))
 ```
 
 ## Configure
@@ -78,7 +77,7 @@ slide coordinates (EMU units); all text is editable `geom_text`.
 #| fig-width: 6.5
 #| fig-height: 4.55
 library(grid)
-pptx   <- lz_data("figs_assembly", "figs_assembly", "FigS2.pptx")
+pptx   <- lz_data("figs_assembly", "FigS2.pptx")
 srcdir <- tempfile("figS2_media")
 unzip(pptx, files = paste0("ppt/media/", c("image1.png", paste0("image", 2:9, ".tif"))),
       exdir = srcdir)

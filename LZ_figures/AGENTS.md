@@ -46,7 +46,7 @@ In RStudio: open `LZ_figures` as a project, use the Build/Render pane.
 
 Raw data stays in `../data_for_paper/` (read-only input). Figure 5 /
 figS11 read the published model sweep CSVs from
-`../data_for_paper/5_model/` (which also mirrors the reference
+`../data_for_paper/fig5/` (which also mirrors the reference
 `model.py`/`metrics.py` from EvoEpiLab/defence-diversity). The
 native-R port for new sweeps is `R/model.R`, documented and validated
 in `figures/model.qmd`.

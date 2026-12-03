@@ -29,12 +29,12 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`5_model/binary_sweep.csv` — 6,435 configurations of the metacommunity
+`fig5/fig5_binary_sweep.csv` — 6,435 configurations of the metacommunity
 model with binary defense costs.
 
 ```{r}
 #| label: data
-sweep <- read.csv(lz_data("5_model", "binary_sweep.csv"),
+sweep <- read.csv(lz_data("fig5", "fig5_binary_sweep.csv"),
                   colClasses = c(genotypes_present = "character"))
 ```
 

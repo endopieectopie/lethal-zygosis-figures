@@ -16,7 +16,7 @@
 
 
 ``` r
-counts <- read.csv(lz_data("2_wt_plm", "counts_fig2_wIncF.csv"))
+counts <- read.csv(lz_data("fig2", "fig2_counts_wIncF.csv"))
 ```
 
 ## Wrangle

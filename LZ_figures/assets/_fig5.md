@@ -25,7 +25,7 @@ in `metrics.py`.
 
 
 ``` r
-sweep <- read.csv(lz_data("5_model", "continuous_sweep.csv"),
+sweep <- read.csv(lz_data("fig5", "fig5_continuous_sweep.csv"),
                   colClasses = c(genotypes_present = "character"))
 ```
 

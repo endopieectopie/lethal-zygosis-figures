@@ -2,7 +2,7 @@
 #
 # Reference implementation: src/model.py in the model repository
 #   github.com/EvoEpiLab/defence-diversity
-# (mirrored alongside the data at data_for_paper/5_model/model.py).
+# (mirrored alongside the data at data_for_paper/fig5/fig5_model.py).
 # The model is described in the manuscript Methods section
 # "Metacommunity model": 8 communities connected by symmetric
 # migration, 3 phages with uniform impact, 3 defence systems each
