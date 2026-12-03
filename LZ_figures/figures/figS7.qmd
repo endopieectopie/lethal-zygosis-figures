@@ -14,7 +14,7 @@ if (file.exists(p)) knitr::include_graphics(p)
 > transconjugants / recipients ratio. The centre value of the boxplots
 > shows the median, boxes the first and third quartile, and whiskers
 > represent 1.5 times the interquartile range. Individual replicates
-> are shown as dots (n=4).
+> are shown as dots (n=3).
 
 ```{r}
 #| label: setup
@@ -24,12 +24,12 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`all_Frances_screened.csv` — conjugation assay counts across the
-natural isolate collection.
+`wt_strains_screened.csv.xlsx` — conjugation assay counts across the
+natural isolate collection (3 h matings, plasmids RP4 / pB10 / RIP113).
 
 ```{r}
 #| label: data
-counts <- read.csv(lz_data("4_nat_isolates", "all_Frances_screened.csv"))
+counts <- readxl::read_excel(lz_data("4_nat_isolates", "wt_strains_screened.csv.xlsx"))
 ```
 
 ## Configure
@@ -38,38 +38,16 @@ counts <- read.csv(lz_data("4_nat_isolates", "all_Frances_screened.csv"))
 #| label: wrangle
 counts <- counts |>
   mutate(
-    recipient = recode(recipient,
-                       "MGdlac "           = "none",
-                       "MGdlac pEcoRVc"    = "EcoRV",
-                       "MGdlac pEcoRVc RP4" = "EcoRV+RP4"),
-    across(c(expt, treatment, donor, plasmid, recipient, rep), factor),
-    dens_don   = CFU_don   * 10^dil_don   / 10,
+    plasmid    = factor(plasmid, levels = c("RP4", "pB10", "RIP113")),
+    recipient  = fct_relevel(factor(recipient), "MG1655", after = Inf),
     dens_rec   = CFU_rec   * 10^dil_rec   / 10,
     dens_trans = CFU_trans * 10^dil_trans / 10,
-    dens_tot   = dens_don + dens_rec,
     threshold  = factor(if_else(CFU_trans == 0, "yes", "no")),
     # detection limit where no transconjugant CFU observed
     dens_trans_lim = if_else(threshold == "yes",
                              0.5 * 10^dil_trans / drop_vol_mL / 1000,
                              dens_trans)
-  ) |>
-  # pESBL283 contaminated; B and tm8.6 excluded; A6.2/A6.5 redundant
-  filter(!plasmid %in% "pESBL283",
-         !recipient %in% c("B", "tm8.6", "A6.2", "A6.5")) |>
-  droplevels()
-
-# recipient order as in the original script
-rec_order <- c("A1.1", "A6.1", "D2.2", "D7.6", "oc1.5", "oc5.6",
-               "R1.9", "R3.1", "tm4.1", "wc5.8", "wc6.1", "MG1655")
-counts$recipient <- factor(counts$recipient, levels = rec_order)
-
-# 3 h high-concentration matings, the three focus plasmids
-counts_high <- counts |>
-  filter(time_h == 3,
-         plasmid %in% c("RP4", "pB10", "RIP113")) |>
-  droplevels()
-counts_high$plasmid <- factor(counts_high$plasmid,
-                              levels = c("RP4", "pB10", "RIP113"))
+  )
 ```
 
 ## Plot
@@ -84,10 +62,10 @@ counts_high$plasmid <- factor(counts_high$plasmid,
 #|   transconjugants / recipients ratio. The centre value of the boxplots
 #|   shows the median, boxes the first and third quartile, and whiskers
 #|   represent 1.5 times the interquartile range. Individual replicates
-#|   are shown as dots (n=4).
+#|   are shown as dots (n=3).
 ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
 
-figS7 <- ggplot(counts_high,
+figS7 <- ggplot(counts,
                 aes(recipient, dens_trans_lim / dens_rec, col = plasmid)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(aes(shape = threshold), width = 0.2, height = 0, size = 1,

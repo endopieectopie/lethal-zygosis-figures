@@ -18,8 +18,6 @@ LZW) to `output/figures/`.
 - **Microscopy panels**: `.tif` frames from `microscopy_used/` are embedded
   programmatically via `magick` + `cowplot::draw_image()` (see
   `R/image_panels.R`), replacing the previous PowerPoint step.
-- **Detection limits**: transconjugant densities are floored at
-  500 cells/µL where noted (1 colony = 1000 CFU, half-colony assumption).
 
 ## Rebuilding
 

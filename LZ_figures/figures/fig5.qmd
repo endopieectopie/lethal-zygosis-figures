@@ -61,9 +61,6 @@ sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 #| label: fig5A
 #| fig-width: 9
 #| fig-height: 3.4
-# schematic redrawn in R (no usable source file was available; the
-# manuscript version is a low-res embedded image)
-
 def_cols  <- scales::alpha(
   c(D1 = "#7f93d9", D2 = "#86b873", D3 = "#f3a35c"), 0.85)
 def_lines <- c(D1 = "#5f74bb", D2 = "#5f9650", D3 = "#d8893f")
