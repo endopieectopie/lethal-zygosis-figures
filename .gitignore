@@ -4,3 +4,4 @@ extract*/
 ~$*
 ._*
 *.Rhistory
+.DS_Store

@@ -78,7 +78,11 @@ slide coordinates (EMU units); all text is editable `geom_text`.
 #| fig-width: 6.5
 #| fig-height: 4.55
 library(grid)
-srcdir <- "C:/Users/dracm/Desktop/LZ_paper/extract/pptx/FigS2"
+pptx   <- lz_data("figs_assembly", "figs_assembly", "FigS2.pptx")
+srcdir <- tempfile("figS2_media")
+unzip(pptx, files = paste0("ppt/media/", c("image1.png", paste0("image", 2:9, ".tif"))),
+      exdir = srcdir)
+srcdir <- file.path(srcdir, "ppt", "media")
 
 # ---- microscopy frames -----------------------------------------------------
 # frame column centres drive all schematic alignment below

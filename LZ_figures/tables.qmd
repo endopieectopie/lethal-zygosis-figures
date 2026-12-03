@@ -5,9 +5,8 @@ source(here::here("R", "_setup.R"))
 library(readxl)
 library(DT)
 
-# the workbook the manuscript/SI reference; lives with the manuscript
-# files rather than in data_for_paper/
-TABLES_XLSX <- "D:/manuscript_LZ/Tables_1.xlsx"
+# the workbook the manuscript/SI reference; tracked in data_for_paper/
+TABLES_XLSX <- lz_data("Tables_1.xlsx")
 ```
 
 ```{r tables-read, include=FALSE}
