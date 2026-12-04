@@ -308,7 +308,7 @@ pC
 #|   transparency, so darker regions indicate a higher concentration of
 #|   configurations.
 fig5 <- plot_grid(
-  ggdraw() + draw_label("A", x = 0.01, y = 0.98, hjust = 0, vjust = 1,
+  ggdraw() + draw_label("A", x = 0.01, y = 0.45, hjust = 0, vjust = 1,
                         fontface = "bold", size = 9),
   pA,
   plot_grid(pB, pC, nrow = 1, labels = c("B", "C"), label_size = 9),
