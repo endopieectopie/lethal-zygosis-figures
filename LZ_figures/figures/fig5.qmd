@@ -100,16 +100,16 @@ pd <- ggplot() + coord_equal(clip = "off") +
 # equal-size rounded frames around the left and middle
 # sub-illustrations (26 x 28 each)
 pd <- pd +
-  geom_polygon(data = roundrect_df(2, 28, 18, 46), aes(x, y),
+  geom_polygon(data = roundrect_df(2, 28, 14, 47), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8) +
-  geom_polygon(data = roundrect_df(38, 64, 18, 46), aes(x, y),
+  geom_polygon(data = roundrect_df(38, 64, 14, 47), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8)
 
 # ---- left block: D1/D2/D3 -> phages ----
 bx <- c(5.6, 15, 24.4)         # square x centres
 sq <- data.frame(
   xmin = bx - 2.3, xmax = bx + 2.3,
-  ymin = 37.9, ymax = 42.1,
+  ymin = 39.0, ymax = 43.4,
   fill = names(def_cols)
 )
 pd <- pd +
@@ -119,15 +119,15 @@ pd <- pd +
                            ymin = ymin, ymax = ymax, fill = fill),
             colour = "grey40", linewidth = 0.4) +
   scale_fill_manual(values = def_cols, guide = "none") +
-  annotate("text", x = bx, y = 43.6, label = names(def_cols),
+  annotate("text", x = bx, y = 44.8, label = names(def_cols),
            colour = lbl_col, size = 2.8, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defense blocks its own
   # phage, drawn in the defense's line colour
-  geom_segment(data = data.frame(x = bx, y = 37.9, yend = 34.4),
+  geom_segment(data = data.frame(x = bx, y = 39.0, yend = 34.8),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
   geom_segment(data = data.frame(x = bx - 1.2, xend = bx + 1.2,
-                                 y = 34.4, yend = 34.4),
+                                 y = 34.8, yend = 34.8),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
 # tinted phage images below each defense square (rect keeps the
@@ -135,16 +135,16 @@ pd <- pd +
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
                                xmin = bx[i] - 4.3, xmax = bx[i] + 4.3,
-                               ymin = 23.0, ymax = 32.9,
+                               ymin = 17.0, ymax = 27.5,
                                interpolate = TRUE)
 # ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
-gy <- seq(41.3, 20.3, length.out = 8)
+gy <- seq(42.8, 17.2, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
   bits <- as.integer(strsplit(geno_rows[i], "")[[1]])
   data.frame(
     xmin = 47.2 + c(0, 5.0, 10.0), xmax = 47.2 + c(3.9, 8.9, 13.9),
-    ymin = gy[i] - 1.35, ymax = gy[i] + 1.35,
+    ymin = gy[i] - 1.55, ymax = gy[i] + 1.55,
     fill = ifelse(bits == 1, names(def_cols), NA),
     stringsAsFactors = FALSE
   )
@@ -154,7 +154,7 @@ pd <- pd +
            label = "8 possible genotypes per\ncommunity",
            colour = lbl_col, size = 2.8, lineheight = 1.15,
            fontface = "bold") +
-  annotate("text", x = 47.2 + c(1.95, 6.95, 11.95), y = 44.6,
+  annotate("text", x = 47.2 + c(1.95, 6.95, 11.95), y = 45.5,
            label = names(def_cols), colour = lbl_col, size = 2.8,
            fontface = "bold") +
   annotate("text", x = 45.6, y = gy, label = geno_rows,
@@ -165,7 +165,7 @@ pd <- pd +
   scale_fill_manual(values = def_cols, guide = "none", na.value = "white")
 
 # dashed link between middle and right blocks
-pd <- pd + annotate("segment", x = 65, xend = 71, y = 31, yend = 31,
+pd <- pd + annotate("segment", x = 65, xend = 67.5, y = 29, yend = 29,
                     colour = "grey50", linetype = "dashed",
                     linewidth = 0.7)
 
@@ -173,8 +173,8 @@ pd <- pd + annotate("segment", x = 65, xend = 71, y = 31, yend = 31,
 # nodes on a circle of radius 18: adjacent centres are ~13.8 apart,
 # so r = 8 (top) + 4.6 (others) leaves clear gaps like the original
 ang <- seq(pi / 2, pi / 2 - 2 * pi, length.out = 9)[1:8]
-nx <- 93 + 18 * cos(ang)
-ny <- 31 + 18 * sin(ang)
+nx <- 92 + 20 * cos(ang)
+ny <- 29 + 20 * sin(ang)
 
 edges <- do.call(rbind, lapply(combn(8, 2, simplify = FALSE), \(p)
                                data.frame(x = nx[p[1]], xend = nx[p[2]],
@@ -218,7 +218,7 @@ pd <- pd +
 top <- which.max(ny)
 top_bars <- data.frame(
   xmin = nx[top] + c(-5.0, -1.2, 2.6), xmax = nx[top] + c(-2.6, 1.2, 5.0),
-  ymin = ny[top] - 4.7, ymax = ny[top] - 4.7 + 7.4 * bar_h[top, ],
+  ymin = ny[top] - 3.9, ymax = ny[top] - 3.9 + 7.4 * bar_h[top, ],
   fill = names(def_cols)
 )
 pd <- pd +
@@ -228,22 +228,22 @@ pd <- pd +
   geom_rect(data = top_bars, aes(xmin = xmin, xmax = xmax, ymin = ymin,
                                  ymax = ymax, fill = fill),
             colour = "grey50", linewidth = 0.25) +
-  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 4.7,
-                                 xend = nx[top] + 6.4, yend = ny[top] - 4.7),
+  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 3.9,
+                                 xend = nx[top] + 6.4, yend = ny[top] - 3.9),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
-  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 4.7,
-                                 xend = nx[top] - 6.0, yend = ny[top] + 3.6),
+  geom_segment(data = data.frame(x = nx[top] - 6.0, y = ny[top] - 3.9,
+                                 xend = nx[top] - 6.0, yend = ny[top] + 4.2),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
   annotate("text", x = nx[top] - 7.3, y = ny[top] - 0.4, label = "cost",
            colour = "black", size = 2.8, angle = 90) +
-  annotate("text", x = nx[top] + c(-3.8, 0, 3.8), y = ny[top] - 6.3,
+  annotate("text", x = nx[top] + c(-3.8, 0, 3.8), y = ny[top] - 5.6,
            label = names(def_cols), colour = "black", size = 2.8)
 
-pd <- pd + expand_limits(x = c(0, 118), y = c(14, 66))
+pd <- pd + expand_limits(x = c(0, 118), y = c(3, 66))
 pA <- pd
 pA
 ```
@@ -312,7 +312,7 @@ fig5 <- plot_grid(
   pA,
   plot_grid(pB, pC, nrow = 1, labels = c("B", "C"), label_size = 9),
   ncol = 1,
-  rel_heights = c(0.06, 0.75, 1),
+  rel_heights = c(0.05, 0.70, 1),
   align = "v"
 ) +
   theme(plot.margin = margin(6, 6, 6, 6))
