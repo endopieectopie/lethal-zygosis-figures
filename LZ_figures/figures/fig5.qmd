@@ -61,8 +61,7 @@ sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 #| label: fig5A
 #| fig-width: 9
 #| fig-height: 3.5
-def_cols  <- scales::alpha(
-  c(D1 = "#7f93d9", D2 = "#86b873", D3 = "#f3a35c"), 0.85)
+def_cols  <- c(D1 = "#7f93d9", D2 = "#86b873", D3 = "#f3a35c")
 def_lines <- c(D1 = "#5f74bb", D2 = "#5f9650", D3 = "#d8893f")
 lbl_col   <- "black"
 net_col   <- "#bdbdbd"          # light grey network edges
@@ -101,16 +100,16 @@ pd <- ggplot() + coord_equal(clip = "off") +
 # equal-size rounded frames around the left and middle
 # sub-illustrations
 pd <- pd +
-  geom_polygon(data = roundrect_df(4, 36, 9, 46), aes(x, y),
+  geom_polygon(data = roundrect_df(3, 37, 8, 47), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8) +
-  geom_polygon(data = roundrect_df(52, 88, 9, 46), aes(x, y),
+  geom_polygon(data = roundrect_df(51, 89, 8, 47), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8)
 
 # ---- left block: D1/D2/D3 -> phages ----
 bx <- c(9.0, 20, 31.0)         # square x centres
 sq <- data.frame(
-  xmin = bx - 3.0, xmax = bx + 3.0,
-  ymin = 36.5, ymax = 42.5,
+  xmin = bx - 3.1, xmax = bx + 3.1,
+  ymin = 36.8, ymax = 43.0,
   fill = names(def_cols)
 )
 pd <- pd +
@@ -121,15 +120,15 @@ pd <- pd +
                            ymin = ymin, ymax = ymax, fill = fill),
             colour = "grey40", linewidth = 0.4) +
   scale_fill_manual(values = def_cols, guide = "none") +
-  annotate("text", x = bx, y = 44.0, label = names(def_cols),
+  annotate("text", x = bx, y = 44.8, label = names(def_cols),
            colour = lbl_col, size = 3.1, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defense blocks its own
   # phage, drawn in the defense's line colour
-  geom_segment(data = data.frame(x = bx, y = 36.5, yend = 31.5),
+  geom_segment(data = data.frame(x = bx, y = 36.8, yend = 32.0),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
   geom_segment(data = data.frame(x = bx - 1.4, xend = bx + 1.4,
-                                 y = 31.5, yend = 31.5),
+                                 y = 32.0, yend = 32.0),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
 # tinted phage images below each defense square (rect keeps the
@@ -137,11 +136,11 @@ pd <- pd +
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
                                xmin = bx[i] - 4.6, xmax = bx[i] + 4.6,
-                               ymin = 13.8, ymax = 25.1,
+                               ymin = 13.0, ymax = 24.3,
                                interpolate = TRUE)
 # ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
-gy <- seq(41.5, 14.5, length.out = 8)
+gy <- seq(40.5, 14.5, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
   bits <- as.integer(strsplit(geno_rows[i], "")[[1]])
   data.frame(
@@ -156,7 +155,7 @@ pd <- pd +
            label = "8 possible genotypes\nper community",
            colour = lbl_col, size = 3.6, lineheight = 1.1,
            fontface = "bold") +
-  annotate("text", x = 61.5 + c(2.7, 10.5, 18.3), y = 44.0,
+  annotate("text", x = 61.5 + c(2.7, 10.5, 18.3), y = 44.3,
            label = names(def_cols), colour = lbl_col, size = 3.1,
            fontface = "bold") +
   annotate("text", x = 59.0, y = gy, label = geno_rows,
