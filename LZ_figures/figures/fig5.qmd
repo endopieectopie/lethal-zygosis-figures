@@ -60,7 +60,7 @@ sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 ```{r}
 #| label: fig5A
 #| fig-width: 9
-#| fig-height: 3.4
+#| fig-height: 3.5
 def_cols  <- scales::alpha(
   c(D1 = "#7f93d9", D2 = "#86b873", D3 = "#f3a35c"), 0.85)
 def_lines <- c(D1 = "#5f74bb", D2 = "#5f9650", D3 = "#d8893f")
@@ -98,36 +98,37 @@ pd <- ggplot() + coord_equal(clip = "off") +
   theme(plot.margin = margin(4, 4, 4, 4))
 
 # equal-size rounded frames around the left and middle
-# sub-illustrations (26 x 28 each)
+# sub-illustrations
 pd <- pd +
-  geom_polygon(data = roundrect_df(4, 36, 12, 47), aes(x, y),
+  geom_polygon(data = roundrect_df(4, 36, 9, 46), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8) +
-  geom_polygon(data = roundrect_df(58, 94, 12, 47), aes(x, y),
+  geom_polygon(data = roundrect_df(52, 88, 9, 46), aes(x, y),
                fill = NA, colour = "#dbc0db", linewidth = 0.8)
 
 # ---- left block: D1/D2/D3 -> phages ----
-bx <- c(9.6, 20, 30.4)         # square x centres
+bx <- c(8.8, 20, 31.2)         # square x centres
 sq <- data.frame(
   xmin = bx - 2.6, xmax = bx + 2.6,
-  ymin = 39.0, ymax = 43.4,
+  ymin = 39.5, ymax = 43.9,
   fill = names(def_cols)
 )
 pd <- pd +
-  annotate("text", x = 15, y = 54.5, label = "Each defense system\ndefends against a single\nphage type",
-           colour = lbl_col, size = 2.8, lineheight = 1.15, fontface = "bold") +
+  annotate("text", x = 20, y = 62.5, vjust = 1,
+           label = "Each defense system defends\nagainst a single phage type",
+           colour = lbl_col, size = 3.6, lineheight = 1.1, fontface = "bold") +
   geom_rect(data = sq, aes(xmin = xmin, xmax = xmax,
                            ymin = ymin, ymax = ymax, fill = fill),
             colour = "grey40", linewidth = 0.4) +
   scale_fill_manual(values = def_cols, guide = "none") +
-  annotate("text", x = bx, y = 44.8, label = names(def_cols),
-           colour = lbl_col, size = 2.8, fontface = "bold") +
+  annotate("text", x = bx, y = 45.3, label = names(def_cols),
+           colour = lbl_col, size = 3.1, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defense blocks its own
   # phage, drawn in the defense's line colour
-  geom_segment(data = data.frame(x = bx, y = 39.0, yend = 34.8),
+  geom_segment(data = data.frame(x = bx, y = 39.5, yend = 35.3),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
   geom_segment(data = data.frame(x = bx - 1.2, xend = bx + 1.2,
-                                 y = 34.8, yend = 34.8),
+                                 y = 35.3, yend = 35.3),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
 # tinted phage images below each defense square (rect keeps the
@@ -135,46 +136,46 @@ pd <- pd +
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
                                xmin = bx[i] - 4.6, xmax = bx[i] + 4.6,
-                               ymin = 15.7, ymax = 27.0,
+                               ymin = 14.0, ymax = 25.3,
                                interpolate = TRUE)
 # ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
-gy <- seq(42.8, 17.2, length.out = 8)
+gy <- seq(42.5, 16.0, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
   bits <- as.integer(strsplit(geno_rows[i], "")[[1]])
   data.frame(
-    xmin = 65.5 + c(0, 6, 12), xmax = 65.5 + c(4.5, 10.5, 16.5),
+    xmin = 62 + c(0, 7.5, 15), xmax = 62 + c(4.5, 12, 19.5),
     ymin = gy[i] - 1.55, ymax = gy[i] + 1.55,
     fill = ifelse(bits == 1, names(def_cols), NA),
     stringsAsFactors = FALSE
   )
 }))
 pd <- pd +
-  annotate("text", x = 51, y = 58.5,
-           label = "8 possible genotypes per\ncommunity",
-           colour = lbl_col, size = 2.8, lineheight = 1.15,
+  annotate("text", x = 70, y = 62.5, vjust = 1,
+           label = "8 possible genotypes\nper community",
+           colour = lbl_col, size = 3.6, lineheight = 1.1,
            fontface = "bold") +
-  annotate("text", x = 65.5 + c(2.25, 8.25, 14.25), y = 45.5,
-           label = names(def_cols), colour = lbl_col, size = 2.8,
+  annotate("text", x = 62 + c(2.25, 9.75, 17.25), y = 44.5,
+           label = names(def_cols), colour = lbl_col, size = 3.1,
            fontface = "bold") +
-  annotate("text", x = 62.5, y = gy, label = geno_rows,
-           colour = lbl_col, size = 2.8, hjust = 1, fontface = "bold") +
+  annotate("text", x = 59.5, y = gy, label = geno_rows,
+           colour = lbl_col, size = 3.1, hjust = 1, fontface = "bold") +
   geom_rect(data = gb, aes(xmin = xmin, xmax = xmax, ymin = ymin,
                            ymax = ymax, fill = fill),
             colour = "grey45", linewidth = 0.45, na.rm = TRUE) +
   scale_fill_manual(values = def_cols, guide = "none", na.value = "white")
 
 # dashed link between middle and right blocks
-pd <- pd + annotate("segment", x = 95, xend = 114, y = 30, yend = 30,
+pd <- pd + annotate("segment", x = 89, xend = 103, y = 28, yend = 28,
                     colour = "grey50", linetype = "dashed",
                     linewidth = 0.7)
 
 # ---- right block: 8-node community network with mini bar charts ----
-# nodes on a circle of radius 18: adjacent centres are ~13.8 apart,
-# so r = 8 (top) + 4.6 (others) leaves clear gaps like the original
+# nodes on a circle of radius 19: adjacent centres are ~14.6 apart,
+# so r = 8.8 (top) + 5.1 (others) leaves clear gaps like the original
 ang <- seq(pi / 2, pi / 2 - 2 * pi, length.out = 9)[1:8]
-nx <- 141 + 20 * cos(ang)
-ny <- 30 + 20 * sin(ang)
+nx <- 130 + 19 * cos(ang)
+ny <- 28 + 19 * sin(ang)
 
 edges <- do.call(rbind, lapply(combn(8, 2, simplify = FALSE), \(p)
                                data.frame(x = nx[p[1]], xend = nx[p[2]],
@@ -198,9 +199,9 @@ bars <- do.call(rbind, lapply(seq_along(nx), \(i) {
 }))
 
 pd <- pd +
-  annotate("text", x = 93, y = 63,
-           label = "Costs of the three defense\nsystems vary among the eight\ncommunities",
-           colour = lbl_col, size = 2.8, lineheight = 1.15,
+  annotate("text", x = 130, y = 62.5, vjust = 1,
+           label = "Costs of the three defense systems\nvary among the eight communities",
+           colour = lbl_col, size = 3.6, lineheight = 1.1,
            fontface = "bold") +
   geom_segment(data = edges, aes(x = x, y = y, xend = xend, yend = yend),
                colour = net_col, linewidth = 0.35) +
@@ -239,11 +240,11 @@ pd <- pd +
                colour = "#a06a32", linewidth = 0.6,
                arrow = arrow(length = unit(0.1, "cm"))) +
   annotate("text", x = nx[top] - 7.3, y = ny[top] - 0.4, label = "cost",
-           colour = "black", size = 2.8, angle = 90) +
+           colour = "black", size = 3.0, angle = 90) +
   annotate("text", x = nx[top] + c(-3.8, 0, 3.8), y = ny[top] - 5.6,
-           label = names(def_cols), colour = "black", size = 2.8)
+           label = names(def_cols), colour = "black", size = 3.0)
 
-pd <- pd + expand_limits(x = c(0, 170), y = c(3, 64))
+pd <- pd + expand_limits(x = c(1, 159), y = c(3, 64))
 pA <- pd
 pA
 ```
@@ -312,7 +313,7 @@ fig5 <- plot_grid(
   pA,
   plot_grid(pB, pC, nrow = 1, labels = c("B", "C"), label_size = 9),
   ncol = 1,
-  rel_heights = c(0.05, 0.70, 1),
+  rel_heights = c(0.05, 0.80, 1),
   align = "v"
 ) +
   theme(plot.margin = margin(6, 6, 6, 6))
