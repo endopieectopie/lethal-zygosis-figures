@@ -95,7 +95,8 @@ phage_imgs <- lapply(
 # ---------- panel content ---------------------------------------------
 pd <- ggplot() + coord_equal(clip = "off") +
   theme_void() +
-  theme(plot.margin = margin(4, 4, 4, 4))
+  theme(plot.background = element_rect(fill = "white", colour = NA),
+        plot.margin = margin(4, 4, 4, 4))
 
 # equal-size rounded frames around the left and middle
 # sub-illustrations
@@ -106,29 +107,29 @@ pd <- pd +
                fill = NA, colour = "#dbc0db", linewidth = 0.8)
 
 # ---- left block: D1/D2/D3 -> phages ----
-bx <- c(8.8, 20, 31.2)         # square x centres
+bx <- c(9.0, 20, 31.0)         # square x centres
 sq <- data.frame(
-  xmin = bx - 2.6, xmax = bx + 2.6,
-  ymin = 39.5, ymax = 43.9,
+  xmin = bx - 3.0, xmax = bx + 3.0,
+  ymin = 36.5, ymax = 42.5,
   fill = names(def_cols)
 )
 pd <- pd +
-  annotate("text", x = 20, y = 62.5, vjust = 1,
+  annotate("text", x = 20, y = 64.0, vjust = 1,
            label = "Each defense system defends\nagainst a single phage type",
            colour = lbl_col, size = 3.6, lineheight = 1.1, fontface = "bold") +
   geom_rect(data = sq, aes(xmin = xmin, xmax = xmax,
                            ymin = ymin, ymax = ymax, fill = fill),
             colour = "grey40", linewidth = 0.4) +
   scale_fill_manual(values = def_cols, guide = "none") +
-  annotate("text", x = bx, y = 45.3, label = names(def_cols),
+  annotate("text", x = bx, y = 44.0, label = names(def_cols),
            colour = lbl_col, size = 3.1, fontface = "bold") +
   # blunt-ended (inhibition) connectors: each defense blocks its own
   # phage, drawn in the defense's line colour
-  geom_segment(data = data.frame(x = bx, y = 39.5, yend = 35.3),
+  geom_segment(data = data.frame(x = bx, y = 36.5, yend = 31.5),
                aes(x = x, y = y, xend = x, yend = yend),
                colour = def_lines, linewidth = 0.6) +
-  geom_segment(data = data.frame(x = bx - 1.2, xend = bx + 1.2,
-                                 y = 35.3, yend = 35.3),
+  geom_segment(data = data.frame(x = bx - 1.4, xend = bx + 1.4,
+                                 y = 31.5, yend = 31.5),
                aes(x = x, y = y, xend = xend, yend = yend),
                colour = def_lines, linewidth = 0.6)
 # tinted phage images below each defense square (rect keeps the
@@ -136,29 +137,29 @@ pd <- pd +
 for (i in seq_along(bx))
   pd <- pd + annotation_raster(phage_imgs[[i]],
                                xmin = bx[i] - 4.6, xmax = bx[i] + 4.6,
-                               ymin = 14.0, ymax = 25.3,
+                               ymin = 13.8, ymax = 25.1,
                                interpolate = TRUE)
 # ---- middle block: 8 genotypes x 3 defense boxes ----
 geno_rows <- c("000", "100", "010", "001", "110", "101", "011", "111")
-gy <- seq(42.5, 16.0, length.out = 8)
+gy <- seq(41.5, 14.5, length.out = 8)
 gb <- do.call(rbind, lapply(seq_along(geno_rows), \(i) {
   bits <- as.integer(strsplit(geno_rows[i], "")[[1]])
   data.frame(
-    xmin = 62 + c(0, 7.5, 15), xmax = 62 + c(4.5, 12, 19.5),
-    ymin = gy[i] - 1.55, ymax = gy[i] + 1.55,
+    xmin = 61.5 + c(0, 7.8, 15.6), xmax = 61.5 + c(5.4, 13.2, 21),
+    ymin = gy[i] - 1.8, ymax = gy[i] + 1.8,
     fill = ifelse(bits == 1, names(def_cols), NA),
     stringsAsFactors = FALSE
   )
 }))
 pd <- pd +
-  annotate("text", x = 70, y = 62.5, vjust = 1,
+  annotate("text", x = 70, y = 64.0, vjust = 1,
            label = "8 possible genotypes\nper community",
            colour = lbl_col, size = 3.6, lineheight = 1.1,
            fontface = "bold") +
-  annotate("text", x = 62 + c(2.25, 9.75, 17.25), y = 44.5,
+  annotate("text", x = 61.5 + c(2.7, 10.5, 18.3), y = 44.0,
            label = names(def_cols), colour = lbl_col, size = 3.1,
            fontface = "bold") +
-  annotate("text", x = 59.5, y = gy, label = geno_rows,
+  annotate("text", x = 59.0, y = gy, label = geno_rows,
            colour = lbl_col, size = 3.1, hjust = 1, fontface = "bold") +
   geom_rect(data = gb, aes(xmin = xmin, xmax = xmax, ymin = ymin,
                            ymax = ymax, fill = fill),
@@ -199,7 +200,7 @@ bars <- do.call(rbind, lapply(seq_along(nx), \(i) {
 }))
 
 pd <- pd +
-  annotate("text", x = 130, y = 62.5, vjust = 1,
+  annotate("text", x = 130, y = 64.0, vjust = 1,
            label = "Costs of the three defense systems\nvary among the eight communities",
            colour = lbl_col, size = 3.6, lineheight = 1.1,
            fontface = "bold") +
@@ -244,7 +245,7 @@ pd <- pd +
   annotate("text", x = nx[top] + c(-3.8, 0, 3.8), y = ny[top] - 5.6,
            label = names(def_cols), colour = "black", size = 3.0)
 
-pd <- pd + expand_limits(x = c(1, 159), y = c(3, 64))
+pd <- pd + expand_limits(x = c(1, 159), y = c(3, 66))
 pA <- pd
 pA
 ```

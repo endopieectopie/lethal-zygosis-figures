@@ -59,10 +59,11 @@ save_fig <- function(plot, name, width_in, height_in,
   save_plot(file.path(dir, paste0(name, ".pdf")),  plot,
             base_width = width_in, base_height = height_in)
   save_plot(file.path(dir, paste0(name, ".png")),  plot,
-            base_width = width_in, base_height = height_in, dpi = 300)
+            base_width = width_in, base_height = height_in, dpi = 300,
+            bg = "white")
   ggsave(file.path(dir, paste0(name, ".tiff")), plot,
          width = width_in, height = height_in,
-         dpi = 600, compression = "lzw", device = "tiff")
+         dpi = 600, compression = "lzw", device = "tiff", bg = "white")
   invisible(plot)
 }
 
