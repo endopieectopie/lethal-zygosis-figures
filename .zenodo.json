@@ -1,0 +1,16 @@
+{
+  "title": "High and variable costs of immunity against plasmids drive a sparse distribution of defence systems in bacteria - code and data",
+  "description": "Reproducible analysis code and data for all manuscript figures. The Quarto book in LZ_figures/ regenerates every figure from the raw data in data_for_paper/.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Nenninger, Anja", "affiliation": "University of St Andrews"},
+    {"name": "Kikodze, Ekaterine", "affiliation": "University of Lausanne"},
+    {"name": "Johnston, Paul", "affiliation": "University of St Andrews"},
+    {"name": "Matthews, Andrew", "affiliation": "University of St Andrews"},
+    {"name": "Pulavan, Nivethanaa", "affiliation": "University of St Andrews"},
+    {"name": "Lehtinen, Sonja", "affiliation": "University of Lausanne"},
+    {"name": "Dimitriu, Tatiana", "affiliation": "University of St Andrews"}
+  ],
+  "license": {"id": "CC-BY-4.0"},
+  "keywords": ["lethal zygosis", "restriction-modification", "conjugation", "bacterial defence systems", "plasmids", "pan-immunity"]
+}
