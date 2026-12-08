@@ -1,4 +1,4 @@
-# Figure S7 — Conjugation efficiency for 3 plasmids into the natural isolate collection {#sec-figS7}
+# Figure S7 — Pangenome neighbourhood of the defence hotspot {#sec-figS7}
 
 ```{r}
 #| label: topfig
@@ -9,12 +9,10 @@ if (file.exists(p)) knitr::include_graphics(p)
 ```
 
 > **Caption**:
-> Conjugation efficiency for 3 plasmids into the natural isolate
-> collection. Conjugation efficiency was calculated as the
-> transconjugants / recipients ratio. The centre value of the boxplots
-> shows the median, boxes the first and third quartile, and whiskers
-> represent 1.5 times the interquartile range. Individual replicates
-> are shown as dots (n=3).
+> Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
+> compared. Nodes represent panaroo gene clusters, edges represent
+> adjacency in each genome. Annotations in bold are systems detected
+> in DefenseFinder.
 
 ```{r}
 #| label: setup
@@ -24,61 +22,74 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`figS7/figS7_strains_screened.xlsx` — conjugation assay counts across the
-natural isolate collection (3 h matings, plasmids RP4 / pB10 / RIP113).
+The neighbourhood graph was produced by an external pangenome
+pipeline. Node order,
+colour class, shape and edge topology were transcribed from the source
+figure into `assets/s7_nodes.csv` / `assets/s7_edges.csv` (names
+cross-checked against `pangenome_compare/*.tsv`) and the graph is
+redrawn as a compact vertical layout.
 
 ```{r}
 #| label: data
-counts <- readxl::read_excel(lz_data("figS7", "figS7_strains_screened.xlsx"))
-```
-
-## Configure
-
-```{r}
-#| label: wrangle
-counts <- counts |>
-  mutate(
-    plasmid    = factor(plasmid, levels = c("RP4", "pB10", "RIP113")),
-    recipient  = fct_relevel(factor(recipient), "MG1655", after = Inf),
-    dens_rec   = CFU_rec   * 10^dil_rec   / 10,
-    dens_trans = CFU_trans * 10^dil_trans / 10,
-    threshold  = factor(if_else(CFU_trans == 0, "yes", "no")),
-    # detection limit where no transconjugant CFU observed
-    dens_trans_lim = if_else(threshold == "yes",
-                             0.5 * 10^dil_trans / drop_vol_mL / 1000,
-                             dens_trans)
-  )
+nodes <- read.csv(here("assets", "s7_nodes.csv"))
+edges <- read.csv(here("assets", "s7_edges.csv"))
 ```
 
 ## Plot
 
 ```{r}
 #| label: figS7-assembly
-#| fig-width: 9
-#| fig-height: 6
+#| fig-width: 5.2
+#| fig-height: 9.5
 #| fig-cap: >
-#|   Conjugation efficiency for 3 plasmids into the natural isolate
-#|   collection. Conjugation efficiency was calculated as the
-#|   transconjugants / recipients ratio. The centre value of the boxplots
-#|   shows the median, boxes the first and third quartile, and whiskers
-#|   represent 1.5 times the interquartile range. Individual replicates
-#|   are shown as dots (n=3).
-ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
+#|   Pangenome neighbourhood of the defence hotspot. R1.9 and R3.1 are
+#|   compared. Nodes represent panaroo gene clusters, edges represent
+#|   adjacency in each genome. Annotations in bold are systems detected
+#|   in DefenseFinder.
+cls_cols <- c(R19only = "#E66100", R31only = "#0072B2",
+              shared = "grey50")
 
-figS7 <- ggplot(counts,
-                aes(recipient, dens_trans_lim / dens_rec, col = plasmid)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(aes(shape = threshold), width = 0.2, height = 0, size = 1,
-              seed = SEED) +
-  facet_grid(plasmid ~ .) +
-  scale_y_log10(breaks = c(1e-6, 1e-4, 1e-2, 1)) +
-  scale_color_manual(values = ctraPalette) +
-  theme_lz_nature() +
-  theme(panel.grid.major.x = element_blank(),
-        strip.background = element_blank(),
-        legend.position = "none") +
-  guides(shape = "none") +
-  labs(x = "recipient", y = "transconjugants / recipients")
+n0 <- nodes[match(edges$from, nodes$name), ]
+n1 <- nodes[match(edges$to, nodes$name), ]
+seg <- data.frame(x0 = n0$col, y0 = n0$row,
+                  x1 = n1$col, y1 = n1$row, cls = edges$cls)
+
+ggplot(nodes, aes(col, row)) +
+  geom_segment(data = seg,
+               aes(x = x0, y = y0, xend = x1, yend = y1,
+                   colour = cls), linewidth = 1.1,
+               inherit.aes = FALSE) +
+  geom_point(aes(fill = cls, shape = shape),
+             size = 3, stroke = 0.5, colour = "grey20") +
+  # labels left of the centre line (backbone + orange R19 arm)
+  geom_text(data = ~ filter(., col <= 0),
+            aes(label = name), hjust = 1, nudge_x = -0.25,
+            size = 2.8, fontface = "italic") +
+  # labels right of the centre line (blue R31 arms)
+  geom_text(data = ~ filter(., col > 0),
+            aes(label = name), hjust = 0, nudge_x = 0.25,
+            size = 2.8, fontface = "italic") +
+  scale_y_reverse() +
+  scale_x_continuous(limits = c(-2.95, 2.95), expand = c(0, 0)) +
+  scale_fill_manual(values = cls_cols,
+                    labels = c(R19only = "R19 only",
+                               R31only = "R31 only",
+                               shared = "shared"),
+                    name = NULL) +
+  scale_colour_manual(values = cls_cols, guide = "none") +
+  scale_shape_manual(values = c(circle = 21, square = 22),
+                     labels = c(circle = "gene cluster",
+                                square = "tRNA"),
+                     name = NULL) +
+  coord_cartesian(clip = "off") +
+  theme_void(base_size = 8) +
+  theme(legend.position = "bottom",
+        legend.box = "horizontal",
+        plot.margin = margin(6, 6, 6, 6)) +
+  guides(fill = guide_legend(override.aes = list(shape = 21)),
+         shape = guide_legend(override.aes = list(fill = "grey50")))
+
+figS7 <- last_plot()
 figS7
-save_fig(figS7, "figS7", width_in = 9, height_in = 6)
+save_fig(figS7, "figS7", width_in = 5.2, height_in = 9.5)
 ```

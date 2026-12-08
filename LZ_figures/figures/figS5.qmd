@@ -1,4 +1,4 @@
-# Figure S5 — Lethal zygosis is frequency dependent {#sec-figS5}
+# Figure S5 — Conjugation efficiency for 3 plasmids into the natural isolate collection {#sec-figS5}
 
 ```{r}
 #| label: topfig
@@ -9,12 +9,12 @@ if (file.exists(p)) knitr::include_graphics(p)
 ```
 
 > **Caption**:
-> Lethal zygosis is frequency dependent. The change in proportion of
-> Rtest carrying EcoRV against Rref is shown as a function of the
-> initial proportion of RP4 donors. The centre value of the boxplots
+> Conjugation efficiency for 3 plasmids into the natural isolate
+> collection. Conjugation efficiency was calculated as the
+> transconjugants / recipients ratio. The centre value of the boxplots
 > shows the median, boxes the first and third quartile, and whiskers
 > represent 1.5 times the interquartile range. Individual replicates
-> are shown as dots (n≥6).
+> are shown as dots (n=3).
 
 ```{r}
 #| label: setup
@@ -24,47 +24,61 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`figS5/figS5_counts.csv` — competition counts across a gradient of
-initial donor proportions.
+`figS5/figS5_strains_screened.xlsx` — conjugation assay counts across the
+natural isolate collection (3 h matings, plasmids RP4 / pB10 / RIP113).
 
 ```{r}
 #| label: data
-counts_all <- read.csv(lz_data("figS5", "figS5_counts.csv"))
+counts <- readxl::read_excel(lz_data("figS5", "figS5_strains_screened.xlsx"))
 ```
 
 ## Configure
 
 ```{r}
 #| label: wrangle
-counts_all <- counts_all |>
+counts <- counts |>
   mutate(
-    across(c(treatment, donor, plasmid, recipient, rep, date), factor),
-    prop_don = factor(prop_don / 100)
+    plasmid    = factor(plasmid, levels = c("RP4", "pB10", "RIP113")),
+    recipient  = fct_relevel(factor(recipient), "MG1655", after = Inf),
+    dens_rec   = CFU_rec   * 10^dil_rec   / 10,
+    dens_trans = CFU_trans * 10^dil_trans / 10,
+    threshold  = factor(if_else(CFU_trans == 0, "yes", "no")),
+    # detection limit where no transconjugant CFU observed
+    dens_trans_lim = if_else(threshold == "yes",
+                             0.5 * 10^dil_trans / drop_vol_mL / 1000,
+                             dens_trans)
   )
-
-counts_fd <- counts_all |> filter(treatment != "")
 ```
 
 ## Plot
 
 ```{r}
 #| label: figS5-assembly
-#| fig-width: 8
-#| fig-height: 5
+#| fig-width: 9
+#| fig-height: 6
 #| fig-cap: >
-#|   Lethal zygosis is frequency dependent. The change in proportion of
-#|   Rtest carrying EcoRV against Rref is shown as a function of the
-#|   initial proportion of RP4 donors. The centre value of the boxplots
+#|   Conjugation efficiency for 3 plasmids into the natural isolate
+#|   collection. Conjugation efficiency was calculated as the
+#|   transconjugants / recipients ratio. The centre value of the boxplots
 #|   shows the median, boxes the first and third quartile, and whiskers
 #|   represent 1.5 times the interquartile range. Individual replicates
-#|   are shown as dots (n≥6).
-figS5 <- ggplot(counts_fd,
-                aes(prop_don, prop_rec_w - prop_rec_w_t0)) +
+#|   are shown as dots (n=3).
+ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
+
+figS5 <- ggplot(counts,
+                aes(recipient, dens_trans_lim / dens_rec, col = plasmid)) +
   geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
+  geom_jitter(aes(shape = threshold), width = 0.2, height = 0, size = 1,
+              seed = SEED) +
+  facet_grid(plasmid ~ .) +
+  scale_y_log10(breaks = c(1e-6, 1e-4, 1e-2, 1)) +
+  scale_color_manual(values = ctraPalette) +
   theme_lz_nature() +
-  labs(x = "initial proportion of donors",
-       y = "change in proportion RM recipient")
+  theme(panel.grid.major.x = element_blank(),
+        strip.background = element_blank(),
+        legend.position = "none") +
+  guides(shape = "none") +
+  labs(x = "recipient", y = "transconjugants / recipients")
 figS5
-save_fig(figS5, "figS5", width_in = 8, height_in = 5)
+save_fig(figS5, "figS5", width_in = 9, height_in = 6)
 ```

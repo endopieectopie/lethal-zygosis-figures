@@ -61,12 +61,12 @@ donor_glyph <- function(x, y, w = 280, h = 190) {
   )
 }
 
-# the competition-assay schematic shared by fig1 panel A and the figS10
+# the competition-assay schematic shared by fig1 panel A and the figS8
 # header: donor +/- RP4 + Rref + Rtest (50/25/25) -> 3h agar mating.
 # 2388x447 px canvas; brace and flask are cropped rasters (art only).
 schem_lz_assay <- function() {
-  brace <- image_read(here("assets", "s10_braceA.png"))
-  flask <- image_read(here("assets", "s10_flaskA.png"))
+  brace <- image_read(here("assets", "s8_braceA.png"))
+  flask <- image_read(here("assets", "s8_flaskA.png"))
   ggplot() +
     donor_glyph(77, 47) +
     rr(748, 47, 280, 190, fill = "#8B0000", col = navy_schem, lw = 2.5) +

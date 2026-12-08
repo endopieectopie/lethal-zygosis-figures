@@ -1,7 +1,7 @@
 .libPaths(c("~/AppData/Local/R/win-library/4.6", .libPaths()))
 setwd(here::here())
-# Build assets/s9_pangenome.png — two-row version of the pangenome
-# neighbourhood graph (source: assets/s8_pangenome.png, 2672x1048).
+# Build assets/s7_pangenome.png — two-row version of the pangenome
+# neighbourhood graph (source: assets/s6_pangenome.png, 2672x1048).
 # Splitting the linear graph into two stacked rows ~1.5x enlarges
 # the apparent text vs a single full-width row.
 # Cut at x=1660: the column crosses ONLY the two horizontal edges
@@ -12,7 +12,7 @@ setwd(here::here())
 # on the next row".
 library(magick)
 
-src   <- image_read("assets/s8_pangenome.png")   # 2672 x 1048
+src   <- image_read("assets/s6_pangenome.png")   # 2672 x 1048
 cut   <- 1660
 # tight vertical bounds per row (content measured by pixel scan,
 # ~35px margin each side); legend band excluded and re-placed below
@@ -38,5 +38,5 @@ comp <- image_blank(W, H, color = "white") |>
   image_composite(right, offset = sprintf("+0+%d", hl + gap)) |>
   image_composite(leg,   offset = sprintf("+%d+%d",
                   (W - image_info(leg)$width) %/% 2, hl + hr + 2 * gap))
-image_write(comp, "assets/s9_pangenome.png")
+image_write(comp, "assets/s7_pangenome.png")
 print(image_info(comp))

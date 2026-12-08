@@ -1,6 +1,6 @@
 .libPaths(c("~/AppData/Local/R/win-library/4.6", .libPaths()))
 library(magick)
-img <- image_read("extract/pptx/FigS10/fs10_hi.png")  # 2732x1689
+img <- image_read("extract/pptx/FigS8/fs8_hi.png")  # 2732x1689
 # schematic strip ~ top 22% ; two headers side by side
 # find dark-pixel bounding rows in top third
 raw <- image_data(img, "RGB")

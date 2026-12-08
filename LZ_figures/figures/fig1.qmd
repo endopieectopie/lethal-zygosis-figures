@@ -112,7 +112,7 @@ TukeyHSD(aov(lm_C))
 ### A — experimental design
 
 Schematic rebuilt natively (`schem_lz_assay()` in
-`R/schematic_helpers.R`, shared with figS10's header — replaces the
+`R/schematic_helpers.R`, shared with figS8's header — replaces the
 baked `assets/Competitive lethal zygosis assays.png`).
 
 ```{r}

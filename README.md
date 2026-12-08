@@ -27,7 +27,7 @@ LZ_figures/            the Quarto book (source of truth)
   _quarto.yml          book config — chapter list, theme, freeze
   index.qmd            landing page
   figures/             one .qmd chapter per figure:
-                       fig1–fig5, figS1–figS11, model
+                       fig1–fig5, figS1–figS9, model
   tables.qmd           tables chapter
   session.qmd          sessionInfo / reproducibility chapter
   R/                   shared helpers:
@@ -47,7 +47,7 @@ LZ_figures/            the Quarto book (source of truth)
 data_for_paper/        raw input data + original standalone analysis
                        scripts, grouped by experiment:
                        fig1, fig2, fig3, fig4, fig5,
-                       figS1–figS8, figS10
+                       figS1–figS9
 ```
 
 ## Build it
@@ -70,6 +70,6 @@ data changed are re-rendered.
 
 `data_for_paper/` is the read-only raw input (plate-reader, microscopy
 ROI, conjugation counts, genomic and model-sweep outputs). Figure 5 and
-figS11 consume the published model sweep CSVs in `fig5/`; `R/model.R`
+figS9 consume the published model sweep CSVs in `fig5/`; `R/model.R`
 is a validated native-R port of the reference `model.py` for new sweeps.
 Detection-limit floor: 500 cells/uL on transconjugant densities.

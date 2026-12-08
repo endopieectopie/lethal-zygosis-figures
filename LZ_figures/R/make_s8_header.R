@@ -1,6 +1,6 @@
 .libPaths(c("~/AppData/Local/R/win-library/4.6", .libPaths()))
 setwd(here::here())
-# Build assets/s10_headA.png + s10_headB.png — per-panel protocol
+# Build assets/s8_headA.png + s8_headB.png — per-panel protocol
 # schematics for Fig S10. Each PNG is a canvas matching its panel
 # cell's aspect so draw_image fills the cell; the schematic is scaled
 # so rendered text height matches across the two schematics.
@@ -34,7 +34,7 @@ paste_c <- function(img, W, H) {
     image_composite(img,
                     offset = sprintf("+%d+%d", (W - w) %/% 2, (H - h) %/% 2))
 }
-image_write(paste_c(A, WA, H), "assets/s10_headA.png")
-image_write(paste_c(B, WB, H), "assets/s10_headB.png")
+image_write(paste_c(A, WA, H), "assets/s8_headA.png")
+image_write(paste_c(B, WB, H), "assets/s8_headB.png")
 cat("A:", WA, "x", H, " B content width:",
     image_info(B)$width, "of", WB, "\n")

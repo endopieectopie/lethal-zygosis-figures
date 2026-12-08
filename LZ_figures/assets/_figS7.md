@@ -1,92 +1,85 @@
-# Figure S7 — Conjugation efficiency for 3 plasmids into the natural isolate collection {#sec-figS7}
+# Figure S7 — Pangenome neighbourhood of the defence hotspot {#sec-figS7}
 
-> **Working caption** (revise with SI draft): Transconjugant/recipient
-> (T/R) ratio for RP4, pB10 and RIP113 donors conjugated into each
-> natural isolate recipient (3 h, high-concentration mating). Detection-
-> limit floor applied where no transconjugant colonies were observed
-> (triangles). Boxplot centre = median, boxes = Q1–Q3, whiskers =
-> 1.5×IQR, dots = replicates.
+> **Working caption** (revise with SI draft): Pangenome neighbourhood of
+> the defence hotspot in the R1.9 and R3.1 genomes. Nodes are pangenome
+> gene clusters in genomic order; edges connect adjacent clusters in each
+> genome. Orange = R1.9-only clusters, blue = R3.1-only, grey = shared;
+> square = tRNA.
 
 
 
 ## Data
 
-`all_Frances_screened.csv` — conjugation assay counts across the
-natural isolate collection.
+The neighbourhood graph was produced by an external pangenome pipeline
+(no underlying adjacency table in `data_for_paper/`). Node order,
+colour class, shape and edge topology were transcribed from the source
+figure into `assets/s7_nodes.csv` / `assets/s7_edges.csv` (names
+cross-checked against `pangenome_compare/*.tsv`) and the graph is
+redrawn as a compact vertical layout.
 
 
 ``` r
-counts <- read.csv(lz_data("figS7", "figS7_strains_screened.xlsx"))
-```
-
-## Wrangle
-
-
-``` r
-counts <- counts |>
-  mutate(
-    recipient = recode(recipient,
-                       "MGdlac "           = "none",
-                       "MGdlac pEcoRVc"    = "EcoRV",
-                       "MGdlac pEcoRVc RP4" = "EcoRV+RP4"),
-    across(c(expt, treatment, donor, plasmid, recipient, rep), factor),
-    dens_don   = CFU_don   * 10^dil_don   / 10,
-    dens_rec   = CFU_rec   * 10^dil_rec   / 10,
-    dens_trans = CFU_trans * 10^dil_trans / 10,
-    dens_tot   = dens_don + dens_rec,
-    threshold  = factor(if_else(CFU_trans == 0, "yes", "no")),
-    # detection limit where no transconjugant CFU observed
-    dens_trans_lim = if_else(threshold == "yes",
-                             0.5 * 10^dil_trans / drop_vol_mL / 1000,
-                             dens_trans)
-  ) |>
-  # pESBL283 contaminated; B and tm8.6 excluded; A6.2/A6.5 redundant
-  filter(!plasmid %in% "pESBL283",
-         !recipient %in% c("B", "tm8.6", "A6.2", "A6.5")) |>
-  droplevels()
-
-# recipient order as in the original script
-rec_order <- c("A1.1", "A6.1", "D2.2", "D7.6", "oc1.5", "oc5.6",
-               "R1.9", "R3.1", "tm4.1", "wc5.8", "wc6.1", "MG1655")
-counts$recipient <- factor(counts$recipient, levels = rec_order)
-
-# 3 h high-concentration matings, the three focus plasmids
-counts_high <- counts |>
-  filter(time_h == 3,
-         plasmid %in% c("RP4", "pB10", "RIP113")) |>
-  droplevels()
-counts_high$plasmid <- factor(counts_high$plasmid,
-                              levels = c("RP4", "pB10", "RIP113"))
+nodes <- read.csv(here("assets", "s7_nodes.csv"))
+edges <- read.csv(here("assets", "s7_edges.csv"))
 ```
 
 ## Panel
 
 
 ``` r
-ctraPalette <- c(RP4 = "#E69F00", pB10 = "#56B4E9", RIP113 = "#009E73")
+cls_cols <- c(R19only = "#E66100", R31only = "#0072B2",
+              shared = "grey50")
 
-figS7 <- ggplot(counts_high,
-                aes(recipient, dens_trans_lim / dens_rec, col = plasmid)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(aes(shape = threshold), width = 0.2, height = 0, size = 1,
-              seed = SEED) +
-  facet_grid(plasmid ~ .) +
-  scale_y_log10(breaks = c(1e-6, 1e-4, 1e-2, 1)) +
-  scale_color_manual(values = ctraPalette) +
-  theme_lz() +
-  theme(panel.grid.major.x = element_blank(),
-        legend.position = "none") +
-  guides(shape = "none") +
-  labs(x = "recipient", y = "T/R ratio")
-```
+n0 <- nodes[match(edges$from, nodes$name), ]
+n1 <- nodes[match(edges$to, nodes$name), ]
+seg <- data.frame(x0 = n0$col, y0 = n0$row,
+                  x1 = n1$col, y1 = n1$row, cls = edges$cls)
 
-```
-## Warning in geom_jitter(aes(shape = threshold), width = 0.2, height = 0, :
-## Ignoring unknown parameters: `seed`
-```
-
-``` r
-figS7
+ggplot(nodes, aes(col, row)) +
+  geom_segment(data = seg,
+               aes(x = x0, y = y0, xend = x1, yend = y1,
+                   colour = cls), linewidth = 1.1,
+               inherit.aes = FALSE) +
+  geom_point(aes(fill = cls, shape = shape),
+             size = 3, stroke = 0.5, colour = "grey20") +
+  # labels left of the centre line (backbone + orange R19 arm)
+  geom_text(data = ~ filter(., col <= 0),
+            aes(label = name), hjust = 1, nudge_x = -0.25,
+            size = 2.8, fontface = "italic") +
+  # labels right of the centre line (blue R31 arms)
+  geom_text(data = ~ filter(., col > 0),
+            aes(label = name), hjust = 0, nudge_x = 0.25,
+            size = 2.8, fontface = "italic") +
+  scale_y_reverse() +
+  scale_x_continuous(limits = c(-2.95, 2.95), expand = c(0, 0)) +
+  scale_fill_manual(values = cls_cols,
+                    labels = c(R19only = "R19 only",
+                               R31only = "R31 only",
+                               shared = "shared"),
+                    name = NULL) +
+  scale_colour_manual(values = cls_cols, guide = "none") +
+  scale_shape_manual(values = c(circle = 21, square = 22),
+                     labels = c(circle = "gene cluster",
+                                square = "tRNA"),
+                     name = NULL) +
+  coord_cartesian(clip = "off") +
+  theme_void(base_size = 10) +
+  theme(legend.position = "bottom",
+        legend.box = "horizontal",
+        plot.margin = margin(6, 6, 6, 6)) +
+  guides(fill = guide_legend(override.aes = list(shape = 21)),
+         shape = guide_legend(override.aes = list(fill = "grey50")))
 ```
 
 ![plot of chunk figS7-assembly](C:/Users/dracm/Desktop/LZ_paper/LZ_figures/output/figures/knitr/figS7-assembly-1.png)
+
+``` r
+figS7 <- last_plot()
+figS7
+```
+
+![plot of chunk figS7-assembly](C:/Users/dracm/Desktop/LZ_paper/LZ_figures/output/figures/knitr/figS7-assembly-2.png)
+
+``` r
+save_fig(figS7, "figS7", width_in = 5.2, height_in = 9.5)
+```

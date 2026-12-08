@@ -1,6 +1,6 @@
 .libPaths(c("~/AppData/Local/R/win-library/4.6", .libPaths()))
 setwd(here::here())
-# Build assets/s8_grid.png — composite for Fig S8A microscopy.
+# Build assets/s6_grid.png — composite for Fig S6A microscopy.
 # Layout follows data_for_paper/figs_assembly/FigS8.pptx:
 #   rows GFP / PI / merge; cols -RP4 R1.9 | -RP4 R3.1 | +RP4 R1.9 | +RP4 R3.1
 # Column x-positions match the facet panels of the PI-intensity plot in
@@ -10,7 +10,7 @@ setwd(here::here())
 #   row-label strip (panel B carries an equal right plot.margin).
 library(magick)
 srcdir <- "C:/Users/dracm/Desktop/LZ_paper/extract/pptx/FigS8"
-cells  <- "assets/s8_cells"
+cells  <- "assets/s6_cells"
 dir.create(cells, showWarnings = FALSE, recursive = TRUE)
 
 W     <- 3200
@@ -50,6 +50,6 @@ for (r in 0:2)
       offset = sprintf("+%d+%d", xs[[cl]][1], m_top + r * (cw + gut)))
 
 # Labels are deliberately NOT baked in: the bottom strip and right margin
-# stay blank so figS8.qmd can overlay them as editable cowplot text.
-image_write(comp, "assets/s8_grid.png")
+# stay blank so figS6.qmd can overlay them as editable cowplot text.
+image_write(comp, "assets/s6_grid.png")
 print(image_info(comp))

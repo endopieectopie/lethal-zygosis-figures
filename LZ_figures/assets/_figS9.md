@@ -1,85 +1,68 @@
-# Figure S9 — Pangenome neighbourhood of the defence hotspot {#sec-figS9}
+# Figure S9 — Binary-cost model: cost variability vs coexistence {#sec-figS9}
 
-> **Working caption** (revise with SI draft): Pangenome neighbourhood of
-> the defence hotspot in the R1.9 and R3.1 genomes. Nodes are pangenome
-> gene clusters in genomic order; edges connect adjacent clusters in each
-> genome. Orange = R1.9-only clusters, blue = R3.1-only, grey = shared;
-> square = tRNA.
+> **Working caption** (revise with SI draft): In the binary-cost model,
+> greater variability of defense costs among communities supports more
+> coexisting genotypes. (A) Number of distinct defence-cost profiles
+> across the eight communities vs number of genotypes at equilibrium.
+> (B) Mean pairwise Euclidean distance between community cost profiles
+> vs number of genotypes at equilibrium. Each point is one of 6,435
+> model configurations (defence costs drawn from {0.15, 0.25} — below
+> and above the phage-mortality threshold).
 
 
 
 ## Data
 
-The neighbourhood graph was produced by an external pangenome pipeline
-(no underlying adjacency table in `data_for_paper/`). Node order,
-colour class, shape and edge topology were transcribed from the source
-figure into `assets/s9_nodes.csv` / `assets/s9_edges.csv` (names
-cross-checked against `pangenome_compare/*.tsv`) and the graph is
-redrawn as a compact vertical layout.
+`5_model/binary_sweep.csv` — 6,435 configurations of the metacommunity
+model with binary defence costs.
 
 
 ``` r
-nodes <- read.csv(here("assets", "s9_nodes.csv"))
-edges <- read.csv(here("assets", "s9_edges.csv"))
+sweep <- read.csv(lz_data("fig5", "fig5_binary_sweep.csv"),
+                  colClasses = c(genotypes_present = "character"))
+```
+
+## Wrangle
+
+
+``` r
+sweep <- add_model_metrics(sweep)   # R/model_metrics.R — ports metrics.py
 ```
 
 ## Panel
 
 
 ``` r
-cls_cols <- c(R19only = "#E66100", R31only = "#0072B2",
-              shared = "grey50")
+# y jitter +-0.20, xlim as in plot_genotype_vs_euc.py (binary mode)
+pA <- ggplot(sweep, aes(n_profiles, num_genotypes_equilibrium)) +
+  geom_point(shape = 21, size = 1.8, stroke = 0.3,
+             colour = "white", fill = "#1f77b4", alpha = 0.9,
+             position = position_jitter(width = 0.2, height = 0.4,
+                                        seed = 0)) +
+  scale_x_continuous(breaks = 1:8) +
+  scale_y_continuous(breaks = 1:8) +
+  labs(x = "Number of distinct cost profiles",
+       y = "Number of genotypes at equilibrium") +
+  theme_lz()
 
-n0 <- nodes[match(edges$from, nodes$name), ]
-n1 <- nodes[match(edges$to, nodes$name), ]
-seg <- data.frame(x0 = n0$col, y0 = n0$row,
-                  x1 = n1$col, y1 = n1$row, cls = edges$cls)
+pB <- ggplot(sweep, aes(euc, num_genotypes_equilibrium)) +
+  geom_point(shape = 21, size = 1.8, stroke = 0.3,
+             colour = "white", fill = "#1f77b4", alpha = 0.9,
+             position = position_jitter(width = 0, height = 0.4,
+                                        seed = 0)) +
+  scale_y_continuous(breaks = 1:8) +
+  coord_cartesian(xlim = c(-0.015, 0.18)) +
+  labs(x = "Variability in costs between communities",
+       y = "Number of genotypes at equilibrium") +
+  theme_lz()
 
-ggplot(nodes, aes(col, row)) +
-  geom_segment(data = seg,
-               aes(x = x0, y = y0, xend = x1, yend = y1,
-                   colour = cls), linewidth = 1.1,
-               inherit.aes = FALSE) +
-  geom_point(aes(fill = cls, shape = shape),
-             size = 3, stroke = 0.5, colour = "grey20") +
-  # labels left of the centre line (backbone + orange R19 arm)
-  geom_text(data = ~ filter(., col <= 0),
-            aes(label = name), hjust = 1, nudge_x = -0.25,
-            size = 2.8, fontface = "italic") +
-  # labels right of the centre line (blue R31 arms)
-  geom_text(data = ~ filter(., col > 0),
-            aes(label = name), hjust = 0, nudge_x = 0.25,
-            size = 2.8, fontface = "italic") +
-  scale_y_reverse() +
-  scale_x_continuous(limits = c(-2.95, 2.95), expand = c(0, 0)) +
-  scale_fill_manual(values = cls_cols,
-                    labels = c(R19only = "R19 only",
-                               R31only = "R31 only",
-                               shared = "shared"),
-                    name = NULL) +
-  scale_colour_manual(values = cls_cols, guide = "none") +
-  scale_shape_manual(values = c(circle = 21, square = 22),
-                     labels = c(circle = "gene cluster",
-                                square = "tRNA"),
-                     name = NULL) +
-  coord_cartesian(clip = "off") +
-  theme_void(base_size = 10) +
-  theme(legend.position = "bottom",
-        legend.box = "horizontal",
-        plot.margin = margin(6, 6, 6, 6)) +
-  guides(fill = guide_legend(override.aes = list(shape = 21)),
-         shape = guide_legend(override.aes = list(fill = "grey50")))
+figS9 <- plot_grid(pA, pB, nrow = 1, labels = c("A", "B"),
+                    label_size = 14)
+figS9
 ```
 
 ![plot of chunk figS9-assembly](C:/Users/dracm/Desktop/LZ_paper/LZ_figures/output/figures/knitr/figS9-assembly-1.png)
 
 ``` r
-figS9 <- last_plot()
-figS9
-```
-
-![plot of chunk figS9-assembly](C:/Users/dracm/Desktop/LZ_paper/LZ_figures/output/figures/knitr/figS9-assembly-2.png)
-
-``` r
-save_fig(figS9, "figS9", width_in = 5.2, height_in = 9.5)
+save_fig(figS9, "figS9", width_in = 9, height_in = 4.5)
 ```

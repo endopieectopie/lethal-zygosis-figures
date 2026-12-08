@@ -24,10 +24,10 @@ figS2_stain_lab/    figS2A PI-stain cells (lab EcoRV +/- RP4)
                     (= deleted dirs stain_t3_lab; s1/s2_cells were sliced
                     from composites rendered from these)
 
-figS8_stain_Frances/ figS8 PI-stain cells (natural isolates R1.3/R1.9)
+figS6_stain_Frances/ figS6 PI-stain cells (natural isolates R1.3/R1.9)
   T3/RGO            channel splits, odd SubVolumes 001,003,005,007
                     (= deleted dir stain_t3_Frances; frames also embedded
-                    downscaled in figs_assembly/FigS8.pptx)
+                    downscaled in figs_assembly/FigS6.pptx)
 
 Notes
 - Magenta-green (MGO) variants exist only for the WT acquisition; the

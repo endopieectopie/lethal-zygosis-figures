@@ -1,4 +1,4 @@
-# Figure S6 — RP4 plasmid does not cause lethal zygosis in liquid conditions {#sec-figS6}
+# Figure S6 — RP4 effect on cell death in natural isolates {#sec-figS6}
 
 ```{r}
 #| label: topfig
@@ -9,20 +9,11 @@ if (file.exists(p)) knitr::include_graphics(p)
 ```
 
 > **Caption**:
-> RP4 plasmid does not cause lethal zygosis in liquid conditions. A
-> shows the change in proportion of Rtest (with or without EcoRV)
-> against Rref in the presence of donors with or without RP4. In B,
-> the corresponding ratio of transconjugants to recipients is shown.
-> Total transconjugant and recipient values (T = Tref + Ttest, R =
-> Rref + Rtest) were used here to show that transfer efficiency is
-> strongly reduced compared to agar conditions, as EcoRV recipients
-> showed no transconjugants in this experiment. The centre value of
-> the boxplots shows the median, boxes the first and third quartile,
-> and whiskers represent 1.5 times the interquartile range. Individual
-> replicates are shown as dots (n≥6). RP4 had no significant effect on
-> Rtest proportion (change in proportion ~ plasmid * recipient,
-> recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
-> p=0.086).
+> RP4 effect on cell death in natural isolates. Confocal microscopy
+> images are shown of GFP-marked recipients (green fluorescence) after
+> propidium iodide (PI) staining (red fluorescence) depending on RP4
+> presence in donors and recipient identity, at 3h. Graphs show the
+> intensity of PI fluorescence from 0 to 5h.
 
 ```{r}
 #| label: setup
@@ -32,83 +23,90 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
-`figS6/figS6_RP4.csv` — competition counts for liquid-medium
-pairings.
-
 ```{r}
 #| label: data
-df <- read.csv(lz_data("figS6", "figS6_RP4.csv"))
+fluo <- read.csv(lz_data("figS6", "figS6_roi_intensities.csv"))
 ```
 
 ## Configure
 
 ```{r}
 #| label: wrangle
-df <- df |>
-  mutate(
-    recipient_RM = recode(recipient_RM,
-                          `MGdlac pEcoRVa` = "EcoRV",
-                          `MGdlac `        = "none"),
-    treatment = recode(treatment, `shaking` = "liquid"),
-    across(c(expt, treatment, plasmid, recipient_RM), factor),
-    change_rec = freq_white - freq_white_t0,
-    dens_trans_lim = if_else(dens_trans == 0, 50, dens_trans)
-  )
-
-df$recipient_RM <- factor(df$recipient_RM, levels = c("none", "EcoRV"))
-
-df_liquid <- df |> filter(treatment == "liquid")
-```
-
-## Statistics
-
-```{r}
-#| label: stats
-lm1 <- lm(change_rec ~ recipient_RM * plasmid, data = df)
-summary(aov(lm1))
+fluo <- fluo |>
+  filter(!Recipient %in% c("EcoRVg", "Dlacg")) |>
+  mutate(across(c(timepoint, treatment, replicate, pair, Donor,
+                  Recipient), factor)) |>
+  droplevels() |>
+  mutate(facet = interaction(Donor, Recipient, sep = " ",
+                             lex.order = TRUE))
 ```
 
 ## Plots
 
+### A — confocal microscopy, GFP / PI / merge
+
+The 12 frames (2048×2048) were taken from the supplied figure assembly
+(`figs_assembly/FigS8.pptx`), downscaled into `assets/s6_cells/` and
+composited (label-free) into `assets/s6_grid.png` by
+`R/make_s6_grid.R` — rows GFP / PI / merge; columns −RP4 R1.9,
+−RP4 R3.1, +RP4 R1.9, +RP4 R3.1. Labels are drawn as editable text.
+
+```{r}
+#| label: figS6A-images
+#| fig-width: 7
+#| fig-height: 4.46
+# s6_grid.png is 3200x2040 (aspect 1.5686); the chunk is sized to the same
+# aspect so the image fills the panel exactly and draw_text coordinates map
+# 1:1 to pixel fractions. Labels are editable text, not baked pixels.
+# cells shifted left 1.5% inside s6_grid.png so columns sit over panel B's
+# facets; labels use the matching canvas fractions
+col_x <- c(0.1781, 0.3788, 0.5798, 0.7808)   # column centres
+row_y <- c(0.8353, 0.5196, 0.2039)           # GFP / PI / merge centres
+pA <- ggdraw() +
+  draw_image(here("assets", "s6_grid.png")) +
+  draw_text(c("GFP", "PI", "merge"), x = 0.068, y = row_y,
+            size = 8, fontface = "bold", hjust = 1) +
+  draw_text(c("-RP4 R1.9", "-RP4 R3.1", "+RP4 R1.9", "+RP4 R3.1"),
+            x = col_x, y = 0.028, size = 8, fontface = "bold")
+pA
+```
+
+### B — PI fluorescence intensity over time
+
+```{r}
+#| label: figS6B
+#| fig-width: 6.5
+#| fig-height: 2.5
+pB <- ggplot(fluo, aes(as.factor(Time.point), red_mean)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, height = 0, size = 0.5, col = "gray40") +
+  facet_wrap(~ facet, nrow = 1) +
+  theme_lz_nature() +
+  theme(panel.grid.major.x = element_blank(),
+        strip.text = element_blank(),
+        strip.background = element_blank(),
+        plot.margin = margin(5.5, 55, 5.5, 10)) +
+  labs(x = "time (h)", y = "PI fluorescence intensity")
+pB
+```
+
+## Assembly
+
 ```{r}
 #| label: figS6-assembly
-#| fig-width: 7.5
-#| fig-height: 4.5
+#| fig-width: 7
+#| fig-height: 7.5
 #| fig-cap: >
-#|   RP4 plasmid does not cause lethal zygosis in liquid conditions. A
-#|   shows the change in proportion of Rtest (with or without EcoRV)
-#|   against Rref in the presence of donors with or without RP4. In B,
-#|   the corresponding ratio of transconjugants to recipients is shown.
-#|   Total transconjugant and recipient values (T = Tref + Ttest, R =
-#|   Rref + Rtest) were used here to show that transfer efficiency is
-#|   strongly reduced compared to agar conditions, as EcoRV recipients
-#|   showed no transconjugants in this experiment. The centre value of
-#|   the boxplots shows the median, boxes the first and third quartile,
-#|   and whiskers represent 1.5 times the interquartile range. Individual
-#|   replicates are shown as dots (n≥6). RP4 had no significant effect on
-#|   Rtest proportion (change in proportion ~ plasmid * recipient,
-#|   recipient effect F1,16 = 8.6, p=0.01, plasmid effect F1,16= 3.6,
-#|   p=0.086).
-pA <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
-  facet_grid(~ plasmid) +
-  theme_lz_nature() +
-  theme(strip.background = element_blank()) +
-  labs(x = "RM in test recipient", y = "change in Rtest proportion")
-
-pB <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
-  geom_boxplot(outlier.shape = NA) +
-  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
-  facet_grid(~ plasmid) +
-  scale_y_log10() +
-  theme_lz_nature() +
-  theme(strip.background = element_blank()) +
-  labs(x = "RM in test recipient", y = "transconjugants / recipients")
-
-figS6 <- plot_grid(pA, pB, nrow = 2, rel_heights = c(1, 1),
-                   align = "v", axis = "l", labels = c("A", "B"),
-                   label_size = 9)
+#|   RP4 effect on cell death in natural isolates. Confocal microscopy
+#|   images are shown of GFP-marked recipients (green fluorescence) after
+#|   propidium iodide (PI) staining (red fluorescence) depending on RP4
+#|   presence in donors and recipient identity, at 3h. Graphs show the
+#|   intensity of PI fluorescence from 0 to 5h.
+figS6 <- plot_grid(pA, pB, ncol = 1, rel_heights = c(1.7, 1),
+                   labels = c("A", "B"), label_size = 9)
 figS6
-save_fig(figS6, "figS6", width_in = 7.5, height_in = 4.5)
+save_fig(figS6, "figS6", width_in = 7, height_in = 7.5)
+# per-panel exports (NatRev: each panel as a separate file)
+save_fig(pA, "figS6_A", width_in = 7, height_in = 4.46)
+save_fig(pB, "figS6_B", width_in = 6.5, height_in = 2.5)
 ```

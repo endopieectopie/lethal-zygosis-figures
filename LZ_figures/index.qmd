@@ -38,4 +38,4 @@ environment. Package restoration script: `R/install_deps.R`.
 | fig3 | Fig 3 — RM × plasmid screen | `fig3/` | stub |
 | fig4 | Fig 4 — natural isolates | `fig4/` | stub |
 | fig5 | Fig 5 — metacommunity model | `fig5/` | stub |
-| figS1–S11 | SI figures | various | stub |
+| figS1–S9 | SI figures | various | stub |

@@ -1,4 +1,4 @@
-# Figure S4 — Effect of RP4 carriage in recipients on lethal zygosis {#sec-figS4}
+# Figure S4 — Additional controls and baseline exploration of lethal zygosis in RP4 {#sec-figS4}
 
 ```{r}
 #| label: topfig
@@ -9,16 +9,30 @@ if (file.exists(p)) knitr::include_graphics(p)
 ```
 
 > **Caption**:
-> Effect of RP4 carriage in recipients on lethal zygosis. The change
-> of frequency of Rtest recipients against Rref recipients is shown
-> after 3h mixing with a donor with either no plasmid or RP4v2 (a
+> Additional controls and baseline exploration of lethal zygosis in
+> RP4. (A) Effect of RP4 carriage in recipients on lethal zygosis: the
+> change in frequency of Rtest recipients against Rref recipients
+> after 3 h mixing with a donor carrying either no plasmid or RP4v2 (a
 > variant of RP4 sensitive to Tc and resistant to Chl). Rtest
-> recipients carried either no plasmid, pEcoRV, or pEcoRV + RP4. The
-> centre value of the boxplots shows the median, boxes the first and
-> third quartile, and whiskers represent 1.5 times the interquartile
-> range. Individual replicates are shown as dots (n=6). RP4 presence
-> in EcoRV-carrying recipients cancelled the drop in EcoRV-carrying
-> strain proportion associated with RP4 carriage in donors.
+> recipients carried either no plasmid, pEcoRV, or pEcoRV + RP4. RP4
+> presence in EcoRV-carrying recipients cancelled the drop in
+> EcoRV-carrying strain proportion associated with RP4 carriage in
+> donors. (B) Lethal zygosis is frequency dependent: the change in
+> proportion of Rtest carrying EcoRV against Rref is shown as a
+> function of the initial proportion of RP4 donors. (C, D) RP4 does
+> not cause lethal zygosis in liquid conditions: (C) the change in
+> proportion of Rtest (with or without EcoRV) against Rref in the
+> presence of donors with or without RP4, and (D) the corresponding
+> ratio of transconjugants to recipients. Total transconjugant and
+> recipient values (T = Tref + Ttest, R = Rref + Rtest) were used to
+> show that transfer efficiency is strongly reduced compared to agar
+> conditions, as EcoRV recipients showed no transconjugants in this
+> experiment. RP4 had no significant effect on Rtest proportion in
+> liquid (change in proportion ~ plasmid * recipient; recipient effect
+> F1,16 = 8.6, p = 0.01; plasmid effect F1,16 = 3.6, p = 0.086). In
+> all boxplots the centre line shows the median, boxes the first and
+> third quartiles, whiskers 1.5 times the interquartile range, and
+> individual replicates are shown as dots (n>=6).
 
 ```{r}
 #| label: setup
@@ -28,15 +42,23 @@ source(here::here("R", "_setup.R"))
 
 ## Data
 
+`figS4/figS4_freqdep_counts.csv` — competition counts across a
+gradient of initial donor proportions; `figS4/figS4_liquid_RP4.csv` —
+competition counts for liquid-medium pairings. Recipient-carriage
+counts come from the shared `fig1/figS2B_dtime.csv`.
+
 ```{r}
 #| label: data
-counts <- read.csv(lz_data("fig1", "figS2B_dtime.csv"))
+counts    <- read.csv(lz_data("fig1",  "figS2B_dtime.csv"))
+counts_fd <- read.csv(lz_data("figS4", "figS4_freqdep_counts.csv"))
+df        <- read.csv(lz_data("figS4", "figS4_liquid_RP4.csv"))
 ```
 
 ## Configure
 
 ```{r}
 #| label: wrangle
+# A: RP4 carriage in recipients
 counts_S4 <- counts |>
   filter(plasmid %in% c("none", "RP4v2"),
          recipient %in% c("MGdlac ", "MGdlac pEcoRVc",
@@ -49,6 +71,28 @@ counts_S4 <- counts |>
                                   "MGdlac pEcoRVc RP4"),
                        labels = c("none", "EcoRV", "EcoRV+RP4"))
   )
+
+# B: frequency dependence
+counts_fd <- counts_fd |>
+  mutate(
+    across(c(treatment, donor, plasmid, recipient, rep, date), factor),
+    prop_don = factor(prop_don / 100)
+  ) |>
+  filter(treatment != "")
+
+# C + D: liquid mating
+df <- df |>
+  mutate(
+    recipient_RM = recode(recipient_RM,
+                          `MGdlac pEcoRVa` = "EcoRV",
+                          `MGdlac `        = "none"),
+    treatment = recode(treatment, `shaking` = "liquid"),
+    across(c(expt, treatment, plasmid, recipient_RM), factor),
+    change_rec = freq_white - freq_white_t0,
+    dens_trans_lim = if_else(dens_trans == 0, 50, dens_trans)
+  )
+df$recipient_RM <- factor(df$recipient_RM, levels = c("none", "EcoRV"))
+df_liquid <- df |> filter(treatment == "liquid")
 ```
 
 ## Statistics
@@ -74,29 +118,46 @@ posthoc_A <- posthoc_A |>
   left_join(ylim_A, by = c("by" = "recipient")) |>
   mutate(y = y_start, y_text = y + 0.03 * y_range,
          y_bottom = y - 0.04 * y_range)
+
+lm_liquid <- lm(change_rec ~ recipient_RM * plasmid, data = df)
+summary(aov(lm_liquid))
 ```
 
-## Plot
-
-### A — change in Rtest proportion by recipient and donor plasmid
+## Plots
 
 ```{r}
 #| label: figS4-assembly
-#| fig-width: 5
-#| fig-height: 4
+#| fig-width: 9
+#| fig-height: 7.5
 #| fig-cap: >
-#|   Effect of RP4 carriage in recipients on lethal zygosis. The change
-#|   of frequency of Rtest recipients against Rref recipients is shown
-#|   after 3h mixing with a donor with either no plasmid or RP4v2 (a
-#|   variant of RP4 sensitive to Tc and resistant to Chl). Rtest
-#|   recipients carried either no plasmid, pEcoRV, or pEcoRV + RP4. The
-#|   centre value of the boxplots shows the median, boxes the first and
-#|   third quartile, and whiskers represent 1.5 times the interquartile
-#|   range. Individual replicates are shown as dots (n=6). RP4 presence
-#|   in EcoRV-carrying recipients cancelled the drop in EcoRV-carrying
-#|   strain proportion associated with RP4 carriage in donors.
-figS4 <- ggplot(counts_S4,
-                aes(recipient, change_rec, fill = plasmid)) +
+#|   Additional controls and baseline exploration of lethal zygosis in
+#|   RP4. (A) Effect of RP4 carriage in recipients on lethal zygosis:
+#|   the change in frequency of Rtest recipients against Rref
+#|   recipients after 3 h mixing with a donor carrying either no
+#|   plasmid or RP4v2 (a variant of RP4 sensitive to Tc and resistant
+#|   to Chl). Rtest recipients carried either no plasmid, pEcoRV, or
+#|   pEcoRV + RP4. RP4 presence in EcoRV-carrying recipients cancelled
+#|   the drop in EcoRV-carrying strain proportion associated with RP4
+#|   carriage in donors. (B) Lethal zygosis is frequency dependent: the
+#|   change in proportion of Rtest carrying EcoRV against Rref is shown
+#|   as a function of the initial proportion of RP4 donors. (C, D) RP4
+#|   does not cause lethal zygosis in liquid conditions: (C) the change
+#|   in proportion of Rtest (with or without EcoRV) against Rref in the
+#|   presence of donors with or without RP4, and (D) the corresponding
+#|   ratio of transconjugants to recipients. Total transconjugant and
+#|   recipient values (T = Tref + Ttest, R = Rref + Rtest) were used to
+#|   show that transfer efficiency is strongly reduced compared to agar
+#|   conditions, as EcoRV recipients showed no transconjugants in this
+#|   experiment. RP4 had no significant effect on Rtest proportion in
+#|   liquid (change in proportion ~ plasmid * recipient; recipient
+#|   effect F1,16 = 8.6, p = 0.01; plasmid effect F1,16 = 3.6,
+#|   p = 0.086). In all boxplots the centre line shows the median,
+#|   boxes the first and third quartiles, whiskers 1.5 times the
+#|   interquartile range, and individual replicates are shown as dots
+#|   (n>=6).
+# A — RP4 carriage in recipients
+pA <- ggplot(counts_S4,
+             aes(recipient, change_rec, fill = plasmid)) +
   geom_boxplot(outlier.shape = NA,
                position = position_dodge(0.75), width = 0.65) +
   geom_point(position = position_dodge(0.75), size = 1) +
@@ -105,6 +166,37 @@ figS4 <- ggplot(counts_S4,
                     name = "Plasmid in donor") +
   theme_lz_nature() +
   labs(x = "Test recipient", y = "change in Rtest proportion")
+
+# B — frequency dependence
+pB <- ggplot(counts_fd,
+             aes(prop_don, prop_rec_w - prop_rec_w_t0)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
+  theme_lz_nature() +
+  labs(x = "initial proportion of donors",
+       y = "change in proportion RM recipient")
+
+# C — Rtest proportion in liquid
+pC <- ggplot(df_liquid, aes(recipient_RM, change_rec)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
+  facet_grid(~ plasmid) +
+  theme_lz_nature() +
+  theme(strip.background = element_blank()) +
+  labs(x = "RM in test recipient", y = "change in Rtest proportion")
+
+# D — transconjugant / recipient ratio in liquid
+pD <- ggplot(df, aes(recipient_RM, dens_trans_lim / dens_rec)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(height = 0, width = 0.16, size = 1, seed = SEED) +
+  facet_grid(~ plasmid) +
+  scale_y_log10() +
+  theme_lz_nature() +
+  theme(strip.background = element_blank()) +
+  labs(x = "RM in test recipient", y = "transconjugants / recipients")
+
+figS4 <- plot_grid(pA, pB, pC, pD, ncol = 2,
+                   labels = c("A", "B", "C", "D"), label_size = 9)
 figS4
-save_fig(figS4, "figS4", width_in = 5, height_in = 4)
+save_fig(figS4, "figS4", width_in = 9, height_in = 7.5)
 ```
